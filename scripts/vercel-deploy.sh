@@ -6,6 +6,8 @@
 # different business. It builds in a throwaway checkout, so uncommitted and untracked files never ship, and inside a
 # Linux x64 container, so native packages (sharp and the like) are the ones Vercel's servers run.
 # BUILD_ENV="NAME=value ..." passes extra variables to the build.
+# Vercel never hands back a Sensitive variable, so a local build lacks them. BUILD_SECRETS_FROM=.env.local fills them
+# from that file; set it only in a repo whose file is verified to hold the same values as the Vercel target.
 set -euo pipefail
 
 target=${1:-}
@@ -60,6 +62,21 @@ mkdir .vercel
 printf '{"projectId":"%s","orgId":"%s"}\n' "$project" "$org" > .vercel/project.json
 env=$([ "$target" = prod ] && echo production || echo preview)
 vc pull --yes --environment="$env" >/dev/null
+sensitive=$(api "/v10/projects/$project/env${team:+?$team}" | json "j=>j.envs.filter(e=>e.type==='sensitive'&&e.target.includes('$env')).map(e=>e.key).join(' ')")
+if [ -n "$sensitive" ]; then
+  node -e '
+const fs = require("fs");
+const [from, to, ...keys] = process.argv.slice(1);
+const read = f => fs.existsSync(f) ? Object.fromEntries(fs.readFileSync(f, "utf8").split("\n").map(l => l.match(/^\s*(?:export\s+)?([A-Za-z_]\w*)\s*=\s*(.*)$/)).filter(Boolean).map(m => [m[1], m[2].replace(/^["\x27]|["\x27]$/g, "")])) : {};
+const have = read(to), local = from ? read(from) : {};
+const need = keys.filter(k => !have[k] || have[k] === "[SENSITIVE]");
+const fill = new Set(need.filter(k => local[k]));
+const kept = fs.readFileSync(to, "utf8").split("\n").filter(l => !fill.has((l.match(/^\s*(?:export\s+)?([A-Za-z_]\w*)\s*=/) || [])[1]));
+fs.writeFileSync(to, kept.join("\n").replace(/\n*$/, "\n") + [...fill].map(k => `${k}=${JSON.stringify(local[k])}\n`).join(""));
+const left = need.filter(k => !local[k]);
+console.log(`Sensitive variables: ${fill.size} filled from ${from || "nothing"}${left.length ? `, ${left.length} absent from the build: ${left.join(" ")}` : ""}`);
+' "${BUILD_SECRETS_FROM:+$main/$BUILD_SECRETS_FROM}" ".vercel/.env.$env.local" $sensitive
+fi
 docker info >/dev/null 2>&1 || { open -a Docker; for _ in $(seq 90); do docker info >/dev/null 2>&1 && break; sleep 2; done; }
 docker info >/dev/null 2>&1 || { echo "Docker is not running, and the build runs in Linux so native packages match Vercel's servers." >&2; exit 1; }
 cli=$(vercel --version 2>/dev/null | grep -Eo '[0-9]+\.[0-9]+\.[0-9]+' | tail -1)
