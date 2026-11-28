@@ -3,7 +3,9 @@
 #   npm run deploy:prod [sha]  builds origin's default branch (or that commit on it), checks it, then makes it live
 #   npm run deploy:preview     builds the current commit as a preview
 # It uses only this repo's own VERCEL_TOKEN from .env.local, never the Mac's own Vercel login, which belongs to a
-# different business. It builds in a throwaway checkout, so uncommitted and untracked files never ship.
+# different business. It builds in a throwaway checkout, so uncommitted and untracked files never ship, and inside a
+# Linux x64 container, so native packages (sharp and the like) are the ones Vercel's servers run.
+# BUILD_ENV="NAME=value ..." passes extra variables to the build.
 set -euo pipefail
 
 target=${1:-}
@@ -34,7 +36,7 @@ for scope in "" $teams; do
   match+=$(api "$q" | json "j=>j.projects.filter(p=>p.link&&(p.link.org+'/'+p.link.repo).toLowerCase()==='$slug'.toLowerCase()).map(p=>p.id+' '+p.accountId).join('\n')")
   [ -n "$match" ] && match+=$'\n'
 done
-match=$(printf '%s' "$match" | sed '/^$/d')
+match=$(printf '%s' "$match" | sed '/^$/d' | sort -u)
 [ "$(printf '%s\n' "$match" | grep -c .)" = 1 ] || { echo "Expected exactly one Vercel project linked to $slug, found: ${match:-none}" >&2; exit 1; }
 read -r project org <<< "$match"
 team=""; case $org in team_*) team="teamId=$org" ;; esac
@@ -56,23 +58,33 @@ echo "Building $(git -C "$wt" rev-parse --short HEAD) ($ref) for $target"
 cd "$wt"
 mkdir .vercel
 printf '{"projectId":"%s","orgId":"%s"}\n' "$project" "$org" > .vercel/project.json
-npm ci --no-audit --no-fund --loglevel=error
 env=$([ "$target" = prod ] && echo production || echo preview)
 vc pull --yes --environment="$env" >/dev/null
+docker info >/dev/null 2>&1 || { open -a Docker; for _ in $(seq 90); do docker info >/dev/null 2>&1 && break; sleep 2; done; }
+docker info >/dev/null 2>&1 || { echo "Docker is not running, and the build runs in Linux so native packages match Vercel's servers." >&2; exit 1; }
+cli=$(vercel --version 2>/dev/null | grep -Eo '[0-9]+\.[0-9]+\.[0-9]+' | tail -1)
+node_major=$(node -p 'String(require("./.vercel/project.json").settings?.nodeVersion||"24").split(".")[0]')
+linux_build() {
+  local envs=(-e CI=1) e
+  for e in ${BUILD_ENV:-}; do envs+=(-e "$e"); done
+  docker run --rm --platform linux/amd64 -v "$wt:/w" -v "$work/cli:/cli" -w /w "${envs[@]}" "node:$node_major-bookworm" \
+    bash -c "npm ci --no-audit --no-fund --loglevel=error && npx -y vercel@$cli build --global-config /cli $*"
+}
 bypass=$(sed -n 's/^VERCEL_AUTOMATION_BYPASS_SECRET="\{0,1\}\([^"]*\)"\{0,1\}$/\1/p' ".vercel/.env.$env.local" 2>/dev/null | tail -1)
+deployed() { grep -Eo 'https://[^" ]+\.vercel\.app' | head -1; }
 status() { curl -s -o /dev/null -w '%{http_code}' -L --max-time 60 ${bypass:+-H "x-vercel-protection-bypass: $bypass"} "$1"; }
 
 if [ "$target" = preview ]; then
-  vc build
-  url=$(vc deploy --prebuilt)
+  linux_build
+  url=$(vc deploy --prebuilt --archive=tgz | deployed)
   echo "Preview: $url (HTTP $(status "$url"))"
   exit 0
 fi
 
 live=$(api "/v9/projects/$project${team:+?$team}" | json 'j=>j.targets?.production?.url')
 domain=$(api "/v9/projects/$project${team:+?$team}" | json 'j=>(j.targets?.production?.alias||[])[0]')
-vc build --prod
-url=$(vc deploy --prebuilt --prod --skip-domain)
+linux_build --prod
+url=$(vc deploy --prebuilt --archive=tgz --prod --skip-domain | deployed)
 code=$(status "$url")
 case $code in 5*|000) echo "New build $url answered HTTP $code, so it was not made live." >&2; exit 1 ;; esac
 vc promote "$url" --yes
