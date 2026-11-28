@@ -21,7 +21,7 @@ wt="$work/build"
 cleanup() { git -C "$main" worktree remove --force "$wt" 2>/dev/null || true; rm -rf "$work"; }
 trap cleanup EXIT
 chmod 700 "$work"
-mkdir "$work/cli"
+mkdir "$work/cli" "$work/nologin"
 printf '{"token":"%s"}\n' "$token" > "$work/cli/auth.json"
 vc() { vercel --global-config "$work/cli" "$@"; }
 api() { printf 'header = "Authorization: Bearer %s"\n' "$token" | curl -sf -K - "https://api.vercel.com$1"; }
@@ -67,12 +67,12 @@ node_major=$(node -p 'String(require("./.vercel/project.json").settings?.nodeVer
 linux_build() {
   local envs=(-e CI=1) e
   for e in ${BUILD_ENV:-}; do envs+=(-e "$e"); done
-  docker run --rm --platform linux/amd64 -v "$wt:/w" -v "$work/cli:/cli" -w /w "${envs[@]}" "node:$node_major-bookworm" \
+  docker run --rm --platform linux/amd64 -v "$wt:/w" -v "$work/nologin:/cli" -w /w "${envs[@]}" "node:$node_major-bookworm" \
     bash -c "npm ci --no-audit --no-fund --loglevel=error && npx -y vercel@$cli build --global-config /cli $*"
 }
 bypass=$(sed -n 's/^VERCEL_AUTOMATION_BYPASS_SECRET="\{0,1\}\([^"]*\)"\{0,1\}$/\1/p' ".vercel/.env.$env.local" 2>/dev/null | tail -1)
 deployed() { grep -Eo 'https://[^" ]+\.vercel\.app' | head -1; }
-status() { curl -s -o /dev/null -w '%{http_code}' -L --max-time 60 ${bypass:+-H "x-vercel-protection-bypass: $bypass"} "$1"; }
+status() { curl -s -o /dev/null -w '%{http_code}' -L --max-time 60 ${bypass:+-H "x-vercel-protection-bypass: $bypass"} "$1" || true; }
 
 if [ "$target" = preview ]; then
   linux_build
