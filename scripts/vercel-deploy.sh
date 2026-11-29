@@ -99,7 +99,7 @@ if [ "$target" = preview ]; then
 fi
 
 live=$(api "/v9/projects/$project${team:+?$team}" | json 'j=>j.targets?.production?.url')
-domain=$(api "/v9/projects/$project${team:+?$team}" | json 'j=>(j.targets?.production?.alias||[])[0]')
+domain=$(api "/v9/projects/$project/domains${team:+?$team}" | json 'j=>(j.domains.find(d=>!d.redirect&&!d.name.endsWith(".vercel.app"))||j.domains.find(d=>!d.redirect)||{}).name')
 linux_build --prod
 url=$(vc deploy --prebuilt --archive=tgz --prod --skip-domain | deployed)
 code=$(status "$url")
