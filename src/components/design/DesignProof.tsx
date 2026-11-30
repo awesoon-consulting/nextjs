@@ -11,12 +11,12 @@ const TOKENS = [
   ['tokenBand', '#0F1D33'],
 ] as const
 
-const SHOTS = ['mulligan-rail', 'idle-bakery', 'pinthread']
+const SHOTS = ['amber-drawers', 'corbel', 'ringline']
 
 export default async function DesignProof({ locale }: { locale: string }) {
   const t = await getTranslations({ locale, namespace: 'designPage.proof' })
   const games = getLocalizedGames(locale)
-  const shots = SHOTS.map((s) => games.find((g) => g.slug === s)!).map((g) => ({ ...g.screenshots[0], name: g.name }))
+  const shots = SHOTS.map((s) => games.find((g) => g.slug === s)!).map((g) => ({ src: g.icon, alt: g.name, name: g.name }))
 
   return (
     <section className="w-full bg-[#0B1322] py-24" aria-labelledby="proof-title">
@@ -69,8 +69,8 @@ export default async function DesignProof({ locale }: { locale: string }) {
                   key={s.src}
                   src={s.src}
                   alt={s.alt}
-                  width={880}
-                  height={1912}
+                  width={320}
+                  height={320}
                   sizes="(min-width: 1024px) 160px, 30vw"
                   className={`h-auto w-full rounded-2xl ring-1 ring-white/10 ${i === 1 ? 'translate-y-0' : 'translate-y-4'}`}
                 />

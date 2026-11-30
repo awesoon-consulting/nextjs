@@ -1119,24 +1119,7 @@ export const games: GameData[] = [
     seoSummary:
       'Chalk Round is a sixty second pub quiz with 360 questions across six categories, a daily category and a daily streak. No account, plays offline.',
     keywords: ['trivia game', 'pub quiz', 'general knowledge', 'quiz game', 'timed quiz'],
-    screenshots: [
-      {
-        src: '/images/games/chalk-round/01-home.webp',
-        alt: 'The Chalk Round chalkboard home screen',
-      },
-      {
-        src: '/images/games/chalk-round/02-round.webp',
-        alt: 'A question with four beer mat answers and the clock running',
-      },
-      {
-        src: '/images/games/chalk-round/03-result.webp',
-        alt: 'A result card showing score, correct answers and the longest chain',
-      },
-      {
-        src: '/images/games/chalk-round/04-categories.webp',
-        alt: 'The category list with the Category of the Day marked',
-      },
-    ],
+    screenshots: [],
     translations: {
       fr: {
         tagline: 'Soixante secondes, six catégories',
@@ -1185,24 +1168,7 @@ export const games: GameData[] = [
         ],
         seoSummary:
           'Chalk Round est un quiz de pub de soixante secondes : 360 questions, six catégories, une catégorie du jour et une série quotidienne. Sans compte, hors ligne.',
-        screenshots: [
-          {
-            src: '/images/games/chalk-round/01-home.webp',
-            alt: "L'écran d'accueil sur ardoise de Chalk Round",
-          },
-          {
-            src: '/images/games/chalk-round/02-round.webp',
-            alt: "Une question avec quatre sous-bocks et l'horloge qui tourne",
-          },
-          {
-            src: '/images/games/chalk-round/03-result.webp',
-            alt: 'Une carte de résultat : score, bonnes réponses et plus longue série',
-          },
-          {
-            src: '/images/games/chalk-round/04-categories.webp',
-            alt: 'La liste des catégories avec celle du jour mise en avant',
-          },
-        ],
+        screenshots: [],
       },
       es: {
         tagline: 'Sesenta segundos, seis categorías',
@@ -1251,24 +1217,7 @@ export const games: GameData[] = [
         ],
         seoSummary:
           'Chalk Round es un concurso de sesenta segundos con 360 preguntas, seis categorías, una categoría del día y una racha diaria. Sin cuenta y sin conexión.',
-        screenshots: [
-          {
-            src: '/images/games/chalk-round/01-home.webp',
-            alt: 'La pantalla de inicio en pizarra de Chalk Round',
-          },
-          {
-            src: '/images/games/chalk-round/02-round.webp',
-            alt: 'Una pregunta con cuatro posavasos y el reloj corriendo',
-          },
-          {
-            src: '/images/games/chalk-round/03-result.webp',
-            alt: 'Una tarjeta de resultado con puntuación, aciertos y racha más larga',
-          },
-          {
-            src: '/images/games/chalk-round/04-categories.webp',
-            alt: 'La lista de categorías con la del día destacada',
-          },
-        ],
+        screenshots: [],
       },
     },
   },
@@ -1328,24 +1277,7 @@ export const games: GameData[] = [
     seoSummary:
       'Hue Frame is a Stroop-style reaction game. Each 45 second run records your median reaction time and interference score, compared only with your own history.',
     keywords: ['reaction time game', 'stroop test', 'focus game', 'attention game', 'reflex test'],
-    screenshots: [
-      {
-        src: '/images/games/hue-frame/01-home.webp',
-        alt: 'The Hue Frame title screen set like an eye chart',
-      },
-      {
-        src: '/images/games/hue-frame/02-test.webp',
-        alt: 'A prompt where the word and the ink disagree, with six lens discs',
-      },
-      {
-        src: '/images/games/hue-frame/03-record.webp',
-        alt: 'The Exam Record with a trend line across recent runs',
-      },
-      {
-        src: '/images/games/hue-frame/04-how-the-test-works.webp',
-        alt: 'How the test works, with a worked example of the interference score',
-      },
-    ],
+    screenshots: [],
     translations: {
       fr: {
         tagline: 'Battez votre propre temps de réaction',
@@ -1394,24 +1326,7 @@ export const games: GameData[] = [
         ],
         seoSummary:
           "Hue Frame est un jeu de réaction inspiré du test de Stroop. Chaque partie de 45 secondes enregistre votre temps de réaction médian et votre score d'interférence, comparés à votre seul historique.",
-        screenshots: [
-          {
-            src: '/images/games/hue-frame/01-home.webp',
-            alt: "L'écran titre de Hue Frame composé comme une échelle d'acuité",
-          },
-          {
-            src: '/images/games/hue-frame/02-test.webp',
-            alt: "Une consigne où le mot et l'encre se contredisent, avec six lentilles",
-          },
-          {
-            src: '/images/games/hue-frame/03-record.webp',
-            alt: "Le dossier d'examen et sa courbe de tendance",
-          },
-          {
-            src: '/images/games/hue-frame/04-how-the-test-works.webp',
-            alt: "Comment fonctionne le test, avec un exemple de score d'interférence",
-          },
-        ],
+        screenshots: [],
       },
       es: {
         tagline: 'Supera tu propio tiempo de reacción',
@@ -1460,24 +1375,7 @@ export const games: GameData[] = [
         ],
         seoSummary:
           'Hue Frame es un juego de reacción basado en el test de Stroop. Cada partida de 45 segundos registra tu tiempo de reacción mediano y tu puntuación de interferencia, comparados solo con tu historial.',
-        screenshots: [
-          {
-            src: '/images/games/hue-frame/01-home.webp',
-            alt: 'La pantalla de título de Hue Frame compuesta como una tabla optométrica',
-          },
-          {
-            src: '/images/games/hue-frame/02-test.webp',
-            alt: 'Una consigna donde la palabra y la tinta no coinciden, con seis lentes',
-          },
-          {
-            src: '/images/games/hue-frame/03-record.webp',
-            alt: 'El historial de pruebas con su línea de tendencia',
-          },
-          {
-            src: '/images/games/hue-frame/04-how-the-test-works.webp',
-            alt: 'Cómo funciona la prueba, con un ejemplo de puntuación de interferencia',
-          },
-        ],
+        screenshots: [],
       },
     },
   },
@@ -1543,24 +1441,7 @@ export const games: GameData[] = [
       'brain teaser',
       'offline puzzle',
     ],
-    screenshots: [
-      {
-        src: '/images/games/pinthread/01-home.webp',
-        alt: 'The Pinthread home card showing level, stars and streak',
-      },
-      {
-        src: '/images/games/pinthread/02-tangled.webp',
-        alt: 'A tangled twelve pin board with red snag marks at every crossing',
-      },
-      {
-        src: '/images/games/pinthread/03-untangling.webp',
-        alt: 'The same board half untangled, with far fewer snags',
-      },
-      {
-        src: '/images/games/pinthread/04-untangled.webp',
-        alt: 'A solved board with the UNTANGLED stamp and two stars',
-      },
-    ],
+    screenshots: [],
     translations: {
       fr: {
         tagline: 'Des épingles, des fils, aucun croisement',
@@ -1609,24 +1490,7 @@ export const games: GameData[] = [
         ],
         seoSummary:
           "Pinthread est un casse-tête de planarité. Déplacez des épingles sur un tableau de liège jusqu'à ce qu'aucun fil ne se croise, avec des tableaux jusqu'à dix-huit épingles et un par de coups.",
-        screenshots: [
-          {
-            src: '/images/games/pinthread/01-home.webp',
-            alt: "La carte d'accueil de Pinthread : niveau, étoiles et série",
-          },
-          {
-            src: '/images/games/pinthread/02-tangled.webp',
-            alt: 'Un tableau emmêlé de douze épingles, chaque croisement marqué en rouge',
-          },
-          {
-            src: '/images/games/pinthread/03-untangling.webp',
-            alt: "Le même tableau à moitié démêlé, avec bien moins d'accrocs",
-          },
-          {
-            src: '/images/games/pinthread/04-untangled.webp',
-            alt: 'Un tableau résolu avec le tampon UNTANGLED et deux étoiles',
-          },
-        ],
+        screenshots: [],
       },
       es: {
         tagline: 'Alfileres, hilos, ningún cruce',
@@ -1675,24 +1539,7 @@ export const games: GameData[] = [
         ],
         seoSummary:
           'Pinthread es un puzle de planaridad. Arrastra alfileres por un tablero de corcho hasta que ningún hilo se cruce, con tableros de hasta dieciocho alfileres y par de movimientos.',
-        screenshots: [
-          {
-            src: '/images/games/pinthread/01-home.webp',
-            alt: 'La tarjeta de inicio de Pinthread con nivel, estrellas y racha',
-          },
-          {
-            src: '/images/games/pinthread/02-tangled.webp',
-            alt: 'Un tablero enredado de doce alfileres con cada cruce marcado en rojo',
-          },
-          {
-            src: '/images/games/pinthread/03-untangling.webp',
-            alt: 'El mismo tablero a medio desenredar, con muchos menos enganches',
-          },
-          {
-            src: '/images/games/pinthread/04-untangled.webp',
-            alt: 'Un tablero resuelto con el sello UNTANGLED y dos estrellas',
-          },
-        ],
+        screenshots: [],
       },
     },
   },
@@ -1752,28 +1599,7 @@ export const games: GameData[] = [
     seoSummary:
       'Mulligan Rail is a trick-shot mini golf game with forty hand-built holes, honest physics, par bounce counts, three star scoring and slow motion replays.',
     keywords: ['mini golf game', 'trick shot', 'physics puzzle', 'bank shot', 'putting game'],
-    screenshots: [
-      {
-        src: '/images/games/mulligan-rail/01-clubhouse.webp',
-        alt: 'The Mulligan Rail clubhouse sign with stars earned',
-      },
-      {
-        src: '/images/games/mulligan-rail/02-aim.webp',
-        alt: 'Aiming a shot with the pull-back band and a dotted preview line',
-      },
-      {
-        src: '/images/games/mulligan-rail/03-bank-shot.webp',
-        alt: 'The ball in flight mid bank shot toward the cup',
-      },
-      {
-        src: '/images/games/mulligan-rail/04-hole-complete.webp',
-        alt: 'Hole Complete with three stars and the bounce count against par',
-      },
-      {
-        src: '/images/games/mulligan-rail/05-course-map.webp',
-        alt: 'The course map with four packs and a hole by hole scorecard',
-      },
-    ],
+    screenshots: [],
     translations: {
       fr: {
         tagline: "Mini-golf rétro de coups d'adresse",
@@ -1822,28 +1648,7 @@ export const games: GameData[] = [
         ],
         seoSummary:
           "Mulligan Rail est un jeu de mini-golf d'adresse : quarante trous conçus à la main, une physique honnête, un par de rebonds, trois étoiles et des rediffusions au ralenti.",
-        screenshots: [
-          {
-            src: '/images/games/mulligan-rail/01-clubhouse.webp',
-            alt: "L'enseigne du club-house de Mulligan Rail et les étoiles gagnées",
-          },
-          {
-            src: '/images/games/mulligan-rail/02-aim.webp',
-            alt: "Une visée avec la bande de traction et la ligne d'aperçu",
-          },
-          {
-            src: '/images/games/mulligan-rail/03-bank-shot.webp',
-            alt: 'La balle en vol pendant un rebond vers le trou',
-          },
-          {
-            src: '/images/games/mulligan-rail/04-hole-complete.webp',
-            alt: 'Trou terminé : trois étoiles et le nombre de rebonds face au par',
-          },
-          {
-            src: '/images/games/mulligan-rail/05-course-map.webp',
-            alt: 'La carte du parcours avec quatre séries et la feuille de score',
-          },
-        ],
+        screenshots: [],
       },
       es: {
         tagline: 'Minigolf retro de tiros de precisión',
@@ -1892,28 +1697,7 @@ export const games: GameData[] = [
         ],
         seoSummary:
           'Mulligan Rail es un juego de minigolf de precisión con cuarenta hoyos hechos a mano, física honesta, par de rebotes, tres estrellas y repeticiones a cámara lenta.',
-        screenshots: [
-          {
-            src: '/images/games/mulligan-rail/01-clubhouse.webp',
-            alt: 'El cartel del club de Mulligan Rail con las estrellas conseguidas',
-          },
-          {
-            src: '/images/games/mulligan-rail/02-aim.webp',
-            alt: 'Apuntando un tiro con la banda de tensión y la línea de vista previa',
-          },
-          {
-            src: '/images/games/mulligan-rail/03-bank-shot.webp',
-            alt: 'La bola en vuelo durante un rebote hacia el hoyo',
-          },
-          {
-            src: '/images/games/mulligan-rail/04-hole-complete.webp',
-            alt: 'Hoyo completado con tres estrellas y los rebotes frente al par',
-          },
-          {
-            src: '/images/games/mulligan-rail/05-course-map.webp',
-            alt: 'El mapa del campo con cuatro paquetes y la tarjeta de puntuación',
-          },
-        ],
+        screenshots: [],
       },
     },
   },

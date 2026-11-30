@@ -119,7 +119,7 @@ function Design() {
 }
 
 function Games() {
-  const picks = ['idle-bakery', 'pinthread', 'mulligan-rail']
+  const picks = ['amber-drawers', 'corbel', 'ringline']
     .map((slug) => games.find((g) => g.slug === slug))
     .filter((g): g is (typeof games)[number] => !!g)
   const pose = [
@@ -131,7 +131,7 @@ function Games() {
     <div className={`${s.fan} absolute inset-0 flex items-start justify-center pt-6`}>
       {picks.map((g, i) => (
         <div key={g.slug} className={`absolute w-[30%] max-w-[118px] overflow-hidden rounded-[14px] border border-white/15 shadow-2xl shadow-black/60 ${pose[i]}`}>
-          <Image src={g.screenshots[0].src} alt="" width={880} height={1912} sizes="120px" className="h-auto w-full" />
+          <Image src={g.icon} alt="" width={320} height={320} sizes="120px" className="h-auto w-full" />
         </div>
       ))}
     </div>

@@ -63,7 +63,7 @@ export default async function WorkPage({ params }: { params: Promise<{ locale: s
   }
 
   const stats = [
-    { v: '10', l: { en: 'games shipped', fr: 'jeux livrés', es: 'juegos publicados' } },
+    { v: '5', l: { en: 'games on the way to the stores', fr: 'jeux en route vers les magasins', es: 'juegos en camino a las tiendas' } },
     { v: '3', l: { en: 'languages', fr: 'langues', es: 'idiomas' } },
     { v: '13', l: { en: 'public data sources', fr: 'sources publiques', es: 'fuentes públicas' } },
   ]
