@@ -38,5 +38,5 @@ export default function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/((?!api|_next|play|videos|images|fonts|llms|favicon.ico|favicon.png|icon.png|apple-icon.png|robots.txt|sitemap.xml|ads.txt|app-ads.txt|games/[a-z-]+/play).*)'],
+  matcher: ['/((?!api|_next|play|videos|images|fonts|llms|favicon.ico|favicon.png|icon.png|apple-icon.png|robots.txt|sitemap.xml|ads.txt|app-ads.txt|games/[a-z-]+/play|games/_shared).*)'],
 }

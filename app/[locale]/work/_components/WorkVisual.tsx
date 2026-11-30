@@ -2,7 +2,7 @@ import Image from 'next/image'
 import { games } from '@/src/data/games'
 import s from './work.module.css'
 
-type Visual = 'website' | 'factory' | 'pipeline' | 'design' | 'games'
+type Visual = 'website' | 'pipeline' | 'design' | 'games'
 
 const MOCK: Record<string, string[]> = {
   en: ['What slows your team down?', 'Tell me what you do by hand.', 'We re-type orders into the ERP.', 'Here is a first brief.'],
@@ -35,33 +35,6 @@ function Website({ locale }: { locale: string }) {
             ))}
           </div>
         </div>
-      </div>
-    </div>
-  )
-}
-
-function Factory() {
-  const icons = games.slice(0, 10)
-  return (
-    <div className="absolute inset-0 flex items-center justify-center p-6">
-      <svg viewBox="0 0 400 220" className="absolute inset-0 h-full w-full" aria-hidden="true" preserveAspectRatio="none">
-        {[0, 1, 2, 3, 4].map((i) => {
-          const d = `M60 110 C 140 110, 150 ${30 + i * 40}, 230 ${30 + i * 40}`
-          return (
-            <g key={i}>
-              <path d={d} fill="none" stroke="rgba(255,255,255,0.12)" strokeWidth={1.5} />
-              <circle r={3} fill="#00AEEF" className={s.dot} style={{ offsetPath: `path('${d}')`, animationDelay: `${i * 0.7}s` }} />
-            </g>
-          )
-        })}
-      </svg>
-      <div className="relative mr-auto ml-2 flex h-16 w-16 flex-col items-center justify-center rounded-2xl border border-[#00AEEF]/50 bg-[#0F1D33] text-[10px] font-semibold text-white/80 shadow-[0_0_40px_rgba(0,174,239,0.25)]">
-        <span className="mb-1 h-5 w-5 rounded-md border-2 border-[#00AEEF]" />1 kit
-      </div>
-      <div className="relative grid grid-cols-5 gap-2 transition-transform duration-500 group-hover:scale-[1.04]">
-        {icons.map((g) => (
-          <Image key={g.slug} src={g.icon} alt="" width={44} height={44} className="h-9 w-9 rounded-[10px] shadow-lg shadow-black/40 sm:h-11 sm:w-11 sm:rounded-xl" />
-        ))}
       </div>
     </div>
   )
@@ -118,22 +91,21 @@ function Design() {
   )
 }
 
+const CURRENT_GAMES = ['amber-drawers', 'livery-lanes', 'chasework', 'ringline', 'corbel']
+
 function Games() {
-  const picks = ['amber-drawers', 'corbel', 'ringline']
-    .map((slug) => games.find((g) => g.slug === slug))
-    .filter((g): g is (typeof games)[number] => !!g)
-  const pose = [
-    'translate-x-[-62%] rotate-[-9deg] group-hover:translate-x-[-78%] group-hover:rotate-[-13deg]',
-    'z-10 translate-y-[-4%] group-hover:translate-y-[-10%]',
-    'translate-x-[62%] rotate-[9deg] group-hover:translate-x-[78%] group-hover:rotate-[13deg]',
-  ]
+  const picks = CURRENT_GAMES.map((slug) => games.find((g) => g.slug === slug)).filter(
+    (g): g is (typeof games)[number] => !!g
+  )
   return (
-    <div className={`${s.fan} absolute inset-0 flex items-start justify-center pt-6`}>
-      {picks.map((g, i) => (
-        <div key={g.slug} className={`absolute w-[30%] max-w-[118px] overflow-hidden rounded-[14px] border border-white/15 shadow-2xl shadow-black/60 ${pose[i]}`}>
-          <Image src={g.icon} alt="" width={320} height={320} sizes="120px" className="h-auto w-full" />
-        </div>
-      ))}
+    <div className="absolute inset-0 flex items-center justify-center px-4">
+      <ul className="flex items-center gap-2.5 transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none sm:gap-3.5">
+        {picks.map((g) => (
+          <li key={g.slug}>
+            <Image src={g.icon} alt="" width={320} height={320} sizes="72px" className="h-12 w-12 rounded-[12px] shadow-lg shadow-black/50 ring-1 ring-white/15 sm:h-[4.5rem] sm:w-[4.5rem] sm:rounded-[18px]" />
+          </li>
+        ))}
+      </ul>
     </div>
   )
 }
@@ -142,7 +114,6 @@ export default function WorkVisual({ visual, locale }: { visual: Visual; locale:
   return (
     <div className="relative h-56 overflow-hidden bg-[radial-gradient(120%_90%_at_70%_0%,#17304F_0%,#0F1D33_45%,#0A0A0A_100%)] sm:h-64" aria-hidden="true">
       {visual === 'website' && <Website locale={locale} />}
-      {visual === 'factory' && <Factory />}
       {visual === 'pipeline' && <Pipeline />}
       {visual === 'design' && <Design />}
       {visual === 'games' && <Games />}

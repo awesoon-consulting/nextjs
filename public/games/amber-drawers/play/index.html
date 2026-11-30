@@ -1,28 +1,37 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<title>Amber Drawers | Play in your browser | Awesoon</title>
-<style>
-:root{color-scheme:dark}
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:#0A0A0A;color:#FAFAFA;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center}
-main{max-width:30rem}
-img{width:96px;height:96px;border-radius:22px;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 18px 40px -12px #B7791F}
-h1{margin:24px 0 8px;font-size:1.75rem;line-height:1.2}
-p{margin:0;color:#A3A3A3;line-height:1.6;font-size:1.0625rem}
-a{display:inline-block;margin-top:28px;color:#FAFAFA;font-weight:600;text-decoration:underline;text-underline-offset:4px}
-a:focus-visible{outline:2px solid #7D9CCB;outline-offset:4px;border-radius:4px}
-</style>
-</head>
-<body>
-<main>
-<img src="/images/games/amber-drawers/icon.webp" alt="" width="96" height="96">
-<h1>Amber Drawers</h1>
-<p>Play in your browser is on its way.</p>
-<a href="/en/games/amber-drawers">Back to Amber Drawers</a>
-</main>
+  <head>
+    <meta charset="utf-8" />
+    <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <title>Amber Drawers</title>
+    <!-- The `react-native-web` recommended style reset: https://necolas.github.io/react-native-web/docs/setup/#root-element -->
+    <style id="expo-reset">
+      /* These styles make the body full-height */
+      html,
+      body {
+        height: 100%;
+      }
+      /* These styles disable body scrolling if you are using <ScrollView> */
+      body {
+        overflow: hidden;
+      }
+      /* These styles make the root element full-height */
+      #root {
+        display: flex;
+        height: 100%;
+        flex: 1;
+      }
+    </style>
+  <link rel="icon" href="/games/amber-drawers/play/favicon.ico"/></head>
+
+  <body>
+    <!-- Use static rendering with Expo Router to support running without JavaScript. -->
+    <noscript>
+      You need to enable JavaScript to run this app.
+    </noscript>
+    <!-- The root element for your Expo app. -->
+    <div id="root"></div>
+  <script src="/games/amber-drawers/play/_expo/static/js/web/index-896a499b02434f4af0684e6cdf083ebe.js" defer></script>
 </body>
 </html>

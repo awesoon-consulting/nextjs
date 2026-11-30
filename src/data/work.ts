@@ -8,7 +8,7 @@ export function tr(text: L, locale: string): string {
 
 export interface WorkProject {
   id: string
-  visual: 'website' | 'factory' | 'pipeline' | 'design' | 'games'
+  visual: 'website' | 'pipeline' | 'design' | 'games'
   categories: WorkCategory[]
   href: string
   name: L
@@ -74,24 +74,6 @@ export const projects: WorkProject[] = [
     tags: ['Next.js', 'next-intl', 'Tailwind'],
   },
   {
-    id: 'factory',
-    visual: 'factory',
-    categories: ['games', 'automation'],
-    href: '/work/games-factory',
-    name: { en: 'The games factory', fr: 'L’usine à jeux', es: 'La fábrica de juegos' },
-    line: {
-      en: 'One repeatable system behind a slate of mobile games, five on the way to the App Store and Google Play.',
-      fr: 'Un système reproductible derrière une série de jeux mobiles, dont cinq en route vers l’App Store et Google Play.',
-      es: 'Un sistema repetible detrás de una serie de juegos móviles, cinco de ellos en camino a la App Store y Google Play.',
-    },
-    system: {
-      en: 'Same template, same checks, same release path for every game.',
-      fr: 'Même modèle, mêmes contrôles, même chemin de sortie pour chaque jeu.',
-      es: 'La misma plantilla, las mismas pruebas y la misma salida para cada juego.',
-    },
-    tags: ['Mobile', 'Design kit', 'Release path'],
-  },
-  {
     id: 'pipeline',
     visual: 'pipeline',
     categories: ['automation', 'software'],
@@ -130,20 +112,20 @@ export const projects: WorkProject[] = [
   {
     id: 'games',
     visual: 'games',
-    categories: ['games'],
+    categories: ['games', 'automation'],
     href: '/games',
-    name: { en: 'Awesoon games', fr: 'Jeux Awesoon', es: 'Juegos de Awesoon' },
+    name: { en: 'Awesoon Games', fr: 'Awesoon Games', es: 'Awesoon Games' },
     line: {
-      en: 'Short, calm mobile games for all ages. No account, nothing to sign up for.',
-      fr: 'Des jeux mobiles courts et calmes pour tous les âges. Sans compte.',
-      es: 'Juegos móviles cortos y tranquilos para todas las edades. Sin cuenta.',
+      en: 'Short, calm mobile games for all ages. Five on the way to the App Store and Google Play.',
+      fr: 'Des jeux mobiles courts et calmes pour tous les âges. Cinq en route vers l’App Store et Google Play.',
+      es: 'Juegos móviles cortos y tranquilos para todas las edades. Cinco de camino a la App Store y Google Play.',
     },
     system: {
-      en: 'Built on the games factory. One privacy policy and one support page cover every game.',
-      fr: 'Construits par l’usine à jeux. Une politique et une page d’aide pour tous les jeux.',
-      es: 'Hechos con la fábrica de juegos. Una política y una página de ayuda para todos los juegos.',
+      en: 'One repeatable system behind them: same template, same checks, same release path.',
+      fr: 'Un seul système derrière eux : même modèle, mêmes contrôles, même chemin de sortie.',
+      es: 'Un solo sistema detrás: misma plantilla, mismas pruebas, misma salida.',
     },
-    tags: ['5 games on the way', 'All ages', 'Offline first'],
+    tags: ['Mobile', 'All ages', 'Offline first'],
   },
 ]
 
