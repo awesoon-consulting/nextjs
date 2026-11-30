@@ -11,7 +11,7 @@ const TOKENS = [
   ['tokenBand', '#0F1D33'],
 ] as const
 
-const SHOTS = ['bounce-blitz', 'idle-bakery', 'knot-untangle']
+const SHOTS = ['mulligan-rail', 'idle-bakery', 'pinthread']
 
 export default async function DesignProof({ locale }: { locale: string }) {
   const t = await getTranslations({ locale, namespace: 'designPage.proof' })

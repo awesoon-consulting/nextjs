@@ -85,8 +85,14 @@ export default async function GamesPage({ params }: GamesPageProps) {
                         <Badge variant="accent" size="sm">
                           {game.category}
                         </Badge>
-                        <span className="text-xs text-text-muted">{game.ageRating}</span>
-                        <span className="text-xs text-text-muted">{game.price}</span>
+                        {game.comingLater ? (
+                          <span className="text-xs text-text-muted">{t('comingLater')}</span>
+                        ) : (
+                          <>
+                            <span className="text-xs text-text-muted">{game.ageRating}</span>
+                            <span className="text-xs text-text-muted">{game.price}</span>
+                          </>
+                        )}
                       </div>
                     </div>
                   </div>

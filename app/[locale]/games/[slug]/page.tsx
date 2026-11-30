@@ -55,10 +55,10 @@ export default async function GamePage({ params }: GamePageProps) {
 
   const details = [
     { label: t('category'), value: game.category },
-    { label: t('ageRating'), value: t('ageRatingValue') },
+    ...(game.comingLater ? [] : [{ label: t('ageRating'), value: t('ageRatingValue') }]),
     { label: t('session'), value: game.sessionLength },
     { label: t('players'), value: game.players },
-    { label: t('price'), value: game.price },
+    ...(game.comingLater ? [{ label: t('availability'), value: t('comingLater') }] : [{ label: t('price'), value: game.price }]),
     { label: t('platforms'), value: t('platformsValue') },
   ]
 
@@ -69,10 +69,10 @@ export default async function GamePage({ params }: GamePageProps) {
     description: game.seoSummary,
     applicationCategory: 'GameApplication',
     operatingSystem: 'iOS, Android',
-    contentRating: game.ageRating,
+    ...(game.comingLater ? {} : { contentRating: game.ageRating }),
     url: `${baseUrl}/${locale}/games/${slug}`,
     image: `${baseUrl}${game.icon}`,
-    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    ...(game.comingLater ? {} : { offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } }),
     publisher: { '@type': 'Organization', name: siteConfig.name, url: baseUrl },
   }
 
@@ -128,12 +128,20 @@ export default async function GamePage({ params }: GamePageProps) {
                 <Badge variant="accent" size="sm">
                   {game.category}
                 </Badge>
-                <Badge variant="outline" size="sm">
-                  {game.ageRating}
-                </Badge>
-                <Badge variant="outline" size="sm">
-                  {game.price}
-                </Badge>
+                {game.comingLater ? (
+                  <Badge variant="outline" size="sm">
+                    {t('comingLater')}
+                  </Badge>
+                ) : (
+                  <>
+                    <Badge variant="outline" size="sm">
+                      {game.ageRating}
+                    </Badge>
+                    <Badge variant="outline" size="sm">
+                      {game.price}
+                    </Badge>
+                  </>
+                )}
               </div>
 
               {game.appleId ? (
@@ -141,7 +149,7 @@ export default async function GamePage({ params }: GamePageProps) {
                   <GameActions game={game} locale={locale} />
                 </div>
               ) : (
-                <p className="mt-6 text-sm text-text-muted">{t('comingSoon')}</p>
+                <p className="mt-6 text-sm text-text-muted">{game.comingLater ? t('comingLater') : t('comingSoon')}</p>
               )}
             </div>
 

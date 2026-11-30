@@ -80,9 +80,9 @@ export const projects: WorkProject[] = [
     href: '/work/games-factory',
     name: { en: 'The games factory', fr: 'L’usine à jeux', es: 'La fábrica de juegos' },
     line: {
-      en: 'One repeatable system that shipped ten mobile games.',
-      fr: 'Un système reproductible qui a livré dix jeux mobiles.',
-      es: 'Un sistema repetible que publicó diez juegos móviles.',
+      en: 'One repeatable system behind a slate of mobile games, five on the way to the App Store and Google Play.',
+      fr: 'Un système reproductible derrière une série de jeux mobiles, dont cinq en route vers l’App Store et Google Play.',
+      es: 'Un sistema repetible detrás de una serie de juegos móviles, cinco de ellos en camino a la App Store y Google Play.',
     },
     system: {
       en: 'Same template, same checks, same release path for every game.',
@@ -132,18 +132,18 @@ export const projects: WorkProject[] = [
     visual: 'games',
     categories: ['games'],
     href: '/games',
-    name: { en: 'Ten Awesoon games', fr: 'Dix jeux Awesoon', es: 'Diez juegos de Awesoon' },
+    name: { en: 'Awesoon games', fr: 'Jeux Awesoon', es: 'Juegos de Awesoon' },
     line: {
       en: 'Short, calm mobile games for all ages. No account, nothing to sign up for.',
       fr: 'Des jeux mobiles courts et calmes pour tous les âges. Sans compte.',
       es: 'Juegos móviles cortos y tranquilos para todas las edades. Sin cuenta.',
     },
     system: {
-      en: 'Built on the games factory. One privacy policy and one support page cover all ten.',
-      fr: 'Construits par l’usine à jeux. Une politique et une page d’aide pour les dix.',
-      es: 'Hechos con la fábrica de juegos. Una política y una página de ayuda para los diez.',
+      en: 'Built on the games factory. One privacy policy and one support page cover every game.',
+      fr: 'Construits par l’usine à jeux. Une politique et une page d’aide pour tous les jeux.',
+      es: 'Hechos con la fábrica de juegos. Una política y una página de ayuda para todos los juegos.',
     },
-    tags: ['10 games', 'All ages', 'Offline first'],
+    tags: ['5 games on the way', 'All ages', 'Offline first'],
   },
 ]
 
@@ -241,19 +241,19 @@ export const caseStudies: CaseStudy[] = [
     categories: ['games', 'automation', 'design'],
     name: { en: 'The games factory', fr: 'L’usine à jeux', es: 'La fábrica de juegos' },
     summary: {
-      en: 'One repeatable system, ten mobile games. The same template, design kit, checks and release path behind every title.',
-      fr: 'Un système reproductible, dix jeux mobiles. Le même modèle, le même kit de design, les mêmes contrôles et le même chemin de sortie pour chaque titre.',
-      es: 'Un sistema repetible, diez juegos móviles. La misma plantilla, el mismo kit de diseño, las mismas pruebas y la misma salida detrás de cada título.',
+      en: 'One repeatable system, many mobile games. The same template, design kit, checks and release path behind every title.',
+      fr: 'Un système reproductible, plusieurs jeux mobiles. Le même modèle, le même kit de design, les mêmes contrôles et le même chemin de sortie pour chaque titre.',
+      es: 'Un sistema repetible, varios juegos móviles. La misma plantilla, el mismo kit de diseño, las mismas pruebas y la misma salida detrás de cada título.',
     },
     facts: [
-      { value: '10', label: { en: 'games shipped', fr: 'jeux livrés', es: 'juegos publicados' } },
+      { value: '5', label: { en: 'games on the way to the stores', fr: 'jeux en route vers les magasins', es: 'juegos en camino a las tiendas' } },
       { value: '1', label: { en: 'shared design kit', fr: 'kit de design commun', es: 'kit de diseño común' } },
       { value: '1', label: { en: 'privacy policy for all', fr: 'politique pour tous', es: 'política para todos' } },
     ],
     problem: {
-      en: 'Building one game is a project. Building ten the same way is a system. Without one, every title reinvents its menus, settings, privacy, store listing and release steps, and quality drifts from game to game.',
-      fr: 'Faire un jeu est un projet. En faire dix de la même façon est un système. Sans système, chaque titre réinvente ses menus, réglages, confidentialité, fiche de magasin et étapes de sortie, et la qualité varie d’un jeu à l’autre.',
-      es: 'Hacer un juego es un proyecto. Hacer diez de la misma forma es un sistema. Sin uno, cada título reinventa sus menús, ajustes, privacidad, ficha de tienda y pasos de salida, y la calidad cambia de un juego a otro.',
+      en: 'Building one game is a project. Building several the same way is a system. Without one, every title reinvents its menus, settings, privacy, store listing and release steps, and quality drifts from game to game.',
+      fr: 'Faire un jeu est un projet. En faire plusieurs de la même façon est un système. Sans système, chaque titre réinvente ses menus, réglages, confidentialité, fiche de magasin et étapes de sortie, et la qualité varie d’un jeu à l’autre.',
+      es: 'Hacer un juego es un proyecto. Hacer varios de la misma forma es un sistema. Sin uno, cada título reinventa sus menús, ajustes, privacidad, ficha de tienda y pasos de salida, y la calidad cambia de un juego a otro.',
     },
     system: {
       en: 'We built the factory first, then the games. Each new game starts from the same template and design kit, passes the same checks and leaves by the same release path. Only the idea and the play are new.',
@@ -282,24 +282,24 @@ export const caseStudies: CaseStudy[] = [
         id: 'kit',
         title: { en: 'One design kit', fr: 'Un seul kit de design', es: 'Un solo kit de diseño' },
         body: {
-          en: 'Shared shapes, motion and type sit behind all ten games, while each one keeps its own world: a drafting sheet, a bakery, a press room. The kit is why a new game looks finished early.',
-          fr: 'Formes, mouvement et typographie communs sous les dix jeux, chacun gardant son univers : une planche à dessin, une boulangerie, une salle de presse. Le kit explique pourquoi un nouveau jeu paraît fini tôt.',
-          es: 'Formas, movimiento y tipografía comunes detrás de los diez juegos, cada uno con su propio mundo: una hoja de dibujo, una panadería, una imprenta. El kit es la razón de que un juego nuevo se vea terminado pronto.',
+          en: 'Shared shapes, motion and type sit behind every game, while each one keeps its own world: a drafting sheet, a bakery, a press room. The kit is why a new game looks finished early.',
+          fr: 'Formes, mouvement et typographie communs sous tous les jeux, chacun gardant son univers : une planche à dessin, une boulangerie, une salle de presse. Le kit explique pourquoi un nouveau jeu paraît fini tôt.',
+          es: 'Formas, movimiento y tipografía comunes detrás de todos los juegos, cada uno con su propio mundo: una hoja de dibujo, una panadería, una imprenta. El kit es la razón de que un juego nuevo se vea terminado pronto.',
         },
       },
       {
         id: 'release',
         title: { en: 'One release path', fr: 'Un seul chemin de sortie', es: 'Un solo camino de salida' },
         body: {
-          en: 'Store listings follow one format, and this website reads the same copy, so the store and the site never disagree. One privacy policy and one support page cover all ten games.',
-          fr: 'Les fiches suivent un seul format et ce site lit le même texte : le magasin et le site ne se contredisent jamais. Une politique de confidentialité et une page d’aide couvrent les dix jeux.',
-          es: 'Las fichas de tienda siguen un formato y este sitio lee el mismo texto, así que la tienda y el sitio nunca se contradicen. Una política de privacidad y una página de ayuda cubren los diez juegos.',
+          en: 'Store listings follow one format, and this website reads the same copy, so the store and the site never disagree. One privacy policy and one support page cover every game.',
+          fr: 'Les fiches suivent un seul format et ce site lit le même texte : le magasin et le site ne se contredisent jamais. Une politique de confidentialité et une page d’aide couvrent tous les jeux.',
+          es: 'Las fichas de tienda siguen un formato y este sitio lee el mismo texto, así que la tienda y el sitio nunca se contradicen. Una política de privacidad y una página de ayuda cubren todos los juegos.',
         },
       },
     ],
     stack: ['Mobile', 'Shared game template', 'Design kit', 'Screen review', 'Google AdMob', 'Store listing data'],
     links: [
-      { label: { en: 'See all ten games', fr: 'Voir les dix jeux', es: 'Ver los diez juegos' }, href: '/games' },
+      { label: { en: 'See the games', fr: 'Voir les jeux', es: 'Ver los juegos' }, href: '/games' },
     ],
   },
 ]
@@ -326,9 +326,9 @@ export const workCopy = {
   eyebrow: { en: 'Our work', fr: 'Nos réalisations', es: 'Nuestro trabajo' },
   title: { en: 'Systems we have built, and how', fr: 'Les systèmes que nous avons construits, et comment', es: 'Los sistemas que hemos construido, y cómo' },
   subtitle: {
-    en: 'Software, automation, design and ten mobile games, all made with one way of working. Here is the work we can show in full.',
-    fr: 'Logiciel, automatisation, design et dix jeux mobiles, faits avec une seule méthode. Voici le travail que nous pouvons montrer en entier.',
-    es: 'Software, automatización, diseño y diez juegos móviles, hechos con una sola forma de trabajar. Este es el trabajo que podemos mostrar completo.',
+    en: 'Software, automation, design and mobile games, all made with one way of working. Here is the work we can show in full.',
+    fr: 'Logiciel, automatisation, design et jeux mobiles, faits avec une seule méthode. Voici le travail que nous pouvons montrer en entier.',
+    es: 'Software, automatización, diseño y juegos móviles, hechos con una sola forma de trabajar. Este es el trabajo que podemos mostrar completo.',
   },
   cta: { en: 'Book a 30-minute discovery call', fr: 'Réserver un appel découverte de 30 minutes', es: 'Reservar una llamada de 30 minutos' },
   seeWork: { en: 'See the work', fr: 'Voir les réalisations', es: 'Ver el trabajo' },
@@ -372,7 +372,7 @@ export const workCopy = {
   moreTitle: { en: 'More work', fr: 'Autres réalisations', es: 'Más trabajo' },
   ownWork: { en: 'Built and run by Awesoon', fr: 'Construit et géré par Awesoon', es: 'Hecho y operado por Awesoon' },
   clientWork: { en: 'Client project', fr: 'Projet client', es: 'Proyecto de cliente' },
-  gamesTitle: { en: 'Ten games from one system', fr: 'Dix jeux, un système', es: 'Diez juegos, un sistema' },
+  gamesTitle: { en: 'Games from one system', fr: 'Des jeux, un système', es: 'Juegos de un solo sistema' },
 }
 
 export interface AskTopic {
@@ -418,8 +418,8 @@ export const askTopics: AskTopic[] = [
   },
   {
     id: 'games',
-    chip: { en: 'How did you ship ten games?', fr: 'Comment avez-vous livré dix jeux ?', es: '¿Cómo publicaron diez juegos?' },
-    keywords: { en: 'game,games,mobile,app store,ten', fr: 'jeu,jeux,mobile,dix', es: 'juego,juegos,móvil,diez' },
+    chip: { en: 'How do you make so many games?', fr: 'Comment faites-vous autant de jeux ?', es: '¿Cómo hacen tantos juegos?' },
+    keywords: { en: 'game,games,mobile,app store', fr: 'jeu,jeux,mobile', es: 'juego,juegos,móvil' },
     reply: {
       en: 'We built the factory before the games: one template, one design kit, the same checks and one release path. Only the idea and the play change from game to game.',
       fr: 'Nous avons construit l’usine avant les jeux : un modèle, un kit de design, les mêmes contrôles et un chemin de sortie. Seuls l’idée et le jeu changent.',
