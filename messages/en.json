@@ -853,6 +853,7 @@
         "id": "ads",
         "h": "Advertising and what Google AdMob collects",
         "p": [
+          "Ads arrive in a later version of each game. Until then the games do not load an ad network and collect no data. This section describes what changes when they do.",
           "The games show ads served by Google AdMob. Its software is built into each game. It may collect your advertising ID, your IP address and device data such as the device model, system version, language and how you interact with ads. Google uses this to show and measure ads and to prevent fraud. The data goes to Google, under Google's own privacy policy at policies.google.com/privacy. We do not receive it. We see only aggregate earnings reports."
         ]
       },
@@ -867,6 +868,7 @@
         "id": "penny-loaf",
         "h": "Penny Loaf: which ads it shows",
         "p": [
+          "Ads arrive in a later version of each game. Until then the games do not load an ad network and collect no data. This section describes what changes when they do.",
           "Penny Loaf shows rewarded ads that you choose to watch for a bonus, such as a ten minute rush, doubled away earnings, a free look at a rival or a district opening sooner. A reward you earn is always given. One full-screen ad may show after a buyout scene closes, never during a celebration and not in the first sessions after install. It shows no banner ads and no ads when the app opens. In Settings, the Ad choices row reopens Google's consent form."
         ]
       },
@@ -994,7 +996,7 @@
         "id": "ads",
         "h": "Ads",
         "p": [
-          "The games contain ads. They are served by Google AdMob. What is collected, and how to control it, is in the privacy policy."
+          "Later versions of the games will contain ads. They are served by Google AdMob. What is collected, and how to control it, is in the privacy policy."
         ]
       },
       {

@@ -854,6 +854,7 @@
         "id": "ads",
         "h": "Publicité et données collectées par Google AdMob",
         "p": [
+          "Les publicités arrivent dans une version ultérieure de chaque jeu. D'ici là, les jeux ne chargent aucun réseau publicitaire et ne collectent aucune donnée. Cette section décrit ce qui change à ce moment-là.",
           "Les jeux affichent des publicités diffusées par Google AdMob. Son logiciel est intégré à chaque jeu. Il peut collecter votre identifiant publicitaire, votre adresse IP et des données sur l'appareil, comme le modèle, la version du système, la langue et la façon dont vous interagissez avec les publicités. Google s'en sert pour afficher et mesurer les publicités et pour prévenir la fraude. Les données vont à Google, selon la politique de confidentialité de Google (policies.google.com/privacy). Nous ne les recevons pas. Nous voyons seulement des rapports de revenus agrégés."
         ]
       },
@@ -868,6 +869,7 @@
         "id": "penny-loaf",
         "h": "Penny Loaf : les publicités affichées",
         "p": [
+          "Les publicités arrivent dans une version ultérieure de chaque jeu. D'ici là, les jeux ne chargent aucun réseau publicitaire et ne collectent aucune donnée. Cette section décrit ce qui change à ce moment-là.",
           "Penny Loaf affiche des publicités récompensées que vous choisissez de regarder pour un bonus, comme dix minutes d'affluence, des gains d'absence doublés, un coup d'œil gratuit à un rival ou un quartier ouvert plus tôt. Une récompense gagnée est toujours accordée. Une publicité plein écran peut s'afficher après la fin d'une scène de rachat, jamais pendant une célébration ni lors des premières sessions après l'installation. Le jeu n'affiche ni bannière ni publicité à l'ouverture. Dans les Réglages, la ligne Choix publicitaires rouvre le formulaire de consentement de Google."
         ]
       },
@@ -995,7 +997,7 @@
         "id": "ads",
         "h": "Publicités",
         "p": [
-          "Les jeux contiennent des publicités. Elles sont diffusées par Google AdMob. Ce qui est collecté, et comment le contrôler, figure dans la politique de confidentialité."
+          "Les versions ultérieures des jeux contiendront des publicités. Elles sont diffusées par Google AdMob. Ce qui est collecté, et comment le contrôler, figure dans la politique de confidentialité."
         ]
       },
       {

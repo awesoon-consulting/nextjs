@@ -854,6 +854,7 @@
         "id": "ads",
         "h": "Publicidad y qué recopila Google AdMob",
         "p": [
+          "Los anuncios llegarán en una versión posterior de cada juego. Hasta entonces, los juegos no cargan ninguna red publicitaria y no recogen datos. Esta sección describe qué cambia cuando lleguen.",
           "Los juegos muestran anuncios que sirve Google AdMob. Su software está integrado en cada juego. Puede recopilar tu identificador de publicidad, tu dirección IP y datos del dispositivo, como el modelo, la versión del sistema, el idioma y cómo interactúas con los anuncios. Google lo usa para mostrar y medir anuncios y para prevenir el fraude. Los datos van a Google, según la política de privacidad de Google (policies.google.com/privacy). Nosotros no los recibimos. Solo vemos informes agregados de ingresos."
         ]
       },
@@ -868,6 +869,7 @@
         "id": "penny-loaf",
         "h": "Penny Loaf: qué anuncios muestra",
         "p": [
+          "Los anuncios llegarán en una versión posterior de cada juego. Hasta entonces, los juegos no cargan ninguna red publicitaria y no recogen datos. Esta sección describe qué cambia cuando lleguen.",
           "Penny Loaf muestra anuncios con recompensa que eliges ver a cambio de un bonus, como diez minutos de hora punta, ganancias de ausencia dobles, un vistazo gratis a un rival o un barrio que se abre antes. Una recompensa ganada siempre se entrega. Puede aparecer un anuncio a pantalla completa al cerrar una escena de compra, nunca durante una celebración ni en las primeras sesiones tras instalar. No muestra banners ni anuncios al abrir la aplicación. En Ajustes, la fila Opciones de anuncios vuelve a abrir el formulario de consentimiento de Google."
         ]
       },
@@ -995,7 +997,7 @@
         "id": "ads",
         "h": "Anuncios",
         "p": [
-          "Los juegos contienen anuncios. Los sirve Google AdMob. Lo que se recopila, y cómo controlarlo, está en la política de privacidad."
+          "Las versiones posteriores de los juegos contendrán anuncios. Los sirve Google AdMob. Lo que se recopila, y cómo controlarlo, está en la política de privacidad."
         ]
       },
       {
