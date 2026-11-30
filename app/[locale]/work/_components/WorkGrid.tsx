@@ -57,7 +57,7 @@ export default function WorkGrid({ items, tabs, filterLabel, systemLabel, openLa
 
       <ul className="mt-8 grid gap-5 md:grid-cols-6">
         {shown.map((item, i) => (
-          <li key={`${active}-${item.id}`} className={`${s.reveal} ${active === 'all' ? (item.featured ? 'md:col-span-3' : 'md:col-span-2') : 'md:col-span-3'}`} style={{ animationDelay: `${i * 60}ms` }}>
+          <li key={`${active}-${item.id}`} className={`${s.reveal} ${active === 'all' && items.length % 3 === 0 ? (item.featured ? 'md:col-span-3' : 'md:col-span-2') : 'md:col-span-3'}`} style={{ animationDelay: `${i * 60}ms` }}>
             <Link
               href={item.href}
               className="group flex h-full flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-[#111827] transition-colors hover:border-white/[0.2] hover:bg-[#151C2B] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00AEEF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0A0A0A]"
