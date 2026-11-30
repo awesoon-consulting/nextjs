@@ -6,6 +6,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { getLocalizedGames } from '@/src/data/games'
 import { siteConfig } from '@/src/config/site'
 import Badge from '@/src/components/ui/Badge'
+import GameActions from './_components/GameActions'
 
 interface GamesPageProps {
   params: Promise<{ locale: string }>
@@ -60,32 +61,47 @@ export default async function GamesPage({ params }: GamesPageProps) {
           <ul className="grid gap-6 sm:grid-cols-2">
             {games.map((game) => (
               <li key={game.slug}>
-                <Link
-                  href={`/${locale}/games/${game.slug}`}
-                  className="group flex gap-5 rounded-xl border border-neutral-200 bg-white p-5 transition-colors focus:outline-none dark:border-white/[0.08] dark:bg-[#111827] dark:hover:border-white/[0.16] dark:hover:bg-[#151C2B]"
-                >
-                  <Image
-                    src={game.icon}
-                    alt=""
-                    width={72}
-                    height={72}
-                    className="h-18 w-18 shrink-0 rounded-2xl"
-                    style={{ height: 72, width: 72 }}
-                  />
-                  <div className="min-w-0">
-                    <h2 className="font-heading font-bold text-xl text-text-primary">
-                      {game.name}
-                    </h2>
-                    <p className="text-sm text-text-secondary mt-1">{game.tagline}</p>
-                    <div className="mt-3 flex flex-wrap items-center gap-2">
-                      <Badge variant="accent" size="sm">
-                        {game.category}
-                      </Badge>
-                      <span className="text-xs text-text-muted">{game.ageRating}</span>
-                      <span className="text-xs text-text-muted">{game.price}</span>
+                <article className="flex h-full flex-col gap-4 rounded-xl border border-neutral-200 bg-white p-5 dark:border-white/[0.08] dark:bg-[#111827]">
+                  <div className="flex gap-5">
+                    <Image
+                      src={game.icon}
+                      alt=""
+                      width={72}
+                      height={72}
+                      className="h-18 w-18 shrink-0 rounded-2xl"
+                      style={{ height: 72, width: 72 }}
+                    />
+                    <div className="min-w-0">
+                      <h2 className="font-heading font-bold text-xl text-text-primary">
+                        <Link
+                          href={`/${locale}/games/${game.slug}`}
+                          className="underline-offset-4 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded"
+                        >
+                          {game.name}
+                        </Link>
+                      </h2>
+                      <p className="text-sm text-text-secondary mt-1">{game.tagline}</p>
+                      <div className="mt-3 flex flex-wrap items-center gap-2">
+                        <Badge variant="accent" size="sm">
+                          {game.category}
+                        </Badge>
+                        <span className="text-xs text-text-muted">{game.ageRating}</span>
+                        <span className="text-xs text-text-muted">{game.price}</span>
+                      </div>
                     </div>
                   </div>
-                </Link>
+                  <p className="text-sm text-text-secondary">{game.heroBlurb}</p>
+                  <div className="mt-auto">
+                    <GameActions game={game} locale={locale} />
+                    <p className="mt-4 text-xs text-text-muted">
+                      <Link href={`/${locale}/games/privacy`} className="underline underline-offset-4 hover:text-text-primary">{t('privacyLink')}</Link>{' '}
+                      <span aria-hidden="true">·</span>{' '}
+                      <Link href={`/${locale}/games/terms`} className="underline underline-offset-4 hover:text-text-primary">{t('termsLink')}</Link>{' '}
+                      <span aria-hidden="true">·</span>{' '}
+                      <Link href={`/${locale}/games/support`} className="underline underline-offset-4 hover:text-text-primary">{t('supportLink')}</Link>
+                    </p>
+                  </div>
+                </article>
               </li>
             ))}
           </ul>
@@ -96,10 +112,15 @@ export default async function GamesPage({ params }: GamesPageProps) {
               {t('privacyLink')}
             </Link>{' '}
             <span aria-hidden="true">·</span>{' '}
+            <Link href={`/${locale}/games/terms`} className="text-[#7D9CCB] underline underline-offset-4 hover:text-[#FAFAFA]">
+              {t('termsLink')}
+            </Link>{' '}
+            <span aria-hidden="true">·</span>{' '}
             <Link href={`/${locale}/games/support`} className="text-[#7D9CCB] underline underline-offset-4 hover:text-[#FAFAFA]">
               {t('supportLink')}
             </Link>
           </p>
+          <p className="mt-4 text-sm text-text-muted">{t('studioCredit')}</p>
         </div>
       </section>
       <RelatedSpokes slugs={['maintenance']} locale={locale} />

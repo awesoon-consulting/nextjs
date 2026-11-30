@@ -1,5 +1,5 @@
 /**
- * The ten Awesoon games. Each entry drives /games and /games/[slug]:
+ * The ten Awesoon games (five new titles first, then the five that keep their names). Each entry drives /games and /games/[slug]:
  * hero, screenshots, how to play, who it is for, age rating and FAQ.
  *
  * Copy comes from the shipping store listings, so the site and the App Store
@@ -38,6 +38,10 @@ export type GameTranslation = Pick<
 export interface GameData {
   slug: string
   name: string
+  /** Name as listed in the stores, where it differs from the short name. */
+  storeName?: string
+  appleId?: string
+  androidPackage?: string
   bundleId: string
   accent: string
   icon: string
@@ -60,635 +64,795 @@ export interface GameData {
 
 export const games: GameData[] = [
   {
-    slug: 'stack-snap',
-    name: 'Stack Snap',
-    bundleId: 'com.awesoontechnologies.stacksnap',
-    accent: '#1E3A5F',
-    icon: '/images/games/stack-snap/icon.webp',
-    category: 'One-tap arcade',
-    ageRating: '4+',
-    players: 'One player',
-    price: 'Free',
-    sessionLength: 'About 20 seconds a run',
-    tagline: 'One tap. Build it true.',
-    heroBlurb:
-      "A one-tap stacker drawn as an architect's drafting sheet. A block slides across the page, you tap to drop it, and anything hanging over the edge is sliced off for good.",
-    howToPlay: [
-      {
-        title: 'Tap to drop',
-        body: 'A block slides left and right above the tower. Tap anywhere to drop it.',
-      },
-      {
-        title: 'Watch the overhang',
-        body: 'Whatever misses the block below is cut away, so the tower gets narrower with every sloppy drop.',
-      },
-      {
-        title: 'Keep the rhythm',
-        body: 'The slide speeds up as you climb. Land a few blocks dead on and the next one earns a little width back.',
-      },
-    ],
-    features: [
-      'A daily height target with a streak, so there is a reason to come back tomorrow',
-      'Drafting stamps that unlock new sheet tints: Trace, Blueprint and Mylar',
-      'Your height, your best and the width you have left, dimensioned as you build',
-      'Sound and haptics you can switch off, and a How to Play sheet drawn as figures',
-    ],
-    whoFor: [
-      'Anyone who likes a game they can finish while the kettle boils',
-      'Players who want precision rather than button mashing',
-      'People who would rather look at a drafting sheet than a cartoon',
-    ],
-    faq: [
-      {
-        q: 'How long is a game?',
-        a: 'About twenty seconds. The tower narrows quickly, and one bad drop ends it.',
-      },
-      {
-        q: 'Does it work offline?',
-        a: 'Yes. There is no account and no connection needed, ever.',
-      },
-      {
-        q: 'What is the daily challenge?',
-        a: 'A new target height every day. Clear it to earn a stamp and keep your streak going.',
-      },
-    ],
-    seoSummary:
-      "Stack Snap is a free one-tap stacking game drawn as an architect's drafting sheet. Drop blocks, keep the tower true, and clear a new height target every day. Offline, no account.",
-    keywords: ['stacking game', 'one tap game', 'tower builder', 'daily challenge', 'offline game'],
-    screenshots: [
-      {
-        src: '/images/games/stack-snap/01-home.webp',
-        alt: 'The Stack Snap title sheet, with a dimensioned tower on graph paper',
-      },
-      {
-        src: '/images/games/stack-snap/02-revision.webp',
-        alt: 'A run ending, with the overhang marked in orange on a revision cloud',
-      },
-      {
-        src: '/images/games/stack-snap/03-how-to-play.webp',
-        alt: 'The How to Play sheet showing three annotated figures',
-      },
-      {
-        src: '/images/games/stack-snap/04-sheets.webp',
-        alt: 'The sheet tints screen with Vellum, Trace, Blueprint and Mylar',
-      },
-    ],
-    translations: {
-      fr: {
-        tagline: 'Une touche. Bâtissez juste.',
-        category: 'Arcade à une touche',
-        sessionLength: 'Environ 20 secondes par partie',
-        heroBlurb:
-          "Un jeu d'empilement à une touche dessiné comme une planche d'architecte. Un bloc glisse sur la page, vous touchez pour le déposer, et tout ce qui dépasse est coupé définitivement.",
-        howToPlay: [
-          {
-            title: 'Touchez pour déposer',
-            body: "Un bloc glisse de gauche à droite au-dessus de la tour. Touchez n'importe où pour le laisser tomber.",
-          },
-          {
-            title: 'Surveillez le débord',
-            body: 'Tout ce qui manque le bloc du dessous est coupé : chaque dépôt approximatif rétrécit la tour.',
-          },
-          {
-            title: 'Gardez le rythme',
-            body: "La glissade accélère à mesure que vous montez. Quelques dépôts parfaits d'affilée redonnent un peu de largeur.",
-          },
-        ],
-        features: [
-          'Un objectif de hauteur quotidien et une série à entretenir',
-          'Des tampons de dessin qui débloquent de nouvelles teintes de papier : Trace, Blueprint et Mylar',
-          'Votre hauteur, votre record et la largeur restante, cotés pendant que vous bâtissez',
-          'Sons et vibrations désactivables, et une fiche Comment jouer dessinée en figures',
-        ],
-        whoFor: [
-          'Ceux qui aiment une partie qui se termine avant que la bouilloire siffle',
-          'Les joueurs qui préfèrent la précision au matraquage de boutons',
-          'Les amateurs de planches à dessin plutôt que de dessins animés',
-        ],
-        faq: [
-          {
-            q: 'Combien de temps dure une partie ?',
-            a: 'Une vingtaine de secondes. La tour rétrécit vite et un mauvais dépôt suffit.',
-          },
-          {
-            q: 'Le jeu fonctionne-t-il hors ligne ?',
-            a: 'Oui. Aucun compte et aucune connexion, jamais.',
-          },
-          {
-            q: "Qu'est-ce que le défi quotidien ?",
-            a: 'Une nouvelle hauteur cible chaque jour. Atteignez-la pour gagner un tampon et prolonger votre série.',
-          },
-        ],
-        seoSummary:
-          "Stack Snap est un jeu d'empilement gratuit à une touche, dessiné comme une planche d'architecte. Déposez les blocs, gardez la tour droite et relevez un défi de hauteur chaque jour. Hors ligne, sans compte.",
-        screenshots: [
-          {
-            src: '/images/games/stack-snap/01-home.webp',
-            alt: "L'écran titre de Stack Snap, avec une tour cotée sur papier millimétré",
-          },
-          {
-            src: '/images/games/stack-snap/02-revision.webp',
-            alt: 'Une partie qui se termine, le débord marqué en orange dans un nuage de révision',
-          },
-          {
-            src: '/images/games/stack-snap/03-how-to-play.webp',
-            alt: 'La fiche Comment jouer avec trois figures annotées',
-          },
-          {
-            src: '/images/games/stack-snap/04-sheets.webp',
-            alt: "L'écran des teintes de papier : Vellum, Trace, Blueprint et Mylar",
-          },
-        ],
-      },
-      es: {
-        tagline: 'Un toque. Constrúyela recta.',
-        category: 'Arcade de un toque',
-        sessionLength: 'Unos 20 segundos por partida',
-        heroBlurb:
-          'Un juego de apilar de un solo toque dibujado como un plano de arquitecto. Un bloque se desliza por la hoja, tocas para soltarlo y todo lo que sobresale se recorta para siempre.',
-        howToPlay: [
-          {
-            title: 'Toca para soltar',
-            body: 'Un bloque se desliza de lado a lado sobre la torre. Toca en cualquier parte para soltarlo.',
-          },
-          {
-            title: 'Vigila el saliente',
-            body: 'Lo que no cae sobre el bloque de abajo se recorta, así que cada suelta descuidada estrecha la torre.',
-          },
-          {
-            title: 'Mantén el ritmo',
-            body: 'El deslizamiento se acelera según subes. Unas cuantas sueltas perfectas seguidas devuelven algo de anchura.',
-          },
-        ],
-        features: [
-          'Un objetivo de altura diario con una racha que mantener',
-          'Sellos de dibujo que desbloquean nuevos tonos de papel: Trace, Blueprint y Mylar',
-          'Tu altura, tu récord y la anchura que te queda, acotados mientras construyes',
-          'Sonido y vibración desactivables, y una hoja de Cómo jugar dibujada con figuras',
-        ],
-        whoFor: [
-          'Quien quiera una partida que termina antes de que hierva el agua',
-          'Jugadores que prefieren la precisión al aporreo de botones',
-          'Quien prefiera mirar un plano antes que un dibujo animado',
-        ],
-        faq: [
-          {
-            q: '¿Cuánto dura una partida?',
-            a: 'Unos veinte segundos. La torre se estrecha rápido y basta una mala suelta.',
-          },
-          {
-            q: '¿Funciona sin conexión?',
-            a: 'Sí. No hay cuenta ni hace falta conexión, nunca.',
-          },
-          {
-            q: '¿Qué es el reto diario?',
-            a: 'Una altura objetivo nueva cada día. Supérala para ganar un sello y mantener la racha.',
-          },
-        ],
-        seoSummary:
-          'Stack Snap es un juego gratuito de apilar de un toque dibujado como un plano de arquitecto. Suelta bloques, mantén la torre recta y supera un objetivo de altura cada día. Sin conexión y sin cuenta.',
-        screenshots: [
-          {
-            src: '/images/games/stack-snap/01-home.webp',
-            alt: 'La pantalla de título de Stack Snap, con una torre acotada sobre papel milimetrado',
-          },
-          {
-            src: '/images/games/stack-snap/02-revision.webp',
-            alt: 'Una partida que termina, con el saliente marcado en naranja en una nube de revisión',
-          },
-          {
-            src: '/images/games/stack-snap/03-how-to-play.webp',
-            alt: 'La hoja de Cómo jugar con tres figuras anotadas',
-          },
-          {
-            src: '/images/games/stack-snap/04-sheets.webp',
-            alt: 'La pantalla de tonos de papel: Vellum, Trace, Blueprint y Mylar',
-          },
-        ],
-      },
-    },
-  },
-  {
-    slug: 'loop-weaver',
-    name: 'Loop Weaver',
-    bundleId: 'com.awesoontechnologies.loopweaver',
-    accent: '#1F5FA8',
-    icon: '/images/games/loop-weaver/icon.webp',
-    category: 'Line puzzle',
-    ageRating: '4+',
-    players: 'One player',
-    price: 'Free',
-    sessionLength: 'A few minutes a board, no timer',
-    tagline: 'Draw the line. Cross nothing.',
-    heroBlurb:
-      'A line puzzle drawn as a printed metro map. Connect every pair of stations without two lines ever sharing track, and fill the whole grid for three stars.',
-    howToPlay: [
-      {
-        title: 'Drag between stations',
-        body: 'Start at a station and drag a route to its matching pair. Lines bend at forty-five degrees, like a real transit map.',
-      },
-      {
-        title: 'Never share track',
-        body: 'Cross another route and it is cut back to where you entered. Every pair has to be connected at once.',
-      },
-      {
-        title: 'Fill the grid',
-        body: 'Connecting all pairs solves the board. Covering every square earns the third star.',
-      },
-    ],
-    features: [
-      'Levels generated from the line number, so they never run out and never repeat',
-      'Boards grow from five by five up to nine by nine as you go',
-      'Undo, plus a hint that lays part of a route when you are stuck',
-      'Route Symbols marks every station with a shape as well as a colour',
-    ],
-    whoFor: [
-      'Puzzle players who want to think, not react',
-      'Anyone who finds timers stressful; this game has none and no way to lose',
-      'People who like transit maps, wiring diagrams and tidy solutions',
-    ],
-    faq: [
-      {
-        q: 'Is there a timer?',
-        a: 'No. There is no clock and no fail state. A board waits as long as you do.',
-      },
-      {
-        q: 'Do the levels run out?',
-        a: 'No. They are generated from the line number, so line 200 exists and is the same for everyone.',
-      },
-      {
-        q: 'I am colour blind. Can I play?',
-        a: 'Yes. Route Symbols adds a distinct shape to every station and legend row.',
-      },
-    ],
-    seoSummary:
-      'Loop Weaver is a free connect-the-stations puzzle drawn as a metro map. No timer, no fail state, endless generated boards, and a colour-blind mode. Plays offline.',
-    keywords: ['line puzzle', 'connect puzzle', 'metro map game', 'relaxing puzzle', 'no timer'],
-    screenshots: [
-      {
-        src: '/images/games/loop-weaver/01-home.webp',
-        alt: 'The Loop Weaver title screen with a hand-drawn transit map',
-      },
-      {
-        src: '/images/games/loop-weaver/02-routing.webp',
-        alt: 'A six by six board part routed, with a station legend below',
-      },
-      {
-        src: '/images/games/loop-weaver/03-line-complete.webp',
-        alt: 'A solved board with three stars and full grid coverage',
-      },
-      {
-        src: '/images/games/loop-weaver/04-line-index.webp',
-        alt: 'The Line Index listing solved lines and their stars',
-      },
-    ],
-    translations: {
-      fr: {
-        tagline: 'Tracez la ligne. Ne croisez rien.',
-        category: 'Casse-tête de tracés',
-        sessionLength: 'Quelques minutes par plan, sans chrono',
-        heroBlurb:
-          "Un casse-tête de tracés dessiné comme un plan de métro imprimé. Reliez chaque paire de stations sans qu'aucune ligne n'en croise une autre, et remplissez toute la grille pour trois étoiles.",
-        howToPlay: [
-          {
-            title: 'Glissez entre les stations',
-            body: "Partez d'une station et tracez jusqu'à sa jumelle. Les lignes plient à quarante-cinq degrés, comme sur un vrai plan.",
-          },
-          {
-            title: 'Ne partagez jamais la voie',
-            body: "Croisez un autre tracé et il est coupé à l'endroit où vous êtes entré. Toutes les paires doivent être reliées en même temps.",
-          },
-          {
-            title: 'Remplissez la grille',
-            body: 'Relier toutes les paires résout le plan. Couvrir chaque case donne la troisième étoile.',
-          },
-        ],
-        features: [
-          'Des niveaux générés à partir du numéro de ligne : jamais épuisés, jamais répétés',
-          'Des grilles qui passent de cinq sur cinq à neuf sur neuf',
-          'Annulation, plus un indice qui pose une partie du tracé quand vous bloquez',
-          'Le mode Symboles ajoute une forme à chaque station en plus de la couleur',
-        ],
-        whoFor: [
-          'Les amateurs de casse-tête qui veulent réfléchir, pas réagir',
-          "Ceux que les chronos stressent : il n'y en a aucun et on ne peut pas perdre",
-          'Les amoureux des plans de métro, des schémas et des solutions propres',
-        ],
-        faq: [
-          {
-            q: 'Y a-t-il un chronomètre ?',
-            a: 'Non. Aucune horloge, aucune défaite possible. Le plan vous attend.',
-          },
-          {
-            q: "Les niveaux s'épuisent-ils ?",
-            a: 'Non. Ils sont générés à partir du numéro de ligne, donc la ligne 200 existe et elle est identique pour tout le monde.',
-          },
-          {
-            q: 'Je suis daltonien, puis-je jouer ?',
-            a: 'Oui. Le mode Symboles ajoute une forme distincte à chaque station et à chaque ligne de la légende.',
-          },
-        ],
-        seoSummary:
-          "Loop Weaver est un casse-tête gratuit où l'on relie des stations sur un plan de métro. Sans chrono, sans défaite, avec des grilles générées à l'infini et un mode daltonien. Fonctionne hors ligne.",
-        screenshots: [
-          {
-            src: '/images/games/loop-weaver/01-home.webp',
-            alt: "L'écran titre de Loop Weaver avec un plan de transport dessiné à la main",
-          },
-          {
-            src: '/images/games/loop-weaver/02-routing.webp',
-            alt: 'Une grille de six sur six partiellement tracée, avec la légende des lignes',
-          },
-          {
-            src: '/images/games/loop-weaver/03-line-complete.webp',
-            alt: 'Un plan résolu avec trois étoiles et la grille entièrement couverte',
-          },
-          {
-            src: '/images/games/loop-weaver/04-line-index.webp',
-            alt: "L'index des lignes résolues et de leurs étoiles",
-          },
-        ],
-      },
-      es: {
-        tagline: 'Traza la línea. No cruces nada.',
-        category: 'Puzle de trazados',
-        sessionLength: 'Unos minutos por plano, sin reloj',
-        heroBlurb:
-          'Un puzle de trazados dibujado como un plano de metro impreso. Conecta cada pareja de estaciones sin que dos líneas compartan vía, y cubre toda la cuadrícula para conseguir tres estrellas.',
-        howToPlay: [
-          {
-            title: 'Arrastra entre estaciones',
-            body: 'Empieza en una estación y arrastra hasta su pareja. Las líneas giran a cuarenta y cinco grados, como en un plano real.',
-          },
-          {
-            title: 'Nunca compartas vía',
-            body: 'Si cruzas otro trazado, este se recorta hasta donde entraste. Todas las parejas deben estar conectadas a la vez.',
-          },
-          {
-            title: 'Cubre la cuadrícula',
-            body: 'Conectar todas las parejas resuelve el plano. Cubrir cada casilla da la tercera estrella.',
-          },
-        ],
-        features: [
-          'Niveles generados a partir del número de línea: nunca se acaban ni se repiten',
-          'Cuadrículas que crecen de cinco por cinco a nueve por nueve',
-          'Deshacer, y una pista que coloca parte del trazado cuando te atascas',
-          'El modo Símbolos marca cada estación con una forma además del color',
-        ],
-        whoFor: [
-          'Aficionados a los puzles que quieren pensar, no reaccionar',
-          'Quien se agobia con los cronómetros: aquí no hay ninguno ni se puede perder',
-          'Quien disfruta de los planos de metro, los esquemas y las soluciones limpias',
-        ],
-        faq: [
-          {
-            q: '¿Hay cronómetro?',
-            a: 'No. No hay reloj ni forma de perder. El plano espera lo que haga falta.',
-          },
-          {
-            q: '¿Se acaban los niveles?',
-            a: 'No. Se generan a partir del número de línea, así que la línea 200 existe y es igual para todo el mundo.',
-          },
-          {
-            q: 'Soy daltónico, ¿puedo jugar?',
-            a: 'Sí. El modo Símbolos añade una forma distinta a cada estación y a cada fila de la leyenda.',
-          },
-        ],
-        seoSummary:
-          'Loop Weaver es un puzle gratuito de conectar estaciones en un plano de metro. Sin reloj, sin derrota, con cuadrículas generadas infinitas y modo para daltonismo. Funciona sin conexión.',
-        screenshots: [
-          {
-            src: '/images/games/loop-weaver/01-home.webp',
-            alt: 'La pantalla de título de Loop Weaver con un plano de transporte dibujado a mano',
-          },
-          {
-            src: '/images/games/loop-weaver/02-routing.webp',
-            alt: 'Una cuadrícula de seis por seis a medio trazar, con la leyenda de líneas',
-          },
-          {
-            src: '/images/games/loop-weaver/03-line-complete.webp',
-            alt: 'Un plano resuelto con tres estrellas y la cuadrícula cubierta',
-          },
-          {
-            src: '/images/games/loop-weaver/04-line-index.webp',
-            alt: 'El índice de líneas resueltas y sus estrellas',
-          },
-        ],
-      },
-    },
-  },
-  {
-    slug: 'tidy-tiles',
-    name: 'Tidy Tiles',
-    bundleId: 'com.awesoontechnologies.tidytiles',
-    accent: '#B08A3E',
-    icon: '/images/games/tidy-tiles/icon.webp',
+    slug: 'amber-drawers',
+    name: 'Amber Drawers',
+    storeName: 'Amber Drawers',
+    appleId: '6840837657',
+    androidPackage: 'com.awesoontechnologies.dtpscwx',
+    bundleId: 'com.awesoontechnologies.dtpscwx',
+    accent: '#B7791F',
+    icon: '/images/games/amber-drawers/icon.webp',
     category: 'Sorting puzzle',
     ageRating: '4+',
     players: 'One player',
     price: 'Free',
-    sessionLength: 'A few minutes a ledger, no timer',
-    tagline: 'An apothecary sorting puzzle',
+    sessionLength: 'No timer, as long as you like',
+    tagline: 'A sorting puzzle in a cabinet',
     heroBlurb:
-      'Pour coloured tinctures between apothecary bottles until each colour stands alone. Every shelf is built backwards from a finished one, so every puzzle can be solved.',
+      'Pour tinctures between glass vessels in an apothecary cabinet until every colour sits in one vessel. Then the shelf slides into a drawer that closes with a knock. There is no timer and no lives.',
     howToPlay: [
       {
-        title: 'Lift a bottle',
-        body: 'Tap a vessel to pick it up. Tap it again to put it back.',
+        title: 'Drag or tap to pour',
+        body: 'Drag a vessel over another, or tap one and then the other. The run of matching colour on top pours across, as far as the space allows.',
       },
       {
-        title: 'Pour it',
-        body: 'Tap a second vessel to pour. The whole run of matching tincture on top moves, as far as there is room.',
+        title: 'Sort the shelf',
+        body: 'Fill each vessel with a single colour and the shelf slides into a drawer.',
       },
       {
-        title: 'Seal the ledger',
-        body: 'When every colour sits alone in one bottle, the ledger is sealed in red wax and the next shelf is drawn.',
+        title: 'Meet new rules',
+        body: 'Clouded layers, tall flasks, decanters that only pour out and funnel jars that only take in arrive one at a time, then they combine.',
       },
     ],
     features: [
-      'Every level generated backwards from a solved shelf, so none of them are impossible',
-      'Shelves grow from three tinctures up to nine',
-      'Undo a pour, restart the shelf, or add one extra empty vessel',
-      'Inked Symbols marks every tincture with its own symbol for colour-blind play',
+      'Every drawer is built backwards from a finished shelf, so every one can be solved',
+      'Unlimited free undo, and a hint that tells you its cost first',
+      'A cabinet that keeps every drawer you have filled, with stars, plus a daily puzzle',
+      'Symbols mode marks every tincture with its own mark for colour-blind play',
     ],
     whoFor: [
-      'Players who like water sort and ball sort puzzles but want a setting with some character',
-      'Anyone who wants a calm puzzle with no timer and no lives',
-      'People who have been burned by sorting games that hand out unsolvable boards',
+      'People who like to sort things out without a clock',
+      'Players who want to undo freely and take their time',
+      'Colour-blind players, with a symbols mode built in',
     ],
     faq: [
       {
-        q: 'Can a shelf be impossible?',
-        a: 'No. Each one is generated backwards from a finished shelf, so a solution always exists.',
+        q: 'Is there a timer?',
+        a: 'No. There is no timer and no lives, and undo is free and unlimited.',
       },
       {
-        q: 'Are there lives or energy?',
-        a: 'No. Play as long as you like, and restart a shelf as often as you like.',
+        q: 'Can every drawer be solved?',
+        a: 'Yes. Each one is built backwards from a finished shelf.',
       },
       {
-        q: 'Does it need an internet connection?',
-        a: 'No. Everything runs on the device and nothing is uploaded.',
+        q: 'Does it work offline?',
+        a: 'Yes. There is no account, and it plays fully offline.',
       },
     ],
     seoSummary:
-      "Tidy Tiles is a free colour sorting puzzle set in an old chemist's shop. Every shelf is provably solvable, there is no timer and no lives, and it plays offline.",
-    keywords: [
-      'color sort puzzle',
-      'water sort',
-      'sorting game',
-      'relaxing puzzle',
-      'offline puzzle',
-    ],
-    screenshots: [
-      {
-        src: '/images/games/tidy-tiles/01-home.webp',
-        alt: 'The Tidy Tiles shop sign with three sorted tincture bottles',
-      },
-      {
-        src: '/images/games/tidy-tiles/02-shelf-pour.webp',
-        alt: 'A shelf of nine bottles mid-puzzle with one vessel lifted',
-      },
-      {
-        src: '/images/games/tidy-tiles/03-the-shelf.webp',
-        alt: 'The Shelf, a ledger of sealed puzzles with wax seals',
-      },
-      {
-        src: '/images/games/tidy-tiles/04-how-to-mix.webp',
-        alt: 'How to Mix, three annotated prescription tags explaining the rules',
-      },
-    ],
+      'Amber Drawers is a free sorting puzzle set in an apothecary cabinet. Pour tinctures between glass vessels and fill the drawers, with no timer and no lives. Offline, no account.',
+    keywords: ['sorting puzzle', 'color sort', 'potion puzzle', 'no timer', 'offline game'],
+    screenshots: [],
     translations: {
       fr: {
-        tagline: "Un casse-tête de tri d'apothicaire",
-        category: 'Casse-tête de tri',
-        sessionLength: 'Quelques minutes par registre, sans chrono',
+        tagline: 'Un puzzle de tri dans une armoire',
+        category: 'Puzzle de tri',
+        sessionLength: 'Sans minuteur, à votre rythme',
         heroBlurb:
-          "Versez des teintures colorées entre des flacons d'apothicaire jusqu'à ce que chaque couleur soit seule. Chaque étagère est construite à rebours depuis une étagère finie : tous les casse-têtes ont une solution.",
+          "Versez des teintures entre des flacons de verre dans une armoire d'apothicaire, jusqu'à ce que chaque couleur soit dans un seul flacon. L'étagère glisse alors dans un tiroir qui se ferme d'un petit coup sec. Pas de minuteur, pas de vies.",
         howToPlay: [
           {
-            title: 'Soulevez un flacon',
-            body: 'Touchez un flacon pour le prendre. Touchez-le de nouveau pour le reposer.',
+            title: 'Glissez ou touchez pour verser',
+            body: "Glissez un flacon sur un autre, ou touchez l'un puis l'autre. La série de la même couleur, au-dessus, se verse aussi loin que la place le permet.",
           },
           {
-            title: 'Versez',
-            body: 'Touchez un second flacon pour verser. Toute la série de teinture identique du dessus se déplace, dans la limite de la place.',
+            title: "Triez l'étagère",
+            body: "Remplissez chaque flacon d'une seule couleur et l'étagère glisse dans un tiroir.",
           },
           {
-            title: 'Scellez le registre',
-            body: "Quand chaque couleur occupe un seul flacon, le registre est scellé à la cire rouge et l'étagère suivante est dressée.",
+            title: 'Découvrez de nouvelles règles',
+            body: "Couches troubles, flacons hauts, carafes qui ne font que verser et entonnoirs qui ne font que recevoir arrivent une à une, puis se combinent.",
           },
         ],
         features: [
-          "Chaque niveau généré à rebours depuis une étagère résolue : aucun n'est impossible",
-          'Des étagères qui passent de trois teintures à neuf',
-          "Annulez une transvasion, recommencez l'étagère ou ajoutez un flacon vide",
-          "Le mode Symboles encrés marque chaque teinture d'un signe pour le daltonisme",
+          "Chaque tiroir est construit à rebours à partir d'une étagère terminée, donc chacun a une solution",
+          "Annulation illimitée et gratuite, et un indice qui annonce son coût d'abord",
+          "Une armoire qui garde chaque tiroir rempli, avec ses étoiles, et un puzzle quotidien",
+          "Un mode symboles marque chaque teinture d'un signe propre, pour les joueurs daltoniens",
         ],
         whoFor: [
-          'Les amateurs de tri de liquides qui veulent un décor avec du caractère',
-          'Ceux qui cherchent un casse-tête calme, sans chrono ni vies',
-          'Ceux qui en ont assez des jeux de tri qui distribuent des grilles insolubles',
+          'Ceux qui aiment mettre de l\'ordre sans chronomètre',
+          'Les joueurs qui veulent annuler librement et prendre leur temps',
+          'Les joueurs daltoniens, avec un mode symboles intégré',
         ],
         faq: [
           {
-            q: 'Une étagère peut-elle être impossible ?',
-            a: 'Non. Chacune est générée à rebours depuis une étagère finie : une solution existe toujours.',
+            q: 'Y a-t-il un minuteur ?',
+            a: "Non. Ni minuteur ni vies, et l'annulation est gratuite et illimitée.",
           },
           {
-            q: "Y a-t-il des vies ou de l'énergie ?",
-            a: 'Non. Jouez autant que vous voulez et recommencez une étagère aussi souvent que nécessaire.',
+            q: 'Chaque tiroir a-t-il une solution ?',
+            a: "Oui. Chacun est construit à rebours à partir d'une étagère terminée.",
           },
           {
-            q: 'Faut-il une connexion Internet ?',
-            a: "Non. Tout se passe sur l'appareil et rien n'est téléversé.",
+            q: 'Le jeu fonctionne-t-il hors ligne ?',
+            a: 'Oui. Aucun compte, et il se joue entièrement hors ligne.',
           },
         ],
         seoSummary:
-          'Tidy Tiles est un casse-tête de tri de couleurs gratuit dans une vieille pharmacie. Chaque étagère a une solution garantie, sans chrono ni vies, et fonctionne hors ligne.',
-        screenshots: [
-          {
-            src: '/images/games/tidy-tiles/01-home.webp',
-            alt: "L'enseigne de Tidy Tiles avec trois flacons de teinture triés",
-          },
-          {
-            src: '/images/games/tidy-tiles/02-shelf-pour.webp',
-            alt: 'Une étagère de neuf flacons en cours de tri, un flacon soulevé',
-          },
-          {
-            src: '/images/games/tidy-tiles/03-the-shelf.webp',
-            alt: "L'Étagère, un registre des casse-têtes scellés à la cire",
-          },
-          {
-            src: '/images/games/tidy-tiles/04-how-to-mix.webp',
-            alt: 'Comment mélanger : trois étiquettes annotées expliquant les règles',
-          },
-        ],
+          "Amber Drawers est un puzzle de tri gratuit dans une armoire d'apothicaire. Versez les teintures entre des flacons de verre et remplissez les tiroirs, sans minuteur ni vies. Hors ligne, sans compte.",
+        screenshots: [],
       },
       es: {
-        tagline: 'Un puzle de clasificación de botica',
-        category: 'Puzle de clasificación',
-        sessionLength: 'Unos minutos por registro, sin reloj',
+        tagline: 'Un puzle de clasificar en un armario',
+        category: 'Puzle de clasificar',
+        sessionLength: 'Sin temporizador, a tu ritmo',
         heroBlurb:
-          'Vierte tinturas de colores entre frascos de botica hasta que cada color quede solo. Cada estante se construye hacia atrás desde uno terminado, así que todos los puzles tienen solución.',
+          'Vierte tinturas entre frascos de vidrio en un armario de boticario hasta que cada color quede en un solo frasco. Entonces la balda se desliza hasta un cajón que se cierra con un golpe seco. No hay temporizador ni vidas.',
         howToPlay: [
           {
-            title: 'Levanta un frasco',
-            body: 'Toca un frasco para cogerlo. Tócalo otra vez para dejarlo.',
+            title: 'Arrastra o toca para verter',
+            body: 'Arrastra un frasco sobre otro, o toca uno y luego el otro. La tanda de color igual de arriba se vierte hasta donde haya sitio.',
           },
           {
-            title: 'Viértelo',
-            body: 'Toca un segundo frasco para verter. Se mueve toda la serie de tintura igual que está arriba, hasta donde haya sitio.',
+            title: 'Ordena la balda',
+            body: 'Llena cada frasco con un solo color y la balda se desliza hasta un cajón.',
           },
           {
-            title: 'Sella el registro',
-            body: 'Cuando cada color ocupa un solo frasco, el registro se sella con lacre rojo y se prepara el siguiente estante.',
+            title: 'Descubre reglas nuevas',
+            body: 'Capas turbias, frascos altos, garrafas que solo vierten y embudos que solo reciben llegan de una en una, y luego se combinan.',
           },
         ],
         features: [
-          'Cada nivel generado hacia atrás desde un estante resuelto: ninguno es imposible',
-          'Estantes que crecen de tres tinturas a nueve',
-          'Deshaz un vertido, reinicia el estante o añade un frasco vacío',
-          'El modo Símbolos entintados marca cada tintura con su propio signo',
+          'Cada cajón se construye hacia atrás desde una balda terminada, así que todos tienen solución',
+          'Deshacer sin límite y gratis, y una pista que te dice primero lo que cuesta',
+          'Un armario que guarda cada cajón que llenas, con estrellas, y un puzle diario',
+          'Un modo de símbolos marca cada tintura con su propia señal para jugadores daltónicos',
         ],
         whoFor: [
-          'A quien le gustan los puzles de ordenar líquidos pero quiere un escenario con carácter',
-          'Quien busca un puzle tranquilo, sin reloj ni vidas',
-          'Quien se ha hartado de juegos de ordenar que reparten tableros imposibles',
+          'Quien disfruta ordenando sin reloj',
+          'Jugadores que quieren deshacer con libertad y tomarse su tiempo',
+          'Jugadores daltónicos, con un modo de símbolos incluido',
         ],
         faq: [
           {
-            q: '¿Puede ser imposible un estante?',
-            a: 'No. Cada uno se genera hacia atrás desde un estante terminado, así que siempre existe solución.',
+            q: '¿Hay temporizador?',
+            a: 'No. No hay temporizador ni vidas, y deshacer es gratis y sin límite.',
           },
           {
-            q: '¿Hay vidas o energía?',
-            a: 'No. Juega lo que quieras y reinicia un estante tantas veces como quieras.',
+            q: '¿Todos los cajones tienen solución?',
+            a: 'Sí. Cada uno se construye hacia atrás desde una balda terminada.',
           },
           {
-            q: '¿Necesita conexión a internet?',
-            a: 'No. Todo ocurre en el dispositivo y no se sube nada.',
+            q: '¿Funciona sin conexión?',
+            a: 'Sí. No hay cuenta y se juega totalmente sin conexión.',
           },
         ],
         seoSummary:
-          'Tidy Tiles es un puzle gratuito de ordenar colores ambientado en una vieja botica. Cada estante tiene solución garantizada, no hay reloj ni vidas y funciona sin conexión.',
-        screenshots: [
+          'Amber Drawers es un puzle gratuito de clasificar en un armario de boticario. Vierte tinturas entre frascos de vidrio y llena los cajones, sin temporizador ni vidas. Sin conexión y sin cuenta.',
+        screenshots: [],
+      },
+    },
+  },
+  {
+    slug: 'livery-lanes',
+    name: 'Livery Lanes',
+    storeName: 'Livery Lanes',
+    appleId: '6840838744',
+    androidPackage: 'com.awesoontechnologies.knbj3d3',
+    bundleId: 'com.awesoontechnologies.knbj3d3',
+    accent: '#1E4F8F',
+    icon: '/images/games/livery-lanes/icon.webp',
+    category: 'Arcade driving',
+    ageRating: '4+',
+    players: 'One player',
+    price: 'Free',
+    sessionLength: 'A run lasts as long as you stay on the road',
+    tagline: 'Thread the gap, beat your best',
+    heroBlurb:
+      'You are behind the wheel on a road that keeps getting faster. Swipe or tap to change lane, thread the gaps and pick up coins on the way. A new road every day is the same for everyone, and your own best is the only score.',
+    howToPlay: [
+      {
+        title: 'Change lane',
+        body: 'Swipe or tap to move between lanes and thread the gaps.',
+      },
+      {
+        title: 'Chain close calls',
+        body: 'Close calls build a wake that bends the view and pays a spare, so skilled driving earns a second chance.',
+      },
+      {
+        title: 'Spend your coins',
+        body: "Buy liveries, eight to a series, and watch your car's paint wrap the track under you.",
+      },
+    ],
+    features: [
+      'A rear chase camera, a speed that never stops climbing and a new place every 400 metres',
+      'Close-call chains that pay coins and a spare',
+      'A daily road with a private calendar, and nothing lost for a missed day',
+      'Procedural liveries, cosmetic only',
+    ],
+    whoFor: [
+      'Players who like to chase their own best',
+      'Anyone who wants a quick run they can pick up and put down',
+    ],
+    faq: [
+      {
+        q: 'What do coins buy?',
+        a: 'Liveries for your car. They are cosmetic only.',
+      },
+      {
+        q: 'What is the daily road?',
+        a: 'A new road every day, the same for everyone. Nothing is lost if you miss a day.',
+      },
+      {
+        q: 'Does it work offline?',
+        a: 'Yes. There is no account, and it plays fully offline.',
+      },
+    ],
+    seoSummary:
+      'Livery Lanes is a free arcade driving game. Swipe to change lane, thread the gaps, chain close calls and collect coins for new liveries. A new road every day. Offline, no account.',
+    keywords: ['driving game', 'lane game', 'arcade racer', 'daily road', 'offline game'],
+    screenshots: [],
+    translations: {
+      fr: {
+        tagline: 'Passez la brèche, battez votre record',
+        category: 'Arcade de conduite',
+        sessionLength: "Une course dure aussi longtemps que vous tenez la route",
+        heroBlurb:
+          "Vous êtes au volant d'une route qui ne cesse d'accélérer. Glissez ou touchez pour changer de voie, passez les brèches et ramassez des pièces. Chaque jour, une nouvelle route, la même pour tout le monde, et votre propre record est le seul score.",
+        howToPlay: [
           {
-            src: '/images/games/tidy-tiles/01-home.webp',
-            alt: 'El cartel de Tidy Tiles con tres frascos de tintura ordenados',
+            title: 'Changez de voie',
+            body: 'Glissez ou touchez pour passer de voie en voie et vous faufiler dans les brèches.',
           },
           {
-            src: '/images/games/tidy-tiles/02-shelf-pour.webp',
-            alt: 'Un estante de nueve frascos a medio ordenar, con un frasco levantado',
+            title: 'Enchaînez les frôlements',
+            body: "Les frôlements créent un sillage qui courbe la vue et rapporte une roue de secours : bien conduire offre une seconde chance.",
           },
           {
-            src: '/images/games/tidy-tiles/03-the-shelf.webp',
-            alt: 'La Estantería, un registro de puzles sellados con lacre',
-          },
-          {
-            src: '/images/games/tidy-tiles/04-how-to-mix.webp',
-            alt: 'Cómo mezclar: tres etiquetas anotadas con las reglas',
+            title: 'Dépensez vos pièces',
+            body: 'Achetez des livrées, huit par série, et regardez la peinture de votre voiture envelopper la piste.',
           },
         ],
+        features: [
+          'Une caméra de poursuite arrière, une vitesse qui ne cesse de grimper et un nouveau décor tous les 400 mètres',
+          'Des séries de frôlements qui rapportent des pièces et une roue de secours',
+          "Une route quotidienne avec un calendrier privé, et rien de perdu si vous manquez un jour",
+          'Des livrées procédurales, purement esthétiques',
+        ],
+        whoFor: [
+          'Les joueurs qui aiment battre leur propre record',
+          'Tous ceux qui veulent une course rapide, à prendre et à laisser',
+        ],
+        faq: [
+          {
+            q: 'Que permettent d\'acheter les pièces ?',
+            a: 'Des livrées pour votre voiture. Elles sont purement esthétiques.',
+          },
+          {
+            q: 'Quelle est la route quotidienne ?',
+            a: 'Une nouvelle route chaque jour, la même pour tous. Rien de perdu si vous manquez un jour.',
+          },
+          {
+            q: 'Le jeu fonctionne-t-il hors ligne ?',
+            a: 'Oui. Aucun compte, et il se joue entièrement hors ligne.',
+          },
+        ],
+        seoSummary:
+          "Livery Lanes est un jeu d'arcade de conduite gratuit. Glissez pour changer de voie, passez les brèches, enchaînez les frôlements et gagnez des pièces pour de nouvelles livrées. Une nouvelle route chaque jour. Hors ligne, sans compte.",
+        screenshots: [],
+      },
+      es: {
+        tagline: 'Cuélate por el hueco, supera tu marca',
+        category: 'Arcade de conducción',
+        sessionLength: 'Una carrera dura lo que aguantes en la carretera',
+        heroBlurb:
+          'Vas al volante de una carretera que no deja de acelerar. Desliza o toca para cambiar de carril, pasa por los huecos y recoge monedas. Cada día hay una carretera nueva, igual para todos, y tu propia marca es la única puntuación.',
+        howToPlay: [
+          {
+            title: 'Cambia de carril',
+            body: 'Desliza o toca para moverte entre carriles y colarte por los huecos.',
+          },
+          {
+            title: 'Encadena rozones',
+            body: 'Los rozones crean una estela que curva la vista y da un repuesto, así que conducir bien te regala una segunda oportunidad.',
+          },
+          {
+            title: 'Gasta tus monedas',
+            body: 'Compra decoraciones, ocho por serie, y mira cómo la pintura de tu coche envuelve la pista.',
+          },
+        ],
+        features: [
+          'Cámara de persecución trasera, una velocidad que no deja de subir y un lugar nuevo cada 400 metros',
+          'Cadenas de rozones que dan monedas y un repuesto',
+          'Una carretera diaria con calendario privado, y nada se pierde si faltas un día',
+          'Decoraciones procedurales, solo estéticas',
+        ],
+        whoFor: [
+          'Jugadores a quienes les gusta superar su propia marca',
+          'Quien quiere una carrera rápida para coger y dejar',
+        ],
+        faq: [
+          {
+            q: '¿Qué se compra con las monedas?',
+            a: 'Decoraciones para tu coche. Son solo estéticas.',
+          },
+          {
+            q: '¿Qué es la carretera diaria?',
+            a: 'Una carretera nueva cada día, igual para todos. No se pierde nada si faltas un día.',
+          },
+          {
+            q: '¿Funciona sin conexión?',
+            a: 'Sí. No hay cuenta y se juega totalmente sin conexión.',
+          },
+        ],
+        seoSummary:
+          'Livery Lanes es un juego arcade de conducción gratuito. Desliza para cambiar de carril, pasa por los huecos, encadena rozones y gana monedas para nuevas decoraciones. Una carretera nueva cada día. Sin conexión y sin cuenta.',
+        screenshots: [],
+      },
+    },
+  },
+  {
+    slug: 'chasework',
+    name: 'Chasework',
+    storeName: 'Chasework',
+    appleId: '6840840195',
+    androidPackage: 'com.awesoontechnologies.ky55vpn',
+    bundleId: 'com.awesoontechnologies.ky55vpn',
+    accent: '#8A4B2A',
+    icon: '/images/games/chasework/icon.webp',
+    category: 'Word game',
+    ageRating: '4+',
+    players: 'One player',
+    price: 'Free',
+    sessionLength: 'Six words a game',
+    tagline: 'Daily tap-to-spell word chain',
+    heroBlurb:
+      'A word chain set in a letterpress print shop. Six words in a row, each starting with the last letter of the one before. You spell by tapping wooden type from a case, one-handed, with no keyboard.',
+    howToPlay: [
+      {
+        title: 'Tap the type',
+        body: 'Spell each word by tapping wooden type from a case. No keyboard needed.',
+      },
+      {
+        title: 'Chain the letters',
+        body: 'Each word starts with the last letter of the one before. Longer words score much more, and a long chain raises your points.',
+      },
+      {
+        title: "Play today's word",
+        body: 'Every day has one starting word, the same for everyone, and one attempt at it. Then play as many more games as you like.',
+      },
+    ],
+    features: [
+      'Timed mode puts a clock on it when you want one',
+      'A hint is there when the case goes quiet',
+      'Your best score, your next goal and a calendar of the days you played, kept on your phone',
+      'Share a picture of your words that shows only the first and last letters',
+    ],
+    whoFor: [
+      'Word lovers who would rather tap than type',
+      'Anyone who likes one small daily ritual',
+    ],
+    faq: [
+      {
+        q: 'Do I need a keyboard?',
+        a: 'No. You spell by tapping wooden type from a case, one-handed.',
+      },
+      {
+        q: 'How many tries do I get each day?',
+        a: 'One attempt at the daily word. After that you can play as many more games as you like.',
+      },
+      {
+        q: 'What if I miss a day?',
+        a: 'Missed days stay empty and nothing is lost. It plays fully offline, with no account.',
+      },
+    ],
+    seoSummary:
+      'Chasework is a free daily word chain set in a letterpress print shop. Tap wooden type to spell six linked words, one-handed. Offline, no account.',
+    keywords: ['word game', 'word chain', 'daily word', 'letterpress', 'offline game'],
+    screenshots: [],
+    translations: {
+      fr: {
+        tagline: 'Une chaîne de mots quotidienne, à toucher',
+        category: 'Jeu de mots',
+        sessionLength: 'Six mots par partie',
+        heroBlurb:
+          "Une chaîne de mots dans une imprimerie typographique. Six mots d'affilée, chacun commençant par la dernière lettre du précédent. Vous épelez en touchant des caractères en bois dans une casse, d'une seule main, sans clavier.",
+        howToPlay: [
+          {
+            title: 'Touchez les caractères',
+            body: 'Épelez chaque mot en touchant des caractères en bois dans une casse. Aucun clavier nécessaire.',
+          },
+          {
+            title: 'Enchaînez les lettres',
+            body: 'Chaque mot commence par la dernière lettre du précédent. Les mots longs rapportent bien plus, et une longue chaîne augmente vos points.',
+          },
+          {
+            title: 'Jouez le mot du jour',
+            body: "Chaque jour, un mot de départ, le même pour tous, et un seul essai. Ensuite, jouez autant de parties que vous voulez.",
+          },
+        ],
+        features: [
+          "Un mode chronométré ajoute une horloge quand vous le voulez",
+          'Un indice est là quand la casse se tait',
+          'Votre meilleur score, votre prochain objectif et un calendrier des jours joués, gardés sur votre téléphone',
+          "Partagez une image de vos mots qui n'en montre que la première et la dernière lettre",
+        ],
+        whoFor: [
+          'Les amateurs de mots qui préfèrent toucher que taper',
+          'Ceux qui aiment un petit rituel quotidien',
+        ],
+        faq: [
+          {
+            q: 'Faut-il un clavier ?',
+            a: "Non. Vous épelez en touchant des caractères en bois dans une casse, d'une seule main.",
+          },
+          {
+            q: 'Combien d\'essais par jour ?',
+            a: "Un essai pour le mot du jour. Ensuite, autant de parties que vous voulez.",
+          },
+          {
+            q: 'Et si je manque un jour ?',
+            a: 'Les jours manqués restent vides et rien n\'est perdu. Le jeu fonctionne hors ligne, sans compte.',
+          },
+        ],
+        seoSummary:
+          "Chasework est une chaîne de mots quotidienne gratuite dans une imprimerie typographique. Touchez des caractères en bois pour épeler six mots liés, d'une seule main. Hors ligne, sans compte.",
+        screenshots: [],
+      },
+      es: {
+        tagline: 'Una cadena de palabras diaria, a toques',
+        category: 'Juego de palabras',
+        sessionLength: 'Seis palabras por partida',
+        heroBlurb:
+          'Una cadena de palabras en una imprenta tipográfica. Seis palabras seguidas, cada una empieza con la última letra de la anterior. Deletreas tocando tipos de madera de una caja, con una sola mano y sin teclado.',
+        howToPlay: [
+          {
+            title: 'Toca los tipos',
+            body: 'Deletrea cada palabra tocando tipos de madera de una caja. No hace falta teclado.',
+          },
+          {
+            title: 'Encadena las letras',
+            body: 'Cada palabra empieza con la última letra de la anterior. Las palabras largas puntúan mucho más, y una cadena larga sube tus puntos.',
+          },
+          {
+            title: 'Juega la palabra del día',
+            body: 'Cada día hay una palabra de partida, igual para todos, y un solo intento. Después juega tantas partidas como quieras.',
+          },
+        ],
+        features: [
+          'Un modo cronometrado pone un reloj cuando lo quieres',
+          'Hay una pista cuando la caja se queda callada',
+          'Tu mejor puntuación, tu próxima meta y un calendario de los días jugados, guardados en tu teléfono',
+          'Comparte una imagen de tus palabras que solo muestra la primera y la última letra',
+        ],
+        whoFor: [
+          'Amantes de las palabras que prefieren tocar a teclear',
+          'Quien disfruta de un pequeño ritual diario',
+        ],
+        faq: [
+          {
+            q: '¿Hace falta teclado?',
+            a: 'No. Deletreas tocando tipos de madera de una caja, con una sola mano.',
+          },
+          {
+            q: '¿Cuántos intentos hay al día?',
+            a: 'Un intento con la palabra del día. Después puedes jugar tantas partidas como quieras.',
+          },
+          {
+            q: '¿Y si me salto un día?',
+            a: 'Los días perdidos quedan vacíos y no se pierde nada. Funciona sin conexión y sin cuenta.',
+          },
+        ],
+        seoSummary:
+          'Chasework es una cadena de palabras diaria y gratuita en una imprenta tipográfica. Toca tipos de madera para deletrear seis palabras enlazadas, con una sola mano. Sin conexión y sin cuenta.',
+        screenshots: [],
+      },
+    },
+  },
+  {
+    slug: 'ringline',
+    name: 'Ringline',
+    storeName: 'Ringline: Loop Puzzle',
+    appleId: '6840851680',
+    androidPackage: 'com.awesoontechnologies.dpvtaj4',
+    bundleId: 'com.awesoontechnologies.dpvtaj4',
+    accent: '#1F6B4A',
+    icon: '/images/games/ringline/icon.webp',
+    category: 'Line puzzle',
+    ageRating: '4+',
+    players: 'One player',
+    price: 'Free',
+    sessionLength: 'No timer, no way to lose',
+    tagline: 'Join stations, fill the board',
+    heroBlurb:
+      'A line puzzle laid in glazed tiles. Drag from a station to its twin, join every pair and fill every square to close the ring and earn three stars. There is no timer and no way to lose.',
+    howToPlay: [
+      {
+        title: 'Drag to join',
+        body: 'Drag from a station to its twin.',
+      },
+      {
+        title: 'Fill the board',
+        body: 'Join every pair and fill every square to close the ring and earn three stars.',
+      },
+      {
+        title: 'Learn new rules',
+        body: 'Closed squares, fixed track and a ring edge where the sides meet arrive as you go.',
+      },
+    ],
+    features: [
+      'Boards come from the board number, so they never run out, growing from four by five to eight by eleven',
+      'Undo as often as you like, restart, or use a hint that completes a whole route, earned by solving boards',
+      'Every station carries its own symbol, so lines never rely on colour alone',
+      'A daily board with a calendar of the days you played, and new looks for stations and walls bought with tickets you earn',
+    ],
+    whoFor: [
+      'People who like to take their time over a puzzle',
+      'Players who want clues beyond colour alone',
+    ],
+    faq: [
+      {
+        q: 'Can I lose?',
+        a: 'No. There is no timer and no way to lose. The only question is how neatly you tile the board.',
+      },
+      {
+        q: 'How do hints work?',
+        a: 'A hint completes a whole route. Hints are earned by solving boards.',
+      },
+      {
+        q: 'Does it work offline?',
+        a: 'Yes. There is no account, and it plays fine on a plane with no signal.',
+      },
+    ],
+    seoSummary:
+      'Ringline is a free line puzzle laid in glazed tiles. Join every pair of stations, fill the board and close the ring, with no timer and no way to lose. Offline, no account.',
+    keywords: ['line puzzle', 'path puzzle', 'connect puzzle', 'no timer', 'offline game'],
+    screenshots: [],
+    translations: {
+      fr: {
+        tagline: 'Reliez les stations, remplissez le plateau',
+        category: 'Puzzle de lignes',
+        sessionLength: 'Sans minuteur, sans moyen de perdre',
+        heroBlurb:
+          "Un puzzle de lignes posé sur des carreaux émaillés. Glissez d'une station à sa jumelle, reliez chaque paire et remplissez chaque case pour fermer la boucle et gagner trois étoiles. Pas de minuteur, aucun moyen de perdre.",
+        howToPlay: [
+          {
+            title: 'Glissez pour relier',
+            body: "Glissez d'une station à sa jumelle.",
+          },
+          {
+            title: 'Remplissez le plateau',
+            body: 'Reliez chaque paire et remplissez chaque case pour fermer la boucle et gagner trois étoiles.',
+          },
+          {
+            title: 'Apprenez de nouvelles règles',
+            body: "Des cases fermées, des rails fixes et un bord en anneau où les côtés se rejoignent arrivent au fil du jeu.",
+          },
+        ],
+        features: [
+          "Les plateaux viennent du numéro de plateau, donc ils ne manquent jamais, de quatre sur cinq à huit sur onze",
+          "Annulez autant que vous voulez, recommencez, ou prenez un indice qui complète tout un trajet, gagné en résolvant des plateaux",
+          "Chaque station porte son propre symbole, donc les lignes ne reposent jamais sur la couleur seule",
+          "Un plateau quotidien avec un calendrier des jours joués, et de nouveaux aspects pour stations et murs achetés avec des tickets gagnés",
+        ],
+        whoFor: [
+          'Ceux qui aiment prendre leur temps sur un puzzle',
+          'Les joueurs qui veulent des repères au-delà de la couleur',
+        ],
+        faq: [
+          {
+            q: 'Puis-je perdre ?',
+            a: "Non. Ni minuteur ni moyen de perdre. Reste à paver le plateau le plus proprement possible.",
+          },
+          {
+            q: 'Comment fonctionnent les indices ?',
+            a: 'Un indice complète tout un trajet. Les indices se gagnent en résolvant des plateaux.',
+          },
+          {
+            q: 'Le jeu fonctionne-t-il hors ligne ?',
+            a: "Oui. Aucun compte, et il se joue très bien en avion, sans signal.",
+          },
+        ],
+        seoSummary:
+          "Ringline est un puzzle de lignes gratuit posé sur des carreaux émaillés. Reliez chaque paire de stations, remplissez le plateau et fermez la boucle, sans minuteur ni moyen de perdre. Hors ligne, sans compte.",
+        screenshots: [],
+      },
+      es: {
+        tagline: 'Une estaciones, llena el tablero',
+        category: 'Puzle de líneas',
+        sessionLength: 'Sin temporizador, sin forma de perder',
+        heroBlurb:
+          'Un puzle de líneas sobre azulejos vidriados. Arrastra de una estación a su gemela, une cada pareja y llena cada casilla para cerrar el anillo y ganar tres estrellas. No hay temporizador ni forma de perder.',
+        howToPlay: [
+          {
+            title: 'Arrastra para unir',
+            body: 'Arrastra de una estación a su gemela.',
+          },
+          {
+            title: 'Llena el tablero',
+            body: 'Une cada pareja y llena cada casilla para cerrar el anillo y ganar tres estrellas.',
+          },
+          {
+            title: 'Aprende reglas nuevas',
+            body: 'Casillas cerradas, vía fija y un borde en anillo donde se unen los lados llegan según avanzas.',
+          },
+        ],
+        features: [
+          'Los tableros salen del número de tablero, así que nunca se acaban, y crecen de cuatro por cinco a ocho por once',
+          'Deshaz tantas veces como quieras, reinicia, o usa una pista que completa una ruta entera, ganada resolviendo tableros',
+          'Cada estación lleva su propio símbolo, así que las líneas nunca dependen solo del color',
+          'Un tablero diario con calendario de los días jugados, y looks nuevos para estaciones y muros comprados con billetes que ganas',
+        ],
+        whoFor: [
+          'Quien disfruta tomándose su tiempo con un puzle',
+          'Jugadores que quieren pistas más allá del color',
+        ],
+        faq: [
+          {
+            q: '¿Puedo perder?',
+            a: 'No. No hay temporizador ni forma de perder. Solo queda ver con qué pulcritud cubres el tablero.',
+          },
+          {
+            q: '¿Cómo funcionan las pistas?',
+            a: 'Una pista completa una ruta entera. Las pistas se ganan resolviendo tableros.',
+          },
+          {
+            q: '¿Funciona sin conexión?',
+            a: 'Sí. No hay cuenta y se juega bien en un avión sin señal.',
+          },
+        ],
+        seoSummary:
+          'Ringline es un puzle de líneas gratuito sobre azulejos vidriados. Une cada pareja de estaciones, llena el tablero y cierra el anillo, sin temporizador ni forma de perder. Sin conexión y sin cuenta.',
+        screenshots: [],
+      },
+    },
+  },
+  {
+    slug: 'corbel',
+    name: 'Corbel',
+    storeName: 'Corbel: Stack & Balance',
+    appleId: '6840852022',
+    androidPackage: 'com.awesoontechnologies.cdcgt4c',
+    bundleId: 'com.awesoontechnologies.cdcgt4c',
+    accent: '#D9622B',
+    icon: '/images/games/corbel/icon.webp',
+    category: 'One-tap stacker',
+    ageRating: '4+',
+    players: 'One player',
+    price: 'Free',
+    sessionLength: 'About a minute a run',
+    tagline: 'Drop slabs. Cut the overhang.',
+    heroBlurb:
+      'A one-tap stacker drawn on a drafting sheet. A slab slides across the sheet, you tap to drop it, and whatever hangs over the slab beneath is cut away. Land a few in a row dead on and the next slab earns a little width back.',
+    howToPlay: [
+      {
+        title: 'Tap to drop',
+        body: 'A slab slides across the sheet. Tap to drop it.',
+      },
+      {
+        title: 'Mind the overhang',
+        body: 'Whatever hangs over the slab beneath is cut away, so every sloppy drop leaves the tower narrower.',
+      },
+      {
+        title: 'Reach the daily height',
+        body: 'Every day brings the same tower to everyone, with a new height to reach. Clear it to earn a drafting stamp and keep your streak going.',
+      },
+    ],
+    features: [
+      'The game reads how you play: a steady climb for a steady player, a gentler one for a player who struggles',
+      'Wind, narrowing slabs and a stricter overlap arrive one at a time as the tower grows',
+      'Stamps unlock new sheet tints: Trace, Blueprint and Mylar',
+      'Short goals come up as you play',
+    ],
+    whoFor: [
+      'Players who like timing and precision',
+      'People who would rather look at a drafting sheet than a cartoon',
+    ],
+    faq: [
+      {
+        q: 'How long is a run?',
+        a: 'About a minute.',
+      },
+      {
+        q: 'What is the daily tower?',
+        a: 'The same tower for everyone each day, with a new height to reach. Clear it to earn a drafting stamp and keep your streak going.',
+      },
+      {
+        q: 'Does it work offline?',
+        a: 'Yes. There is no account and no timers, and it plays fully offline.',
+      },
+    ],
+    seoSummary:
+      'Corbel is a free one-tap stacker drawn on a drafting sheet. Drop slabs, cut the overhang and climb to a new height every day. Offline, no account.',
+    keywords: ['stacking game', 'one tap game', 'tower stacker', 'daily challenge', 'offline game'],
+    screenshots: [],
+    translations: {
+      fr: {
+        tagline: 'Déposez les dalles. Coupez le débord.',
+        category: 'Empilement à une touche',
+        sessionLength: 'Environ une minute par partie',
+        heroBlurb:
+          "Un jeu d'empilement à une touche dessiné sur une planche d'architecte. Une dalle glisse sur la feuille, vous touchez pour la déposer, et tout ce qui dépasse de la dalle du dessous est coupé. Quelques dépôts parfaits d'affilée et la dalle suivante regagne un peu de largeur.",
+        howToPlay: [
+          {
+            title: 'Touchez pour déposer',
+            body: 'Une dalle glisse sur la feuille. Touchez pour la déposer.',
+          },
+          {
+            title: 'Surveillez le débord',
+            body: 'Tout ce qui dépasse de la dalle du dessous est coupé : chaque dépôt approximatif rétrécit la tour.',
+          },
+          {
+            title: 'Atteignez la hauteur du jour',
+            body: 'Chaque jour, la même tour pour tous, avec une nouvelle hauteur à atteindre. Réussissez pour gagner un tampon de dessin et prolonger votre série.',
+          },
+        ],
+        features: [
+          "Le jeu lit votre façon de jouer : une montée régulière pour un joueur régulier, plus douce pour qui peine",
+          "Vent, dalles qui rétrécissent et recouvrement plus strict arrivent un à un à mesure que la tour grandit",
+          'Les tampons débloquent de nouvelles teintes de feuille : Trace, Blueprint et Mylar',
+          'De courts objectifs apparaissent en jouant',
+        ],
+        whoFor: [
+          'Les joueurs qui aiment le timing et la précision',
+          'Ceux qui préfèrent une planche à dessin à un dessin animé',
+        ],
+        faq: [
+          {
+            q: 'Combien de temps dure une partie ?',
+            a: 'Environ une minute.',
+          },
+          {
+            q: 'Quelle est la tour du jour ?',
+            a: 'La même tour pour tous chaque jour, avec une nouvelle hauteur à atteindre. Réussissez pour gagner un tampon et prolonger votre série.',
+          },
+          {
+            q: 'Le jeu fonctionne-t-il hors ligne ?',
+            a: 'Oui. Aucun compte, aucun minuteur, et il se joue entièrement hors ligne.',
+          },
+        ],
+        seoSummary:
+          "Corbel est un jeu d'empilement gratuit à une touche, dessiné sur une planche d'architecte. Déposez les dalles, coupez le débord et grimpez à une nouvelle hauteur chaque jour. Hors ligne, sans compte.",
+        screenshots: [],
+      },
+      es: {
+        tagline: 'Suelta losas. Corta el saliente.',
+        category: 'Apilar de un toque',
+        sessionLength: 'Cerca de un minuto por partida',
+        heroBlurb:
+          'Un juego de apilar de un toque dibujado en una hoja de arquitecto. Una losa se desliza por la hoja, tocas para soltarla y todo lo que sobresale de la losa de abajo se recorta. Acierta unas cuantas seguidas y la siguiente recupera un poco de anchura.',
+        howToPlay: [
+          {
+            title: 'Toca para soltar',
+            body: 'Una losa se desliza por la hoja. Toca para soltarla.',
+          },
+          {
+            title: 'Vigila el saliente',
+            body: 'Lo que sobresale de la losa de abajo se recorta, así que cada suelta descuidada estrecha la torre.',
+          },
+          {
+            title: 'Alcanza la altura del día',
+            body: 'Cada día trae la misma torre para todos, con una altura nueva que alcanzar. Supérala para ganar un sello de dibujo y mantener la racha.',
+          },
+        ],
+        features: [
+          'El juego lee cómo juegas: una subida constante para quien es constante, una más suave para quien lo pasa mal',
+          'Viento, losas que se estrechan y un solape más estricto llegan de uno en uno según crece la torre',
+          'Los sellos desbloquean nuevos tonos de hoja: Trace, Blueprint y Mylar',
+          'Aparecen metas cortas mientras juegas',
+        ],
+        whoFor: [
+          'Jugadores a quienes les gustan el ritmo y la precisión',
+          'Quien prefiera mirar una hoja de dibujo antes que un dibujo animado',
+        ],
+        faq: [
+          {
+            q: '¿Cuánto dura una partida?',
+            a: 'Cerca de un minuto.',
+          },
+          {
+            q: '¿Qué es la torre diaria?',
+            a: 'La misma torre para todos cada día, con una altura nueva que alcanzar. Supérala para ganar un sello y mantener la racha.',
+          },
+          {
+            q: '¿Funciona sin conexión?',
+            a: 'Sí. No hay cuenta ni temporizadores, y se juega totalmente sin conexión.',
+          },
+        ],
+        seoSummary:
+          'Corbel es un juego gratuito de apilar de un toque dibujado en una hoja de arquitecto. Suelta losas, corta el saliente y sube a una altura nueva cada día. Sin conexión y sin cuenta.',
+        screenshots: [],
       },
     },
   },
@@ -1112,430 +1276,6 @@ export const games: GameData[] = [
           {
             src: '/images/games/trivia-blitz/04-categories.webp',
             alt: 'La lista de categorías con la del día destacada',
-          },
-        ],
-      },
-    },
-  },
-  {
-    slug: 'dodge-rush',
-    name: 'Dodge Rush',
-    bundleId: 'com.awesoontechnologies.dodgerush',
-    accent: '#14439B',
-    icon: '/images/games/dodge-rush/icon.webp',
-    category: 'Arcade racing',
-    ageRating: '4+',
-    players: 'One player',
-    price: 'Free',
-    sessionLength: 'Fifteen to forty five seconds a run',
-    tagline: 'Three lanes, one life',
-    heroBlurb:
-      'A three lane dodger with one life and a road that keeps speeding up until it beats you. Swipe between lanes, collect coins, and spend them on motorsport liveries.',
-    howToPlay: [
-      {
-        title: 'Swipe to change lane',
-        body: 'Swipe left or right anywhere on screen. The car moves one lane at a time.',
-      },
-      {
-        title: 'Read the gaps',
-        body: 'Obstacles block one or two lanes, never all three. There is always a way through if you spot it early.',
-      },
-      {
-        title: 'Bank your coins',
-        body: 'Coins sit in the open lanes. Spend them in the Garage on six liveries.',
-      },
-    ],
-    features: [
-      'Speed that climbs every second until the run ends',
-      'One collision ends it, and one revive per run is offered',
-      'Six liveries, cosmetic only, so nothing you buy makes the car faster',
-      'Swipe sensitivity you can tune to your thumb',
-    ],
-    whoFor: [
-      'Players who want a high score to beat on a commute',
-      'Anyone who likes reflex games with one clear rule',
-      'People tired of runners that sell power-ups',
-    ],
-    faq: [
-      {
-        q: 'Can I buy my way to a better car?',
-        a: 'No. Every livery is cosmetic and every car has the same handling and hitbox.',
-      },
-      {
-        q: 'How long is a run?',
-        a: 'Usually fifteen to forty five seconds. The speed ramp makes sure of it.',
-      },
-      {
-        q: 'Is there a revive?',
-        a: 'One per run, and only if you want it.',
-      },
-    ],
-    seoSummary:
-      'Dodge Rush is a free three lane dodging game with one life, climbing speed and six motorsport liveries earned with coins. Cosmetics only, plays offline.',
-    keywords: ['lane dodge game', 'endless runner', 'reflex game', 'arcade racing', 'high score'],
-    screenshots: [
-      {
-        src: '/images/games/dodge-rush/01-home.webp',
-        alt: 'The Dodge Rush home screen with best distance and the current livery',
-      },
-      {
-        src: '/images/games/dodge-rush/02-run.webp',
-        alt: 'A run in progress between obstacles on the asphalt',
-      },
-      {
-        src: '/images/games/dodge-rush/03-game-over.webp',
-        alt: 'The game over card showing distance, coins and top speed',
-      },
-      {
-        src: '/images/games/dodge-rush/04-garage.webp',
-        alt: 'The Garage with six motorsport liveries',
-      },
-    ],
-    translations: {
-      fr: {
-        tagline: 'Trois voies, une seule vie',
-        category: 'Course arcade',
-        sessionLength: 'De quinze à quarante-cinq secondes par partie',
-        heroBlurb:
-          "Un jeu d'esquive à trois voies, une seule vie, et une route qui accélère jusqu'à vous avoir. Changez de voie, ramassez des pièces et dépensez-les en livrées de compétition.",
-        howToPlay: [
-          {
-            title: 'Balayez pour changer de voie',
-            body: "Balayez à gauche ou à droite n'importe où à l'écran. La voiture se déplace d'une voie à la fois.",
-          },
-          {
-            title: 'Lisez les trouées',
-            body: 'Les obstacles bloquent une ou deux voies, jamais les trois. Il y a toujours un passage si vous le voyez tôt.',
-          },
-          {
-            title: 'Encaissez vos pièces',
-            body: 'Les pièces se trouvent dans les voies libres. Dépensez-les au garage pour six livrées.',
-          },
-        ],
-        features: [
-          "Une vitesse qui grimpe chaque seconde jusqu'à la fin de la partie",
-          'Une seule collision met fin à la partie, avec une réanimation offerte par partie',
-          'Six livrées purement cosmétiques : rien de ce que vous obtenez ne rend la voiture plus rapide',
-          'Une sensibilité de balayage réglable',
-        ],
-        whoFor: [
-          'Les joueurs qui veulent un record à battre dans les transports',
-          'Les amateurs de jeux de réflexe avec une seule règle claire',
-          'Ceux qui en ont assez des runners qui vendent des bonus',
-        ],
-        faq: [
-          {
-            q: 'Puis-je acheter une meilleure voiture ?',
-            a: 'Non. Chaque livrée est cosmétique et toutes les voitures ont la même conduite et la même hitbox.',
-          },
-          {
-            q: 'Combien de temps dure une partie ?',
-            a: "En général de quinze à quarante-cinq secondes. La montée en vitesse s'en charge.",
-          },
-          {
-            q: 'Y a-t-il une réanimation ?',
-            a: 'Une par partie, et seulement si vous la voulez.',
-          },
-        ],
-        seoSummary:
-          "Dodge Rush est un jeu d'esquive gratuit à trois voies : une seule vie, une vitesse croissante et six livrées de compétition achetées avec des pièces. Cosmétique seulement, hors ligne.",
-        screenshots: [
-          {
-            src: '/images/games/dodge-rush/01-home.webp',
-            alt: "L'écran d'accueil de Dodge Rush avec la meilleure distance et la livrée choisie",
-          },
-          {
-            src: '/images/games/dodge-rush/02-run.webp',
-            alt: "Une partie en cours entre les obstacles sur l'asphalte",
-          },
-          {
-            src: '/images/games/dodge-rush/03-game-over.webp',
-            alt: 'La carte de fin de partie : distance, pièces et vitesse de pointe',
-          },
-          {
-            src: '/images/games/dodge-rush/04-garage.webp',
-            alt: 'Le garage et ses six livrées de compétition',
-          },
-        ],
-      },
-      es: {
-        tagline: 'Tres carriles, una vida',
-        category: 'Carreras arcade',
-        sessionLength: 'De quince a cuarenta y cinco segundos por partida',
-        heroBlurb:
-          'Un juego de esquivar de tres carriles con una sola vida y una carretera que acelera hasta ganarte. Cambia de carril, recoge monedas y gástalas en decoraciones de competición.',
-        howToPlay: [
-          {
-            title: 'Desliza para cambiar de carril',
-            body: 'Desliza a izquierda o derecha en cualquier parte de la pantalla. El coche se mueve un carril cada vez.',
-          },
-          {
-            title: 'Lee los huecos',
-            body: 'Los obstáculos bloquean uno o dos carriles, nunca los tres. Siempre hay paso si lo ves a tiempo.',
-          },
-          {
-            title: 'Guarda tus monedas',
-            body: 'Las monedas están en los carriles libres. Gástalas en el garaje en seis decoraciones.',
-          },
-        ],
-        features: [
-          'Una velocidad que sube cada segundo hasta que la partida acaba',
-          'Un solo choque termina la partida, con una reanimación por partida',
-          'Seis decoraciones puramente estéticas: nada de lo que consigues acelera el coche',
-          'Sensibilidad del deslizamiento ajustable',
-        ],
-        whoFor: [
-          'Quien quiere un récord que batir en el transporte',
-          'Aficionados a los juegos de reflejos con una regla clara',
-          'Quien está cansado de los runners que venden potenciadores',
-        ],
-        faq: [
-          {
-            q: '¿Puedo comprar un coche mejor?',
-            a: 'No. Todas las decoraciones son estéticas y todos los coches tienen el mismo manejo y la misma caja de colisión.',
-          },
-          {
-            q: '¿Cuánto dura una partida?',
-            a: 'Normalmente de quince a cuarenta y cinco segundos. La subida de velocidad se encarga.',
-          },
-          {
-            q: '¿Hay reanimación?',
-            a: 'Una por partida, y solo si la quieres.',
-          },
-        ],
-        seoSummary:
-          'Dodge Rush es un juego gratuito de esquivar en tres carriles con una sola vida, velocidad creciente y seis decoraciones de competición compradas con monedas. Solo estética, sin conexión.',
-        screenshots: [
-          {
-            src: '/images/games/dodge-rush/01-home.webp',
-            alt: 'La pantalla de inicio de Dodge Rush con la mejor distancia y la decoración elegida',
-          },
-          {
-            src: '/images/games/dodge-rush/02-run.webp',
-            alt: 'Una partida en curso entre obstáculos sobre el asfalto',
-          },
-          {
-            src: '/images/games/dodge-rush/03-game-over.webp',
-            alt: 'La tarjeta de fin de partida con distancia, monedas y velocidad máxima',
-          },
-          {
-            src: '/images/games/dodge-rush/04-garage.webp',
-            alt: 'El garaje con seis decoraciones de competición',
-          },
-        ],
-      },
-    },
-  },
-  {
-    slug: 'word-chain-dash',
-    name: 'Word Chain Dash',
-    bundleId: 'com.awesoontechnologies.wordchaindash',
-    accent: '#C1272D',
-    icon: '/images/games/word-chain-dash/icon.webp',
-    category: 'Word game',
-    ageRating: '4+',
-    players: 'One player',
-    price: 'Free',
-    sessionLength: 'Under a minute a run',
-    tagline: 'A daily tap-to-spell chain',
-    heroBlurb:
-      'A timed word chain set in a letterpress print shop. Every word starts with the letter the last one ended on, and every word you set buys time for the next.',
-    howToPlay: [
-      {
-        title: 'Start from the seed word',
-        body: 'Each day gives one seed word, the same for everyone. Your first word starts with its last letter.',
-      },
-      {
-        title: 'Spell with wooden type',
-        body: 'Tap letters from the case to build a word. No keyboard, one hand, tiles are reusable.',
-      },
-      {
-        title: 'Keep the clock alive',
-        body: 'Longer words score more and buy more time. One misprint is forgiven; the second ends the run.',
-      },
-    ],
-    features: [
-      'One shared seed word every day, and one attempt at it',
-      'Free Play with unlimited runs from random seed words',
-      'A Proof Sheet of your chain that you can share',
-      'The Ledger keeps your streak, best score, best chain and recent runs',
-    ],
-    whoFor: [
-      'Daily word puzzle players who want something quicker than a crossword',
-      'Anyone who plays one-handed on a bus',
-      'People who like comparing the same daily puzzle with friends',
-    ],
-    faq: [
-      {
-        q: 'Is the daily word the same for everyone?',
-        a: 'Yes. Every player gets the same seed word each day, and one attempt at it.',
-      },
-      {
-        q: 'Can I keep playing after the daily?',
-        a: 'Yes. Free Play gives unlimited runs from random seed words.',
-      },
-      {
-        q: 'Is there a keyboard?',
-        a: 'No. You tap wooden type blocks, which is what makes it one-handed.',
-      },
-    ],
-    seoSummary:
-      'Word Chain Dash is a free daily word game where each word starts where the last ended. Tap-to-spell with no keyboard, one shared daily word, and unlimited free play.',
-    keywords: [
-      'word game',
-      'daily word puzzle',
-      'word chain',
-      'spelling game',
-      'offline word game',
-    ],
-    screenshots: [
-      {
-        src: '/images/games/word-chain-dash/01-press-room.webp',
-        alt: "The Press Room with today's seed word set in wooden type",
-      },
-      {
-        src: '/images/games/word-chain-dash/02-composing.webp',
-        alt: 'A word being composed from wooden letter tiles',
-      },
-      {
-        src: '/images/games/word-chain-dash/03-proof-sheet.webp',
-        alt: 'The Proof Sheet result card listing the chain and score',
-      },
-      {
-        src: '/images/games/word-chain-dash/04-how-it-works.webp',
-        alt: 'How It Works, four numbered rules with a worked example',
-      },
-    ],
-    translations: {
-      fr: {
-        tagline: 'Une chaîne de mots quotidienne',
-        category: 'Jeu de mots',
-        sessionLength: "Moins d'une minute par partie",
-        heroBlurb:
-          "Une chaîne de mots chronométrée dans un atelier de typographie. Chaque mot commence par la lettre où le précédent s'est arrêté, et chaque mot posé achète du temps pour le suivant.",
-        howToPlay: [
-          {
-            title: 'Partez du mot du jour',
-            body: 'Chaque jour fournit un mot de départ, le même pour tout le monde. Votre premier mot commence par sa dernière lettre.',
-          },
-          {
-            title: 'Composez en caractères de bois',
-            body: 'Touchez les lettres de la casse pour former un mot. Pas de clavier, une seule main, et les caractères sont réutilisables.',
-          },
-          {
-            title: "Gardez l'horloge en vie",
-            body: 'Les mots longs rapportent plus et achètent plus de temps. Une coquille est pardonnée, la seconde met fin à la partie.',
-          },
-        ],
-        features: [
-          'Un mot de départ partagé chaque jour, et une seule tentative',
-          'Le mode libre, avec des parties illimitées à partir de mots tirés au hasard',
-          'Une épreuve imprimée de votre chaîne, que vous pouvez partager',
-          'Le registre garde votre série, votre meilleur score, votre plus longue chaîne et vos parties récentes',
-        ],
-        whoFor: [
-          "Les amateurs de jeu de mots quotidien qui veulent plus court qu'une grille",
-          "Ceux qui jouent d'une seule main dans le bus",
-          'Ceux qui aiment comparer la même énigme quotidienne entre amis',
-        ],
-        faq: [
-          {
-            q: 'Le mot du jour est-il le même pour tous ?',
-            a: 'Oui. Chaque joueur reçoit le même mot de départ chaque jour, et une seule tentative.',
-          },
-          {
-            q: 'Puis-je continuer après la partie du jour ?',
-            a: 'Oui. Le mode libre offre des parties illimitées à partir de mots tirés au hasard.',
-          },
-          {
-            q: 'Y a-t-il un clavier ?',
-            a: "Non. Vous touchez des caractères en bois, et c'est ce qui rend le jeu jouable d'une main.",
-          },
-        ],
-        seoSummary:
-          "Word Chain Dash est un jeu de mots quotidien gratuit où chaque mot commence là où le précédent s'arrête. Composition tactile sans clavier, un mot partagé chaque jour et un mode libre illimité.",
-        screenshots: [
-          {
-            src: '/images/games/word-chain-dash/01-press-room.webp',
-            alt: "L'atelier avec le mot du jour composé en caractères de bois",
-          },
-          {
-            src: '/images/games/word-chain-dash/02-composing.webp',
-            alt: 'Un mot en cours de composition à partir des caractères',
-          },
-          {
-            src: '/images/games/word-chain-dash/03-proof-sheet.webp',
-            alt: "L'épreuve imprimée : la chaîne et le score",
-          },
-          {
-            src: '/images/games/word-chain-dash/04-how-it-works.webp',
-            alt: 'Comment ça marche : quatre règles numérotées et un exemple',
-          },
-        ],
-      },
-      es: {
-        tagline: 'Una cadena de palabras diaria',
-        category: 'Juego de palabras',
-        sessionLength: 'Menos de un minuto por partida',
-        heroBlurb:
-          'Una cadena de palabras contrarreloj en una imprenta de tipos. Cada palabra empieza por la letra en la que acabó la anterior, y cada palabra que compones compra tiempo para la siguiente.',
-        howToPlay: [
-          {
-            title: 'Parte de la palabra del día',
-            body: 'Cada día hay una palabra inicial, la misma para todo el mundo. Tu primera palabra empieza por su última letra.',
-          },
-          {
-            title: 'Compón con tipos de madera',
-            body: 'Toca letras de la caja para formar una palabra. Sin teclado, con una mano, y los tipos se reutilizan.',
-          },
-          {
-            title: 'Mantén vivo el reloj',
-            body: 'Las palabras largas puntúan más y dan más tiempo. Se perdona una errata; la segunda termina la partida.',
-          },
-        ],
-        features: [
-          'Una palabra inicial compartida cada día, y un único intento',
-          'Juego libre con partidas ilimitadas a partir de palabras al azar',
-          'Una prueba de imprenta de tu cadena que puedes compartir',
-          'El registro guarda tu racha, tu mejor puntuación, tu cadena más larga y tus partidas recientes',
-        ],
-        whoFor: [
-          'Aficionados al puzle diario de palabras que quieren algo más corto que un crucigrama',
-          'Quien juega con una sola mano en el autobús',
-          'Quien disfruta comparando el mismo reto diario con sus amigos',
-        ],
-        faq: [
-          {
-            q: '¿La palabra del día es igual para todos?',
-            a: 'Sí. Cada jugador recibe la misma palabra inicial cada día, y un único intento.',
-          },
-          {
-            q: '¿Puedo seguir jugando después del reto diario?',
-            a: 'Sí. El juego libre ofrece partidas ilimitadas con palabras al azar.',
-          },
-          {
-            q: '¿Hay teclado?',
-            a: 'No. Tocas tipos de madera, y por eso se juega con una mano.',
-          },
-        ],
-        seoSummary:
-          'Word Chain Dash es un juego de palabras diario y gratuito donde cada palabra empieza donde acabó la anterior. Se escribe tocando tipos, sin teclado, con una palabra compartida al día y juego libre ilimitado.',
-        screenshots: [
-          {
-            src: '/images/games/word-chain-dash/01-press-room.webp',
-            alt: 'La imprenta con la palabra del día compuesta en tipos de madera',
-          },
-          {
-            src: '/images/games/word-chain-dash/02-composing.webp',
-            alt: 'Una palabra componiéndose a partir de los tipos',
-          },
-          {
-            src: '/images/games/word-chain-dash/03-proof-sheet.webp',
-            alt: 'La prueba de imprenta con la cadena y la puntuación',
-          },
-          {
-            src: '/images/games/word-chain-dash/04-how-it-works.webp',
-            alt: 'Cómo funciona: cuatro reglas numeradas y un ejemplo',
           },
         ],
       },
@@ -2187,6 +1927,22 @@ export const games: GameData[] = [
     },
   },
 ]
+
+export const storeLinksLive = false
+
+export function appStoreUrl(game: GameData): string | null {
+  return game.appleId ? `https://apps.apple.com/app/id${game.appleId}` : null
+}
+
+export function googlePlayUrl(game: GameData): string | null {
+  return game.androidPackage
+    ? `https://play.google.com/store/apps/details?id=${game.androidPackage}`
+    : null
+}
+
+export function webPlayPath(game: GameData): string | null {
+  return game.androidPackage ? `/games/${game.slug}/play/` : null
+}
 
 export function getGameBySlug(slug: string): GameData | undefined {
   return games.find((g) => g.slug === slug)

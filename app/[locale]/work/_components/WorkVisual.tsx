@@ -119,7 +119,7 @@ function Design() {
 }
 
 function Games() {
-  const picks = ['loop-weaver', 'stack-snap', 'tidy-tiles']
+  const picks = ['idle-bakery', 'knot-untangle', 'bounce-blitz']
     .map((slug) => games.find((g) => g.slug === slug))
     .filter((g): g is (typeof games)[number] => !!g)
   const pose = [

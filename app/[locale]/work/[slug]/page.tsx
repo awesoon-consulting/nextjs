@@ -126,7 +126,13 @@ export default async function CaseStudyPage({ params }: { params: Params }) {
                 <li key={g.slug}>
                   <Link href={`/${locale}/games/${g.slug}`} className="group block overflow-hidden rounded-2xl border border-white/[0.08] bg-[#111827] transition-colors hover:border-white/[0.2] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00AEEF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0A0A0A]">
                     <div className="aspect-[4/5] overflow-hidden">
-                      <Image src={g.screenshots[0].src} alt={g.screenshots[0].alt} width={880} height={1912} sizes="(min-width: 1024px) 220px, 45vw" className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none" />
+                      {g.screenshots[0] ? (
+                        <Image src={g.screenshots[0].src} alt={g.screenshots[0].alt} width={880} height={1912} sizes="(min-width: 1024px) 220px, 45vw" className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none" />
+                      ) : (
+                        <div className="flex h-full w-full items-center justify-center" style={{ backgroundColor: `${g.accent}33` }}>
+                          <Image src={g.icon} alt="" width={96} height={96} className="h-24 w-24 rounded-[22px] transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none" />
+                        </div>
+                      )}
                     </div>
                     <div className="flex items-center gap-3 p-3">
                       <Image src={g.icon} alt="" width={36} height={36} className="h-9 w-9 rounded-[10px]" />

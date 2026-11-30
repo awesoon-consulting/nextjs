@@ -33,6 +33,11 @@ const nextConfig: NextConfig = {
     return [
       { source: '/play/tower-draft', destination: '/play/tower-draft/index.html' },
       { source: '/play/tower-draft/', destination: '/play/tower-draft/index.html' },
+      // Browser builds of the five new games live in public/games/<slug>/play, served without a locale.
+      {
+        source: '/games/:slug(amber-drawers|livery-lanes|chasework|ringline|corbel)/play',
+        destination: '/games/:slug/play/index.html',
+      },
     ]
   },
   async headers() {

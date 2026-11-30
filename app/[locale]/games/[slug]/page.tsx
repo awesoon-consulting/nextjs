@@ -7,6 +7,7 @@ import { getAllGameSlugs, getLocalizedGameBySlug } from '@/src/data/games'
 import { siteConfig } from '@/src/config/site'
 import Badge from '@/src/components/ui/Badge'
 import PhoneFrame from '@/src/components/ui/PhoneFrame'
+import GameActions from '../_components/GameActions'
 
 interface GamePageProps {
   params: Promise<{ locale: string; slug: string }>
@@ -64,7 +65,7 @@ export default async function GamePage({ params }: GamePageProps) {
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
-    name: game.name,
+    name: game.storeName ?? game.name,
     description: game.seoSummary,
     applicationCategory: 'GameApplication',
     operatingSystem: 'iOS, Android',
@@ -135,16 +136,39 @@ export default async function GamePage({ params }: GamePageProps) {
                 </Badge>
               </div>
 
-              <p className="mt-6 text-sm text-text-muted">{t('comingSoon')}</p>
+              {game.appleId ? (
+                <div className="mt-6">
+                  <GameActions game={game} locale={locale} />
+                </div>
+              ) : (
+                <p className="mt-6 text-sm text-text-muted">{t('comingSoon')}</p>
+              )}
             </div>
 
-            <PhoneFrame
-              src={game.screenshots[0].src}
-              alt={game.screenshots[0].alt}
-              accent={game.accent}
-              priority
-              className="w-52 justify-self-center md:w-60"
-            />
+            {game.screenshots[0] ? (
+              <PhoneFrame
+                src={game.screenshots[0].src}
+                alt={game.screenshots[0].alt}
+                accent={game.accent}
+                priority
+                className="w-52 justify-self-center md:w-60"
+              />
+            ) : (
+              <div className="relative justify-self-center" aria-hidden="true">
+                <div
+                  className="absolute -inset-6 rounded-[3rem] opacity-25 blur-2xl"
+                  style={{ backgroundColor: game.accent }}
+                />
+                <Image
+                  src={game.icon}
+                  alt=""
+                  width={224}
+                  height={224}
+                  priority
+                  className="relative h-40 w-40 rounded-[2.25rem] md:h-56 md:w-56"
+                />
+              </div>
+            )}
           </div>
         </div>
       </section>
@@ -168,6 +192,7 @@ export default async function GamePage({ params }: GamePageProps) {
         </div>
       </section>
 
+      {game.screenshots.length > 0 && (
       <section className="py-16 bg-neutral-50 dark:bg-secondary/30">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="font-heading font-bold text-2xl text-text-primary mb-8">
@@ -182,6 +207,7 @@ export default async function GamePage({ params }: GamePageProps) {
           </ul>
         </div>
       </section>
+      )}
 
       <section className="py-16 bg-surface">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 grid gap-12 md:grid-cols-2">
@@ -239,10 +265,15 @@ export default async function GamePage({ params }: GamePageProps) {
                 {t('privacyLink')}
               </Link>{' '}
               <span aria-hidden="true">·</span>{' '}
+              <Link href={`/${locale}/games/terms`} className="text-[#7D9CCB] underline underline-offset-4 hover:text-[#FAFAFA]">
+                {t('termsLink')}
+              </Link>{' '}
+              <span aria-hidden="true">·</span>{' '}
               <Link href={`/${locale}/games/support`} className="text-[#7D9CCB] underline underline-offset-4 hover:text-[#FAFAFA]">
                 {t('supportLink')}
               </Link>
             </p>
+            <p className="mt-3 text-sm text-text-muted">{t('studioCredit')}</p>
           </div>
 
           <div>
