@@ -100,7 +100,7 @@ export async function writeReadme(connectors: Connector[]) {
   const lines = [
     '# Awesoon data store (local, until Postgres exists)',
     '',
-    'Written by `npm run ingest` in the awesoon.com repo. Nothing here is deleted by the tool; each run adds a folder.',
+    'Written by `npm run ingest` in the Awesoon website repo. Nothing here is deleted by the tool; each run adds a folder.',
     '',
     '## Layout',
     '',

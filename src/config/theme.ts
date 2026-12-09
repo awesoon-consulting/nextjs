@@ -82,7 +82,7 @@ export const theme = {
     name: 'Awesoon',
     tagline: 'Your ops outgrew your tools. We fix that.',
     logoPlaceholder: '/images/logo-placeholder.svg',
-    url: 'https://awesoon.com',
+    url: 'https://awesoontechnologies.com',
   },
 } as const
 
