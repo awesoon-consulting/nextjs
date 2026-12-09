@@ -183,7 +183,7 @@ export default function Navbar() {
                         href={localHref('/contact')}
                         className="mt-6 inline-flex w-fit items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold whitespace-nowrap text-[#0A0A0A] transition-colors hover:bg-[#E5E5E5]"
                       >
-                        {t('nav.healthCheckCta')} <span aria-hidden="true">→</span>
+                        {t('closing.cta')} <span aria-hidden="true">→</span>
                       </Link>
                     </div>
                   </div>
@@ -221,7 +221,7 @@ export default function Navbar() {
             <div className="hidden items-center gap-2 lg:flex">
               <LanguageSwitcher />
               <Link href={localHref(siteConfig.nav.cta.href)} className={pill}>
-                {t(siteConfig.nav.cta.labelKey)}
+                {t('closing.cta')}
               </Link>
             </div>
 
@@ -332,7 +332,7 @@ export default function Navbar() {
 
           <div className="border-t border-neutral-200 px-5 py-4 dark:border-white/10">
             <Link href={localHref(siteConfig.nav.cta.href)} onClick={() => setIsMobileMenuOpen(false)} className={`${pill} w-full py-3 text-base`}>
-              {t(siteConfig.nav.cta.labelKey)}
+              {t('closing.cta')}
             </Link>
           </div>
         </div>

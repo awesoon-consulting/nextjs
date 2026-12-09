@@ -5,7 +5,7 @@ import CubeMark from '@/src/components/ui/CubeMark'
 import dynamic from 'next/dynamic'
 import Link from 'next/link'
 import { useLocale, useTranslations } from 'next-intl'
-import { getAssistantReply, type AssistantReplyKind } from '@/src/lib/assistant'
+import { getAssistantReply, type AssistantReplyKind, type AssistantTopic } from '@/src/lib/assistant'
 
 import WorkflowMap from './WorkflowMap'
 
@@ -62,11 +62,13 @@ function Check() {
 
 export default function ConversationHero() {
   const t = useTranslations('assistant')
+  const tcl = useTranslations('closing')
   const locale = useLocale()
   const [messages, setMessages] = useState<Message[]>(() => [{ id: 0, bot: true, text: t('greeting') }])
   const [draft, setDraft] = useState('')
   const [typing, setTyping] = useState(false)
   const [turn, setTurn] = useState(0)
+  const [topic, setTopic] = useState<AssistantTopic>('generic')
   const [order, setOrder] = useState(0)
   const [touched, setTouched] = useState(false)
   const [showAll, setShowAll] = useState(false)
@@ -166,6 +168,7 @@ export default function ConversationHero() {
       spreadsheets: split('keywordsSpreadsheets'),
       government: split('keywordsGovernment'),
     })
+    if (reply.topic) setTopic(reply.topic)
     const full = [reply.prefixKey ? t(reply.prefixKey) : '', t(reply.messageKey)].filter(Boolean).join(' ')
     timers.current.push(window.setTimeout(() => typeOut(full, reply.kind), 700))
   }
@@ -184,7 +187,7 @@ export default function ConversationHero() {
 
   const chip =
     'min-h-10 items-center rounded-full border border-neutral-200 bg-white px-3.5 py-2 text-left text-sm text-text-secondary transition-colors hover:text-text-primary dark:border-white/10 dark:bg-white/5 dark:text-neutral-300 dark:hover:border-white/[0.16] dark:hover:bg-white/[0.08] dark:hover:text-white'
-  const briefItems = [1, 2, 3].map((n) => ({ n: `0${n}`, title: t(`brief${n}Title`), text: t(`brief${n}Text`) }))
+  const briefItems = [1, 2, 3].map((n) => ({ n: `0${n}`, title: t(`brief.${topic}.${n}.title`), text: t(`brief.${topic}.${n}.text`) }))
 
   return (
     <section className="relative w-full overflow-hidden bg-neutral-100 pt-24 pb-14 sm:pt-32 sm:pb-16 dark:bg-primary" aria-labelledby="hero-title">
@@ -273,7 +276,7 @@ export default function ConversationHero() {
                         href={`/${locale}/contact`}
                         className="rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-white hover:bg-secondary dark:bg-white dark:text-primary dark:hover:bg-[#E5E5E5]"
                       >
-                        {t('bookCta')}
+                        {tcl('cta')}
                       </Link>
                     </div>
                   )}

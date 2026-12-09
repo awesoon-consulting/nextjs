@@ -6,6 +6,7 @@ import { siteConfig } from '@/src/config/site'
 import { CURRENT_CONSENT_VERSION } from '@/src/lib/tapbody/consent'
 import { tapbodyWaitlistReady } from '@/src/lib/tapbody/env'
 import WaitlistForm, { type WaitlistLabels } from './_components/WaitlistForm'
+import { pageMetadata } from '@/src/lib/seo'
 
 interface TapBodyPageProps {
   params: Promise<{ locale: string }>
@@ -30,16 +31,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: TapBodyPageProps): Promise<Metadata> {
   const { locale } = await params
   const t = await getTranslations({ locale, namespace: 'tapbody' })
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL ?? siteConfig.url
-  return {
-    title: t('title'),
-    description: t('description'),
-    alternates: {
-      canonical: `${baseUrl}/${locale}/tapbody`,
-      languages: Object.fromEntries(siteConfig.locales.map((l) => [l, `${baseUrl}/${l}/tapbody`])),
-    },
-    openGraph: { title: t('title'), description: t('description'), type: 'website' },
-  }
+  return pageMetadata(locale, '/tapbody', t('title'), t('description'))
 }
 
 export default async function TapBodyPage({ params }: TapBodyPageProps) {

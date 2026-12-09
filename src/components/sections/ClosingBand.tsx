@@ -24,6 +24,7 @@ export default function ClosingBand({ title, text }: { title?: string; text?: st
             {t('cta')}
           </Link>
         </div>
+        <p className="relative mt-6 text-sm text-white/70">{t('note')}</p>
       </div>
     </section>
   )

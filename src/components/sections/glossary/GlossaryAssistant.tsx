@@ -18,6 +18,7 @@ type Mode = { kind: 'term'; term: string } | { kind: 'index' } | { kind: 'compar
 
 export default function GlossaryAssistant({ mode, topic }: { mode: Mode; topic: string }) {
   const t = useTranslations('glossaryAssistant')
+  const tcl = useTranslations('closing')
   const locale = useLocale()
   const greeting =
     mode.kind === 'term' ? t('greetTerm', { term: mid(mode.term) }) : mode.kind === 'compare' ? (mode.a && mode.b ? t('greetCompare', { a: mode.a, b: mode.b }) : t('greetCompareAny')) : t('greetIndex')
@@ -129,7 +130,7 @@ export default function GlossaryAssistant({ mode, topic }: { mode: Mode; topic: 
                     </div>
                   </dl>
                   <Link href={`/${locale}/contact`} className={`${primaryBtn} mt-4 min-h-11 px-5 text-sm`}>
-                    {t('book')}
+                    {tcl('cta')}
                   </Link>
                 </div>
               )}

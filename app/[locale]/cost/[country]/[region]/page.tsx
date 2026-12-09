@@ -8,6 +8,7 @@ import { COUNTRIES, type CountrySlug } from '@/src/lib/cost-platform/regions'
 import { baseUrl } from '@/src/lib/cost-platform/shared'
 import CostExplorer from '@/src/components/cost-platform/CostExplorer'
 import { CtaBand, DataSoon, Hero, JsonLd, Prose, SourceLine, breadcrumbLd, card, chip, ghostBtn, primaryBtn } from '@/src/components/cost-platform/ui'
+import { pageMetadata, provider } from '@/src/lib/seo'
 
 export const revalidate = 86400
 
@@ -23,24 +24,19 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const t = await getTranslations({ locale, namespace: 'costPlatform' })
   const res = await getRegionPage(country, region)
   const path = `/cost/${country}/${region}`
-  const alternates = { canonical: `/${locale}${path}`, languages: { en: `/en${path}`, fr: `/fr${path}`, es: `/es${path}`, 'x-default': `/en${path}` } }
-  if (res.state !== 'ok') return { title: t('common.soonTitle'), robots: { index: false, follow: true }, alternates }
+  if (res.state !== 'ok') return pageMetadata(locale, path, t('common.soonTitle'), t('common.soonText'), { index: false })
   const p = res.page
   const title = t('cost.metaTitle', { region: p.name })
   const description = t('cost.metaDescription', { region: p.name, source: p.source?.name ?? COUNTRIES[p.country].sourceId })
-  return {
-    title,
-    description,
-    alternates,
-    robots: p.indexable ? undefined : { index: false, follow: true },
-    openGraph: { type: 'article', title, description, url: `/${locale}${path}`, siteName: siteConfig.name, locale },
-  }
+  // Region pages share most of their words; they stay out of the index until each carries region-specific text.
+  return pageMetadata(locale, path, title, description, { type: 'article', index: false })
 }
 
 export default async function CostRegionPage({ params }: { params: Promise<Params> }) {
   const { locale, country, region } = await params
   setRequestLocale(locale)
   const t = await getTranslations({ locale, namespace: 'costPlatform' })
+  const tcl = await getTranslations({ locale, namespace: 'closing' })
   const res = await getRegionPage(country, region)
   if (res.state === 'missing') notFound()
 
@@ -59,7 +55,7 @@ export default async function CostRegionPage({ params }: { params: Promise<Param
         <Hero crumbs={crumbs} title={t('costIndex.title')}>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-neutral-300">{t('costIndex.intro')}</p>
         </Hero>
-        <DataSoon title={t('common.soonTitle')} text={t('common.soonText')} cta={t('common.bookCall')} href={contact} />
+        <DataSoon title={t('common.soonTitle')} text={t('common.soonText')} cta={tcl('cta')} href={contact} />
       </div>
     )
   }
@@ -90,7 +86,7 @@ export default async function CostRegionPage({ params }: { params: Promise<Param
               license: p.source.url,
               isAccessibleForFree: true,
               creator: { '@type': 'Organization', name: p.source.name, url: p.source.url },
-              publisher: { '@type': 'Organization', name: 'Awesoon Technologies Inc.', founder: { '@type': 'Person', name: 'Ray Rasouli' } },
+              publisher: provider(),
               spatialCoverage: { '@type': 'Place', name: `${p.name}, ${countryName}` },
               temporalCoverage: period,
               variableMeasured: p.rows.map((r) => r.name),
@@ -109,7 +105,7 @@ export default async function CostRegionPage({ params }: { params: Promise<Param
         {!p.indexable && !p.comingSoon && <p className="mt-4 max-w-2xl text-sm text-neutral-400">{t('cost.thinNote')}</p>}
         <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
           <Link href={contact} className={primaryBtn}>
-            {t('common.bookCall')}
+            {tcl('cta')}
           </Link>
           <a href="#method" className={ghostBtn}>
             {t('cost.method.title')}
@@ -157,7 +153,7 @@ export default async function CostRegionPage({ params }: { params: Promise<Param
         </div>
       </section>
 
-      <CtaBand title={t('cost.ctaTitle')} text={t('cost.ctaText')} cta={t('common.bookCall')} href={contact} note={t('common.founderLine')} />
+      <CtaBand title={t('cost.ctaTitle')} text={t('cost.ctaText')} cta={tcl('cta')} href={contact} note={t('common.founderLine')} />
     </div>
   )
 }

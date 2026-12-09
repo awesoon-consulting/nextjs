@@ -9,32 +9,13 @@ import { AdFaq, AdKeep } from '@/src/components/sections/advertising/AdKeepFaq'
 import RelatedSpokes from '@/src/components/hubs/RelatedSpokes'
 import FounderBand from '@/src/components/sections/FounderBand'
 import ClosingBand from '@/src/components/sections/ClosingBand'
-import { siteConfig } from '@/src/config/site'
+import { baseUrl, pageMetadata, provider } from '@/src/lib/seo'
 
-const baseUrl = process.env.NEXT_PUBLIC_SITE_URL ?? siteConfig.url
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
   const t = await getTranslations({ locale, namespace: 'advertisingPage.meta' })
-  const url = `${baseUrl}/${locale}/advertising`
-  return {
-    title: t('title'),
-    description: t('description'),
-    alternates: {
-      canonical: url,
-      languages: { ...Object.fromEntries(siteConfig.locales.map((l) => [l, `${baseUrl}/${l}/advertising`])), 'x-default': `${baseUrl}/en/advertising` },
-    },
-    openGraph: {
-      type: 'website',
-      url,
-      siteName: siteConfig.name,
-      title: t('title'),
-      description: t('description'),
-      locale,
-      images: [{ url: '/images/og-image.png', width: 1200, height: 630, alt: t('title') }],
-    },
-    twitter: { card: 'summary_large_image', title: t('title'), description: t('description'), images: ['/images/og-image.png'] },
-  }
+  return pageMetadata(locale, '/advertising', t('title'), t('description'))
 }
 
 export default async function Page({ params }: { params: Promise<{ locale: string }> }) {
@@ -48,10 +29,10 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
     name: t('meta.title'),
     description: t('meta.description'),
     serviceType: t('hero.eyebrow'),
-    url: `${baseUrl}/${locale}/advertising`,
+    url: `${baseUrl()}/${locale}/advertising`,
     inLanguage: locale,
     areaServed: ['CA', 'US'],
-    provider: { '@type': 'Organization', name: siteConfig.name, url: baseUrl, founder: { '@type': 'Person', name: 'Ray Rasouli' } },
+    provider: provider(),
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: t('services.title'),

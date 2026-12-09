@@ -8,6 +8,7 @@ import { baseUrl } from '@/src/lib/cost-platform/shared'
 import FlowDiagram from '@/src/components/cost-platform/FlowDiagram'
 import PromptBox from '@/src/components/cost-platform/PromptBox'
 import { CtaBand, DataSoon, Hero, JsonLd, SourceLine, breadcrumbLd, card, chip, ghostBtn, linkCls, primaryBtn } from '@/src/components/cost-platform/ui'
+import { pageMetadata, provider } from '@/src/lib/seo'
 
 export const revalidate = 86400
 
@@ -23,18 +24,19 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const t = await getTranslations({ locale, namespace: 'costPlatform' })
   const res = await getPair(pair)
   const path = `/integrations/${pair}`
-  const alternates = { canonical: `/${locale}${path}`, languages: { en: `/en${path}`, fr: `/fr${path}`, es: `/es${path}`, 'x-default': `/en${path}` } }
-  if (res.state !== 'ok') return { title: t('common.soonTitle'), robots: { index: false, follow: true }, alternates }
+  if (res.state !== 'ok') return pageMetadata(locale, path, t('common.soonTitle'), t('common.soonText'), { index: false })
   const v = { a: res.pair.a.name, b: res.pair.b.name }
   const title = t('integration.metaTitle', v)
   const description = t('integration.metaDescription', v)
-  return { title, description, alternates, openGraph: { type: 'article', title, description, url: `/${locale}${path}`, siteName: siteConfig.name, locale } }
+  // Generated from API specs, not written by hand; kept out of the index until each pair is.
+  return pageMetadata(locale, path, title, description, { type: 'article', index: false })
 }
 
 export default async function IntegrationPairPage({ params }: { params: Promise<Params> }) {
   const { locale, pair } = await params
   setRequestLocale(locale)
   const t = await getTranslations({ locale, namespace: 'costPlatform' })
+  const tcl = await getTranslations({ locale, namespace: 'closing' })
   const res = await getPair(pair)
   if (res.state === 'missing') notFound()
   const contact = `/${locale}/contact`
@@ -50,7 +52,7 @@ export default async function IntegrationPairPage({ params }: { params: Promise<
         <Hero crumbs={crumbs} title={t('integrationsIndex.title')}>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-neutral-300">{t('integrationsIndex.intro')}</p>
         </Hero>
-        <DataSoon title={t('common.soonTitle')} text={t('common.soonText')} cta={t('common.bookCall')} href={contact} />
+        <DataSoon title={t('common.soonTitle')} text={t('common.soonText')} cta={tcl('cta')} href={contact} />
       </div>
     )
   }
@@ -102,7 +104,7 @@ export default async function IntegrationPairPage({ params }: { params: Promise<
         isAccessibleForFree: true,
         license: 'https://creativecommons.org/publicdomain/zero/1.0/',
         creator: { '@type': 'Organization', name: 'APIs.guru', url: 'https://apis.guru/' },
-        publisher: { '@type': 'Organization', name: 'Awesoon Technologies Inc.', founder: { '@type': 'Person', name: 'Ray Rasouli' } },
+        publisher: provider(),
         distribution: [a, b].map((p) => ({ '@type': 'DataDownload', encodingFormat: 'application/json', contentUrl: p.specUrl, name: `${p.name} OpenAPI` })),
         ...(res.source?.lastUpdated ? { dateModified: res.source.lastUpdated } : {}),
       },
@@ -116,7 +118,7 @@ export default async function IntegrationPairPage({ params }: { params: Promise<
         <p className="mt-5 max-w-2xl text-lg leading-relaxed text-neutral-300">{t(a.category === b.category ? 'integration.introSame' : 'integration.intro', v)}</p>
         <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
           <Link href={contact} className={primaryBtn}>
-            {t('common.bookCall')}
+            {tcl('cta')}
           </Link>
           <a href="#prompt" className={ghostBtn}>
             {t('integration.promptTitle')}
@@ -208,7 +210,7 @@ export default async function IntegrationPairPage({ params }: { params: Promise<
         </div>
       </section>
 
-      <CtaBand title={t('integration.ctaTitle')} text={t('integration.ctaText')} cta={t('common.bookCall')} href={contact} note={t('common.founderLine')} />
+      <CtaBand title={t('integration.ctaTitle')} text={t('integration.ctaText')} cta={tcl('cta')} href={contact} note={t('common.founderLine')} />
     </div>
   )
 }

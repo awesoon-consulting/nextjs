@@ -1,9 +1,8 @@
 import Link from 'next/link'
 import { askFallback, askTopics, method, tr, workCopy as c } from '@/src/data/work'
-import { siteConfig } from '@/src/config/site'
 import WorkAssistant from './WorkAssistant'
 
-export const baseUrl = process.env.NEXT_PUBLIC_SITE_URL ?? siteConfig.url
+export { baseUrl } from '@/src/lib/seo'
 
 export function Assistant({ locale, context }: { locale: string; context?: string }) {
   return (

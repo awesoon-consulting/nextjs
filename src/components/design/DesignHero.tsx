@@ -32,6 +32,7 @@ const secondary =
 
 export default function DesignHero() {
   const t = useTranslations('designPage')
+  const tcl = useTranslations('closing')
   const locale = useLocale()
   const [messages, setMessages] = useState<Message[]>(() => [{ id: 0, bot: true, text: t('assistant.greeting') }])
   const [step, setStep] = useState(0)
@@ -177,7 +178,7 @@ export default function DesignHero() {
           <p className="mt-4 max-w-xl text-[15px] leading-relaxed sm:mt-5 text-neutral-300 sm:text-lg">{t('hero.subtitle')}</p>
           <div className="mt-6 flex flex-wrap items-center gap-4 sm:mt-8">
             <Link href={`/${locale}/contact`} className={`${primary} px-6 py-3.5 text-base`}>
-              {t('hero.cta')}
+              {tcl('cta')}
             </Link>
           </div>
           <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-2 sm:mt-7">
@@ -262,7 +263,7 @@ export default function DesignHero() {
                         </label>
                         <div className="mt-4 flex flex-wrap gap-2">
                           <Link href={`/${locale}/contact`} className={primary}>
-                            {t('hero.cta')}
+                            {tcl('cta')}
                           </Link>
                           <button type="button" onClick={sendToRay} disabled={!consent} className={secondary}>
                             {t('assistant.talk')}
@@ -274,7 +275,7 @@ export default function DesignHero() {
                   {m.book && (
                     <div className="mt-3">
                       <Link href={`/${locale}/contact`} className={primary}>
-                        {t('hero.cta')}
+                        {tcl('cta')}
                       </Link>
                     </div>
                   )}

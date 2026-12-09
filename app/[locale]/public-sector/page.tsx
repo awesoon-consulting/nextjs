@@ -7,6 +7,7 @@ import FounderBand from '@/src/components/sections/FounderBand'
 import TrackedEmailLink from '@/src/components/ui/TrackedEmailLink'
 import { siteConfig } from '@/src/config/site'
 import { BID_CATEGORIES, CAPABILITY_PDF } from '@/src/data/public-sector'
+import { baseUrl, organizationLd, pageMetadata, provider } from '@/src/lib/seo'
 
 const PATH = '/public-sector'
 
@@ -15,16 +16,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const t = await getTranslations({ locale, namespace: 'publicSector' })
   const title = t('meta.title')
   const description = t('meta.description')
-  return {
-    title,
-    description,
-    alternates: {
-      canonical: `/${locale}${PATH}`,
-      languages: { en: `/en${PATH}`, fr: `/fr${PATH}`, es: `/es${PATH}`, 'x-default': `/en${PATH}` },
-    },
-    openGraph: { type: 'website', title, description, url: `/${locale}${PATH}`, siteName: siteConfig.name, locale },
-    twitter: { card: 'summary_large_image', title, description },
-  }
+  return pageMetadata(locale, PATH, title, description)
 }
 
 const primaryBtn =
@@ -44,34 +36,23 @@ export default async function PublicSectorPage({ params }: { params: Promise<{ l
   const { locale } = await params
   setRequestLocale(locale)
   const t = await getTranslations({ locale, namespace: 'publicSector' })
+  const tcl = await getTranslations({ locale, namespace: 'closing' })
   const count = BID_CATEGORIES.length
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL ?? siteConfig.url
-  const pageUrl = `${baseUrl}/${locale}${PATH}`
+  const pageUrl = `${baseUrl()}/${locale}${PATH}`
   const faqKeys = [1, 2, 3, 4, 5, 6, 7] as const
   const howKeys = [1, 2, 3] as const
 
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
-      {
-        '@type': 'Organization',
-        '@id': `${baseUrl}/#organization`,
-        name: 'Awesoon Technologies Inc.',
-        alternateName: siteConfig.name,
-        url: baseUrl,
-        email: siteConfig.contact.email,
-        founder: { '@type': 'Person', name: 'Ray Rasouli' },
-        address: { '@type': 'PostalAddress', addressLocality: 'Vancouver', addressRegion: 'BC', addressCountry: 'CA' },
-        areaServed: ['CA', 'US', 'GB', 'AU'].map((c) => ({ '@type': 'Country', name: c })),
-        sameAs: [siteConfig.social.linkedin],
-      },
+      organizationLd(),
       {
         '@type': 'Service',
         '@id': `${pageUrl}#service`,
         name: t('meta.title'),
         description: t('meta.description'),
         url: pageUrl,
-        provider: { '@id': `${baseUrl}/#organization` },
+        provider: { '@id': provider()['@id'] },
         audience: { '@type': 'Audience', audienceType: 'Government buyers' },
         areaServed: ['CA', 'US', 'GB', 'AU'].map((c) => ({ '@type': 'Country', name: c })),
         hasOfferCatalog: {
@@ -100,8 +81,9 @@ export default async function PublicSectorPage({ params }: { params: Promise<{ l
     [t('facts.serves'), t('facts.servesValue'), false],
     [t('facts.languages'), t('facts.languagesValue'), false],
     [t('facts.owner'), t('facts.ownerValue'), false],
-    [t('facts.registrations'), t('facts.onRequest'), true],
-    [t('facts.insurance'), t('facts.onRequest'), true],
+    [t('facts.address'), siteConfig.contact.address, false],
+    [t('facts.registrations'), t('facts.registrationsValue'), true],
+    [t('facts.insurance'), t('facts.insuranceValue'), true],
     [t('facts.references'), t('facts.referencesValue'), true],
   ]
 
@@ -109,7 +91,7 @@ export default async function PublicSectorPage({ params }: { params: Promise<{ l
     <div className="bg-primary text-white">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
 
-      <section className="relative overflow-hidden pt-28 pb-16 sm:pt-32 sm:pb-24" aria-labelledby="ps-title">
+      <section className="relative overflow-hidden pt-24 pb-16 sm:pt-32 sm:pb-24" aria-labelledby="ps-title">
         <div
           className="pointer-events-none absolute top-24 right-[-10%] h-[620px] w-[900px] max-w-[160vw] opacity-[0.16]"
           style={{ background: 'radial-gradient(closest-side, #0F1D33, #00AEEF 55%, transparent)' }}
@@ -118,18 +100,18 @@ export default async function PublicSectorPage({ params }: { params: Promise<{ l
         <div className="relative mx-auto grid max-w-7xl items-start gap-12 px-4 sm:px-6 lg:grid-cols-[1fr_minmax(0,560px)] lg:gap-16 lg:px-8">
           <div className="lg:pt-6">
             <p className="text-sm font-semibold text-[#7FD6F7]">{t('hero.eyebrow')}</p>
-            <h1 id="ps-title" className="mt-3 font-heading text-[2.25rem] leading-[1.06] font-bold tracking-tight text-white sm:text-5xl xl:text-[3.5rem]">
+            <h1 id="ps-title" className="mt-2 font-heading text-[2rem] leading-[1.06] font-bold tracking-tight text-white sm:text-5xl xl:text-[3.5rem]">
               {t('hero.title')}
             </h1>
-            <p className="mt-5 max-w-xl text-lg leading-relaxed text-neutral-300">{t('hero.subtitle')}</p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-neutral-300 sm:mt-5 sm:text-lg">{t('hero.subtitle')}</p>
+            <div className="mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap">
               <a href={CAPABILITY_PDF(locale)} download className={primaryBtn}>
                 <DownloadIcon />
                 {t('hero.ctaPdf')}
                 <span className="hidden text-sm font-normal text-neutral-600 sm:inline">{t('hero.ctaPdfMeta')}</span>
               </a>
               <Link href={`/${locale}/contact`} className={ghostBtn}>
-                {t('hero.ctaCall')}
+                {tcl('cta')}
               </Link>
             </div>
             <ul className="mt-10 flex flex-col gap-3 border-t border-white/10 pt-6 text-sm text-neutral-300 sm:flex-row sm:flex-wrap sm:gap-x-8">
@@ -270,7 +252,7 @@ export default async function PublicSectorPage({ params }: { params: Promise<{ l
               <TrackedEmailLink email={siteConfig.contact.email} className="break-all text-base text-[#7FD6F7] underline-offset-4 hover:underline" />
               <div className="mt-2 flex flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">
                 <Link href={`/${locale}/contact`} className={primaryBtn}>
-                  {t('hero.ctaCall')}
+                  {tcl('cta')}
                 </Link>
               </div>
             </div>
@@ -288,7 +270,7 @@ export default async function PublicSectorPage({ params }: { params: Promise<{ l
           <p className="mx-auto mt-4 max-w-xl text-lg text-white/75">{t('closing.text')}</p>
           <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <Link href={`/${locale}/contact`} className={primaryBtn}>
-              {t('closing.cta')}
+              {tcl('cta')}
             </Link>
             <a href={CAPABILITY_PDF(locale)} download className={ghostBtn}>
               <DownloadIcon />

@@ -8,6 +8,7 @@ import AskButton from '@/src/components/sections/glossary/AskButton'
 import { Closing, Crumbs, Faq, Hero, SideCta } from '@/src/components/sections/glossary/Shell'
 import { JsonLd, baseUrl, pageMeta } from '@/src/components/sections/glossary/seo'
 import { ghostBtn, h2, primaryBtn } from '@/src/components/sections/glossary/ui'
+import { provider } from '@/src/lib/seo'
 
 const PATH = '/glossary'
 const CATEGORY_ORDER = ['operations', 'finance', 'erp', 'crm', 'integration', 'automation', 'systems', 'data', 'support', 'design', 'advertising', 'procurement']
@@ -22,6 +23,7 @@ export default async function GlossaryPage({ params }: { params: Promise<{ local
   const { locale } = await params
   setRequestLocale(locale)
   const t = await getTranslations({ locale, namespace: 'glossaryPage' })
+  const tcl = await getTranslations({ locale, namespace: 'closing' })
   const l = asLocale(locale)
   const items = GLOSSARY.map((g) => ({ slug: g.slug, term: g.copy[l].term, definition: g.copy[l].definition, category: g.category })).sort((a, b) =>
     a.term.localeCompare(b.term, l)
@@ -38,7 +40,7 @@ export default async function GlossaryPage({ params }: { params: Promise<{ local
     description: t('meta.description'),
     url,
     inLanguage: locale,
-    publisher: { '@type': 'Organization', name: 'Awesoon Technologies Inc.', url: baseUrl(), founder: { '@type': 'Person', name: 'Ray Rasouli' } },
+    publisher: provider(),
     hasDefinedTerm: items.map((i) => ({ '@type': 'DefinedTerm', name: i.term, description: i.definition, url: `${url}/${i.slug}` })),
   }
 
@@ -52,7 +54,7 @@ export default async function GlossaryPage({ params }: { params: Promise<{ local
         lede={t('lede')}
         actions={
           <>
-            <Link href={contact} className={primaryBtn}>{t('cta')}</Link>
+            <Link href={contact} className={primaryBtn}>{tcl('cta')}</Link>
             <AskButton className={ghostBtn}>{t('askHero')}</AskButton>
           </>
         }
@@ -72,14 +74,14 @@ export default async function GlossaryPage({ params }: { params: Promise<{ local
         <SideCta
           title={t('sideTitle')}
           body={t('sideBody')}
-          cta={t('cta')}
+          cta={tcl('cta')}
           note={t('ctaNote')}
           href={contact}
           tocLabel={t('onPage')}
           toc={[{ id: 'terms', label: t('tocTerms') }, { id: 'about', label: t('tocAbout') }]}
         />
       </div>
-      <Closing title={t('closeTitle')} body={t('closeBody')} cta={t('cta')} note={t('ctaNote')} href={contact} />
+      <Closing title={t('closeTitle')} body={t('closeBody')} cta={tcl('cta')} note={t('ctaNote')} href={contact} />
     </div>
   )
 }

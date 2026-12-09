@@ -1,10 +1,10 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
-import { siteConfig } from '@/src/config/site'
 import { getIntegrationsIndex } from '@/src/lib/cost-platform/integrations'
 import { baseUrl } from '@/src/lib/cost-platform/shared'
 import { CtaBand, DataSoon, Hero, JsonLd, Prose, SourceLine, breadcrumbLd, card } from '@/src/components/cost-platform/ui'
+import { pageMetadata, provider } from '@/src/lib/seo'
 
 export const revalidate = 86400
 
@@ -13,20 +13,14 @@ const PATH = '/integrations'
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
   const t = await getTranslations({ locale, namespace: 'costPlatform.integrationsIndex' })
-  const idx = await getIntegrationsIndex()
-  return {
-    title: t('metaTitle'),
-    description: t('metaDescription'),
-    robots: idx?.pairs.length ? undefined : { index: false, follow: true },
-    alternates: { canonical: `/${locale}${PATH}`, languages: { en: `/en${PATH}`, fr: `/fr${PATH}`, es: `/es${PATH}`, 'x-default': `/en${PATH}` } },
-    openGraph: { type: 'website', title: t('metaTitle'), description: t('metaDescription'), url: `/${locale}${PATH}`, siteName: siteConfig.name, locale },
-  }
+  return pageMetadata(locale, PATH, t('metaTitle'), t('metaDescription'), { index: false })
 }
 
 export default async function IntegrationsIndexPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
   setRequestLocale(locale)
   const t = await getTranslations({ locale, namespace: 'costPlatform' })
+  const tcl = await getTranslations({ locale, namespace: 'closing' })
   const idx = await getIntegrationsIndex()
   const base = baseUrl()
   const crumbs = [
@@ -49,7 +43,7 @@ export default async function IntegrationsIndexPage({ params }: { params: Promis
               isAccessibleForFree: true,
               license: 'https://creativecommons.org/publicdomain/zero/1.0/',
               creator: { '@type': 'Organization', name: 'APIs.guru', url: 'https://apis.guru/' },
-              publisher: { '@type': 'Organization', name: 'Awesoon Technologies Inc.', founder: { '@type': 'Person', name: 'Ray Rasouli' } },
+              publisher: provider(),
             },
           ]
         : []),
@@ -65,7 +59,7 @@ export default async function IntegrationsIndexPage({ params }: { params: Promis
       </Hero>
 
       {!idx ? (
-        <DataSoon title={t('common.soonTitle')} text={t('common.soonText')} cta={t('common.bookCall')} href={`/${locale}/contact`} />
+        <DataSoon title={t('common.soonTitle')} text={t('common.soonText')} cta={tcl('cta')} href={`/${locale}/contact`} />
       ) : (
         <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">
           <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -98,7 +92,7 @@ export default async function IntegrationsIndexPage({ params }: { params: Promis
         </div>
       </section>
 
-      <CtaBand title={t('integration.ctaTitle')} text={t('integration.ctaText')} cta={t('common.bookCall')} href={`/${locale}/contact`} note={t('common.founderLine')} />
+      <CtaBand title={t('integration.ctaTitle')} text={t('integration.ctaText')} cta={tcl('cta')} href={`/${locale}/contact`} note={t('common.founderLine')} />
     </div>
   )
 }

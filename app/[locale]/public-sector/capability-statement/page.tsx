@@ -4,15 +4,12 @@ import { getTranslations, setRequestLocale } from 'next-intl/server'
 import PrintButton from '@/src/components/sections/public-sector/PrintButton'
 import { siteConfig } from '@/src/config/site'
 import { BID_CATEGORIES, CAPABILITY_PDF, LEAD_SLUGS } from '@/src/data/public-sector'
+import { baseUrl, pageMetadata } from '@/src/lib/seo'
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
   const t = await getTranslations({ locale, namespace: 'publicSector' })
-  return {
-    title: t('statement.title'),
-    robots: { index: false, follow: true },
-    alternates: { canonical: `/${locale}/public-sector` },
-  }
+  return pageMetadata(locale, '/public-sector/capability-statement', t('statement.title'), t('statement.text'), { index: false })
 }
 
 const PRINT_CSS = `
@@ -45,8 +42,9 @@ export default async function CapabilityStatementPage({
     [t('facts.based'), t('facts.basedValue')],
     [t('facts.serves'), t('facts.servesValue')],
     [t('facts.languages'), t('facts.languagesValue')],
-    [t('facts.registrations'), t('facts.onRequest')],
-    [t('facts.insurance'), t('facts.onRequest')],
+    [t('facts.address'), siteConfig.contact.address],
+    [t('facts.registrations'), t('facts.registrationsValue')],
+    [t('facts.insurance'), t('facts.insuranceValue')],
   ]
 
   const h = 'text-[10px] font-bold tracking-[0.08em] text-[#0F1D33] uppercase'
@@ -70,22 +68,22 @@ export default async function CapabilityStatementPage({
         </div>
       </div>
 
-      <article className="cs-sheet mx-auto flex min-h-[1056px] max-w-[816px] flex-col overflow-hidden rounded-lg bg-white text-[#0A0A0A] shadow-2xl">
-        <div className="flex items-end justify-between gap-6 bg-[#0F1D33] px-12 py-8 text-white">
+      <article className="cs-sheet mx-auto flex max-w-[816px] sm:min-h-[1056px] flex-col overflow-hidden rounded-lg bg-white text-[#0A0A0A] shadow-2xl">
+        <div className="flex flex-col gap-4 bg-[#0F1D33] px-5 py-6 text-white sm:flex-row sm:items-end sm:justify-between sm:gap-6 sm:px-12 sm:py-8">
           <div>
             <p className="font-heading text-[11px] font-semibold tracking-[0.12em] text-[#7FD6F7] uppercase">{t('statement.title')}</p>
             <h1 className="mt-2 font-heading text-[28px] leading-tight font-bold">Awesoon Technologies Inc.</h1>
             <p className="mt-1 text-[13px] text-white/80">{t('hero.title')}</p>
           </div>
-          <div className="text-right text-[11px] leading-relaxed text-white/80">
-            <p>{siteConfig.contact.email}</p>
-            <p>awesoon.com</p>
+          <div className="min-w-0 text-[11px] leading-relaxed break-words text-white/80 sm:text-right">
+            <p className="break-all">{siteConfig.contact.email}</p>
+            <p>{new URL(baseUrl()).host}</p>
             <p>{t('facts.basedValue')}</p>
           </div>
         </div>
 
-        <div className="grid flex-1 grid-cols-[1.55fr_1fr] gap-8 px-12 py-8">
-          <div className="space-y-6">
+        <div className="grid flex-1 grid-cols-1 gap-8 px-5 py-6 sm:grid-cols-[1.55fr_1fr] sm:px-12 sm:py-8">
+          <div className="min-w-0 space-y-6">
             <section>
               <h2 className={h}>{t('statement.who')}</h2>
               <p className="mt-2 text-[12.5px] leading-relaxed text-neutral-800">{t('statement.whoText')}</p>
@@ -125,7 +123,7 @@ export default async function CapabilityStatementPage({
             </section>
           </div>
 
-          <aside className="space-y-6">
+          <aside className="min-w-0 space-y-6">
             <section>
               <h2 className={h}>{t('statement.company')}</h2>
               <dl className="mt-2 space-y-2">
@@ -158,7 +156,7 @@ export default async function CapabilityStatementPage({
           </aside>
         </div>
 
-        <p className="border-t border-neutral-200 px-12 py-4 text-[10.5px] text-neutral-600">{t('statement.footnote')}</p>
+        <p className="border-t border-neutral-200 px-5 py-4 text-[10.5px] text-neutral-600 sm:px-12">{t('statement.footnote')}</p>
       </article>
     </div>
   )

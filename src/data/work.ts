@@ -312,7 +312,7 @@ export const workCopy = {
     fr: 'Logiciel, automatisation, design et jeux mobiles, faits avec une seule méthode. Voici le travail que nous pouvons montrer en entier.',
     es: 'Software, automatización, diseño y juegos móviles, hechos con una sola forma de trabajar. Este es el trabajo que podemos mostrar completo.',
   },
-  cta: { en: 'Book a 30-minute discovery call', fr: 'Réserver un appel découverte de 30 minutes', es: 'Reservar una llamada de 30 minutos' },
+  cta: { en: 'Request a call', fr: 'Demander un appel', es: 'Solicitar una llamada' },
   seeWork: { en: 'See the work', fr: 'Voir les réalisations', es: 'Ver el trabajo' },
   filterLabel: { en: 'Filter projects', fr: 'Filtrer les projets', es: 'Filtrar proyectos' },
   caseStudy: { en: 'Read the case study', fr: 'Lire l’étude de cas', es: 'Leer el caso' },

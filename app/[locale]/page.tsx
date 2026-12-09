@@ -8,6 +8,7 @@ import FounderBand from '@/src/components/sections/FounderBand'
 import ClosingBand from '@/src/components/sections/ClosingBand'
 import PlatformsShowcase from '@/src/components/sections/PlatformsShowcase'
 import { siteConfig } from '@/src/config/site'
+import { jsonLdScript, organizationLd, pageMetadata } from '@/src/lib/seo'
 
 export async function generateMetadata({
   params,
@@ -16,11 +17,9 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params
   const t = await getTranslations({ locale, namespace: 'assistant' })
-
-  return {
-    title: `${siteConfig.name},  ${siteConfig.tagline}`,
-    description: t('subtitle'),
-  }
+  const th = await getTranslations({ locale, namespace: 'hero' })
+  const title = `${siteConfig.name}: ${th('headline')}`
+  return { ...pageMetadata(locale, '', title, t('subtitle')), title: { absolute: title } }
 }
 
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
@@ -29,6 +28,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript({ '@context': 'https://schema.org', ...organizationLd() })} />
       <ConversationHero />
       <ServiceTabs />
       <SampleBrief />

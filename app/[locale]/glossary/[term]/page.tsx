@@ -14,6 +14,8 @@ import { card, eyebrow, ghostBtn, h2, lift, mid, primaryBtn } from '@/src/compon
 
 type Props = { params: Promise<{ locale: string; term: string }> }
 
+export const dynamicParams = false
+
 export function generateStaticParams() {
   return siteConfig.locales.flatMap((locale) => getAllTermSlugs().map((term) => ({ locale, term })))
 }
@@ -33,6 +35,7 @@ export default async function TermPage({ params }: Props) {
   const g = getTerm(term)
   if (!g) notFound()
   const t = await getTranslations({ locale, namespace: 'glossaryPage' })
+  const tcl = await getTranslations({ locale, namespace: 'closing' })
   const l = asLocale(locale)
   const c = g.copy[l]
   const related = g.related.map(getTerm).filter((x) => x !== undefined)
@@ -88,7 +91,7 @@ export default async function TermPage({ params }: Props) {
         lede={c.definition}
         actions={
           <>
-            <Link href={contact} className={primaryBtn}>{t('cta')}</Link>
+            <Link href={contact} className={primaryBtn}>{tcl('cta')}</Link>
             <AskButton className={ghostBtn}>{t('askHero')}</AskButton>
           </>
         }
@@ -173,14 +176,14 @@ export default async function TermPage({ params }: Props) {
         <SideCta
           title={t('term.sideTitle', { term: c.term })}
           body={t('term.sideBody')}
-          cta={t('cta')}
+          cta={tcl('cta')}
           note={t('ctaNote')}
           href={contact}
           tocLabel={t('onPage')}
           toc={toc}
         />
       </div>
-      <Closing title={t('term.closeTitle', { term: mid(c.term) })} body={t('term.closeBody')} cta={t('cta')} note={t('ctaNote')} href={contact} />
+      <Closing title={t('term.closeTitle', { term: mid(c.term) })} body={t('term.closeBody')} cta={tcl('cta')} note={t('ctaNote')} href={contact} />
     </div>
   )
 }

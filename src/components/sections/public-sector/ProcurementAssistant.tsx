@@ -25,6 +25,7 @@ export const chipClass = (on: boolean) =>
 
 export default function ProcurementAssistant() {
   const t = useTranslations('publicSector')
+  const tcl = useTranslations('closing')
   const locale = useLocale()
   const [messages, setMessages] = useState<Message[]>(() => [{ id: 0, bot: true, text: t('assistant.greeting') }])
   const [draft, setDraft] = useState('')
@@ -164,7 +165,7 @@ export default function ProcurementAssistant() {
                       {t('assistant.statementCta')}
                     </Link>
                     <Link href={`/${locale}/contact`} className={ghostBtn}>
-                      {t('assistant.callCta')}
+                      {tcl('cta')}
                     </Link>
                   </div>
                 </div>
