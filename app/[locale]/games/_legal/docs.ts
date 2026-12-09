@@ -47,6 +47,31 @@ export const privacyPolicy: LegalDoc = {
         head: ['Game and version', 'What leaves your phone', 'What stays on your phone'],
         rows: [
           [
+            'Amber Drawers 1.0.1 and 1.0.2 (iPhone, Android)',
+            'Nothing. These versions have no sign-in, server or analytics, and their ad software is switched off, so they make no ad requests.',
+            'Your progress, scores and settings, and your age group if the game asks for it. Reminders, if you turn them on, are set on the phone.',
+          ],
+          [
+            'Livery Lanes 1.0.0 (iPhone, Android)',
+            'Nothing, as for Amber Drawers 1.0.1.',
+            'Your progress, scores and settings. Reminders, if you turn them on, are set on the phone.',
+          ],
+          [
+            'Chasework 1.0.0 (iPhone, Android)',
+            'Nothing, as for Amber Drawers 1.0.1.',
+            'Your progress, scores and settings. Reminders, if you turn them on, are set on the phone.',
+          ],
+          [
+            'Ringline 1.0.0 (iPhone, Android)',
+            'Nothing, as for Amber Drawers 1.0.1.',
+            'Your progress, scores and settings. Reminders, if you turn them on, are set on the phone.',
+          ],
+          [
+            'Corbel 1.0.0 and 1.0.1 (iPhone, Android)',
+            'Nothing, as for Amber Drawers 1.0.1.',
+            'Your progress, scores and settings. Reminders, if you turn them on, are set on the phone.',
+          ],
+          [
             'Tower Draft 2.0.0 (iPhone, iPad, Android)',
             'Nothing. This version has no sign-in, server, analytics or ad software. When you tap Privacy or Update, your phone opens our website in its browser.',
             'Your progress, town, builders, coins, settings and your age group. Reminders are set on the phone. Awesoon games on the same phone can share your town folder.',
@@ -209,7 +234,7 @@ export const privacyPolicy: LegalDoc = {
       id: 'changes',
       h: 'Changes to this policy',
       p: [
-        'We post each new version here with a new date before the game version that needs it is released. For a change that matters, we also tell you in the games. A new use of your data comes with a new notice and, where the law asks for it, a new choice. Earlier versions stay posted.',
+        'We post each new version here with a new date before the game version that needs it is released. For a change that matters, we also tell you in the games. A new use of your data comes with a new notice and, where the law asks for it, a new choice. Every earlier version that applied to a released game stays posted. So far that is version 1; versions 2 to 4 never applied to a released game.',
       ],
     },
   ],
@@ -359,7 +384,7 @@ export const gamesTerms: LegalDoc = {
       id: 'changes',
       h: 'Changes to these terms',
       p: [
-        'We may change these terms when the games, the law or our services change. We post the new version here and, before a change that affects you takes effect, give at least 30 days\' notice in the games. If you do not accept a change, you can stop using the games and delete your Multiverse ID at no cost. Earlier versions stay posted.',
+        'We may change these terms when the games, the law or our services change. We post the new version here and, before a change that affects you takes effect, give at least 30 days\' notice in the games. If you do not accept a change, you can stop using the games and delete your Multiverse ID at no cost. Every earlier version that was in force stays posted. So far that is version 1.',
       ],
     },
   ],
@@ -482,4 +507,10 @@ export const towerDraftRules: LegalDoc = {
     { href: '/games/terms', label: 'Terms' },
     { href: '/games/privacy', label: 'Privacy policy' },
   ],
+}
+
+export const contact = {
+  h: 'Contact',
+  email: 'Email',
+  officer: 'Our privacy officer reads every privacy request sent to this address.',
 }

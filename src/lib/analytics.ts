@@ -68,6 +68,7 @@ export function trackCTAClick(ctaName: string, location: string): void {
 
 /**
  * Fire a Google Ads conversion event.
+ * Only fires if marketing consent is granted.
  * Requires NEXT_PUBLIC_GADS_CONVERSION_FORM_SUBMIT and/or
  * NEXT_PUBLIC_GADS_CONVERSION_EMAIL_CLICK set as "AW-XXXXX/YYYYYY".
  */
@@ -78,6 +79,7 @@ function fireGadsConversion(
 ): void {
   if (!conversionLabel) return
   if (typeof window === 'undefined') return
+  if (!isConsentGranted('marketing')) return
   if (typeof window.gtag !== 'function') return
   window.gtag('event', 'conversion', {
     send_to: conversionLabel,
@@ -100,4 +102,13 @@ export function trackLeadFormConversion(): void {
 export function trackEmailClick(): void {
   trackEvent('email_click', { location: 'footer' })
   fireGadsConversion(process.env.NEXT_PUBLIC_GADS_CONVERSION_EMAIL_CLICK, 50, 'CAD')
+}
+
+/**
+ * Inline script that defines window.loadGtag. Nothing is requested until
+ * ConsentManager calls it after a yes: Google Analytics is configured only
+ * with analytics consent and Google Ads only with marketing consent.
+ */
+export function gtagLoaderScript(gaId: string | undefined, adsId: string | undefined): string {
+  return `window.loadGtag=function(c){var ga=${JSON.stringify(gaId ?? '')},ads=${JSON.stringify(adsId ?? '')},done=window.__gtagConfigured=window.__gtagConfigured||{},ids=[];if(c.analytics&&ga&&!done[ga])ids.push(ga);if(c.marketing&&ads&&!done[ads])ids.push(ads);if(!ids.length)return;ids.forEach(function(id){done[id]=true});function run(){window.dataLayer=window.dataLayer||[];var gtag=window.gtag||function(){dataLayer.push(arguments)};var first=!window.__gtagLoaded;if(first){window.__gtagLoaded=true;gtag('js',new Date())}ids.forEach(function(id){gtag('config',id,{send_page_view:false})});if(first){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+ids[0];s.onload=function(){gtag('event','page_view')};document.head.appendChild(s)}}if('requestIdleCallback' in window){requestIdleCallback(run,{timeout:5000})}else{setTimeout(run,2500)}};`
 }

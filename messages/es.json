@@ -418,7 +418,8 @@
   "cookie": {
     "banner": {
       "title": "Usamos cookies",
-      "description": "Usamos cookies esenciales para que nuestro sitio funcione. Con tu permiso, también nos gustaría usar cookies analíticas para entender cómo usas nuestro sitio.",
+      "ariaLabel": "Opciones de cookies",
+      "description": "Las cookies necesarias hacen funcionar el sitio. Si aceptas, Google Analytics cuenta las visitas, y Google Ads mide nuestros anuncios y puede volver a mostrártelos. Nada se activa hasta que elijas.",
       "acceptAll": "Aceptar todo",
       "rejectAll": "Rechazar todo",
       "manage": "Gestionar preferencias",
@@ -435,11 +436,11 @@
         },
         "analytics": {
           "title": "Cookies analíticas",
-          "description": "Estas cookies nos ayudan a entender cómo los visitantes usan nuestro sitio. Usamos Google Analytics 4."
+          "description": "Google Analytics cuenta las visitas y nos muestra qué páginas ayudan a la gente. El almacenamiento publicitario sigue desactivado salvo que también permitas el marketing."
         },
         "marketing": {
           "title": "Cookies de marketing",
-          "description": "Estas cookies se usan para publicidad relevante. Actualmente no usamos cookies de marketing."
+          "description": "Google Ads mide qué anuncios nuestros traen visitas y consultas, y puede volver a mostrarte nuestros anuncios en otros sitios."
         }
       }
     }
@@ -1045,7 +1046,7 @@
     "updated": "Última actualización: 23 de septiembre de 2026",
     "lead": "Estos juegos no recopilan ningún dato personal.",
     "appliesTo": "Se aplica a cada juego de Awesoon: Amber Drawers, Livery Lanes, Chasework, Ringline, Corbel, Penny Loaf, Chalk Round, Hue Frame, Pinthread y Mulligan Rail.",
-    "note": "Esta es la versión 1 de la política. Se aplicaba a las versiones de los juegos anteriores a 1.1.0, que no muestran anuncios. La versión 2 la sustituye.",
+    "note": "Esta es la versión 1 de la política. Se aplicaba a las versiones de los juegos anteriores a 1.1.0, que no muestran anuncios. La versión 5, la política vigente, la sustituye.",
     "intro": "Cada juego funciona por completo en tu dispositivo. No hay cuenta, ni inicio de sesión, ni servidor. Tu progreso, tus puntuaciones, tus estadísticas y tus ajustes se guardan en el propio dispositivo y nunca se nos envían, ni a nadie más.",
     "sections": [
       {
@@ -1086,7 +1087,7 @@
     ],
     "contactH": "Contacto",
     "contactB": "Preguntas sobre esta política:",
-    "currentLink": "Leer la versión 2, la política vigente"
+    "currentLink": "Leer la política vigente"
   },
   "serviceLines": {
     "consultation": {

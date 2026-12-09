@@ -6,12 +6,12 @@
 export const siteConfig = {
   name: 'Awesoon',
   tagline: 'Your ops outgrew your tools. We fix that.',
-  url: 'https://awesoon.com',
+  url: 'https://awesoontechnologies.com',
   logoPath: '/images/logo-placeholder.svg',
 
   contact: {
     email: 'ray.rasouli@awesoontechnologies.com',
-    privacyEmail: 'privacy@awesoon.com',
+    privacyEmail: 'privacy@awesoontechnologies.com',
     gamesEmail: 'games@awesoontechnologies.com',
     address: '4609-1480 Howe Street, Vancouver, BC, Canada',
   },
