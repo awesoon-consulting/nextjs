@@ -1,3 +1,5 @@
+> **Retired 2026-12-09.** The autonomous agent pipeline that used this file no longer runs: nothing schedules it, and no agent should read it as instructions or follow it. Kept for history only. The rules that still apply (every string in all three locale files, the D000 test) are in the repo's CLAUDE.md and BLUEPRINT.md.
+
 # CEO Directives
 
 Active directives are law. All agents read this before any work.

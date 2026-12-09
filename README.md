@@ -1,248 +1,103 @@
-# Awesoon,  Marketing Website
+# Awesoon website
 
-Production-ready multi-language marketing website for Awesoon, a B2B operations consulting firm.
+The public site at https://awesoontechnologies.com in English, French and Spanish: services, support, insights, tools, games pages, legal pages, the lead form and the Ownvane and TapBody waitlists.
 
-**Stack:** Next.js 14+, TypeScript, Tailwind CSS, next-intl (EN/FR/ES), GA4, Google Sheets API v4
+**Stack:** Next.js 16 (App Router, Turbopack), TypeScript, Tailwind CSS 4, next-intl, Postgres on Supabase (Drizzle), Resend, GA4 and Google Ads behind cookie consent, hosted on Vercel.
+
+The live routes are under `app/`. There is no second app tree.
 
 ---
 
-## 1. Local Development Setup
-
-### Prerequisites
-- Node.js 18+
-- npm 9+
-
-### Install and Run
+## 1. Local development
 
 ```bash
-# Navigate to project directory
-cd frontend/nextjs
-
-# Install dependencies
-npm install
-
-# Copy environment variables
-cp .env.example .env.local
-# Edit .env.local with your values (see section 2)
-
-# Start development server
+cd ~/code/awesoon-website
+npm ci
 npm run dev
 ```
 
-Open http://localhost:3000,  the middleware will redirect to `/en`.
+Open http://localhost:3000; the proxy (`proxy.ts`) redirects `/` to `/en`. Pages build and render without any environment variables. The lead form, the waitlists and the ingest jobs need the variables below.
 
----
+## 2. Checks
 
-## 2. Environment Variables
+| Command | What it checks |
+|---|---|
+| `npm run lint` | ESLint over the source. Built game bundles under `public/` are ignored. |
+| `npm run typecheck` | Generates route types, then runs `tsc --noEmit`. Works on a clean clone. |
+| `npx tsx --test scripts/tests/*.test.ts` | Unit tests. Every external call is faked; no test reaches Resend, Supabase or Google. |
+| `npm run build` | Production build. |
 
-Create a `.env.local` file in the project root with these values:
+## 3. Environment variables
 
-| Variable | Required | Description |
+Values live in `.env.local` (never committed) and in the Vercel project. Names only here.
+
+| Variable | Used for |
+|---|---|
+| `DATABASE_URL` (or `POSTGRES_URL`) | Postgres connection for leads and ingest data (Supabase transaction pooler). |
+| `SUPABASE_URL`, `SUPABASE_SECRET_KEY` | Waitlist functions, called from the server only. |
+| `RESEND_API_KEY` | Waitlist confirmation and notice emails. |
+| `OWNVANE_WAITLIST_ENABLED`, `OWNVANE_WAITLIST_FROM`, `OWNVANE_WAITLIST_NOTIFY_TO`, `TAPBODY_WAITLIST_FROM`, `TAPBODY_WAITLIST_NOTIFY_TO` | Waitlist switches and addresses. Code defaults apply when unset. |
+| `CRON_SECRET` | Guards the `/api/cron/*` routes that Vercel Cron calls. |
+| `LEAD_IP_SALT` | Salt for the hashed IP stored with a lead. |
+| `NEXT_PUBLIC_SITE_URL` | Canonical site address, used in links and emails. |
+| `NEXT_PUBLIC_GA_MEASUREMENT_ID`, `NEXT_PUBLIC_GADS_ID`, `NEXT_PUBLIC_GADS_CONVERSION_FORM_SUBMIT`, `NEXT_PUBLIC_GADS_CONVERSION_EMAIL_CLICK` | Analytics and ads tags. They load only after the visitor accepts analytics cookies. |
+| `LEADS_SHEET_MIRROR`, `GOOGLE_SHEETS_*` | Retired Google Sheet copy of each lead. Off unless `LEADS_SHEET_MIRROR=true`; it is not set in production. |
+
+## 4. Where leads go
+
+1. The contact form (`src/components/forms/MultiStepForm.tsx`) posts to `app/api/submit-lead/route.ts`.
+2. The route validates the lead and inserts one row into the Supabase Postgres table `public.leads` (`src/lib/leads.ts`, schema in `src/lib/ingest/db/schema.ts`, migration in `drizzle/0001_leads.sql`).
+3. `public.leads` is the only store. The Google Sheet stopped receiving rows on 2026-11-12 and is not read by anything.
+
+To look at leads, query `public.leads` in the Supabase dashboard (SQL editor).
+
+## 5. Database
+
+| What | Schema | Migrations |
 |---|---|---|
-| `GOOGLE_SHEETS_CLIENT_EMAIL` | Yes (for form) | Service account email from Google Cloud Console |
-| `GOOGLE_SHEETS_PRIVATE_KEY` | Yes (for form) | Private key from service account JSON (keep `\n` escape sequences) |
-| `GOOGLE_SHEETS_SPREADSHEET_ID` | Yes (for form) | ID from the Google Sheet URL |
-| `NEXT_PUBLIC_GA_MEASUREMENT_ID` | No | Google Analytics 4 Measurement ID (format: `G-XXXXXXXXXX`) |
-| `NEXT_PUBLIC_SITE_URL` | No | Production URL (default: `https://awesoon.com`) |
-| `INNGEST_SIGNING_KEY` | Yes (for Inngest Cloud sync) | Server-only signing key for the matching Inngest environment |
-| `INNGEST_EVENT_KEY` | No (until sending events) | Server-only key used to send events to Inngest |
+| Leads and ingest data | `public` | `drizzle/` (`npm run db:generate`, `npm run db:migrate`) |
+| TapBody waitlist | `tapbody` | `supabase/migrations/20261117000000_*`, `20261118000000_*` |
+| Ownvane waitlist | `ownvane` | `supabase/migrations/20261119000000_*` |
 
-Example `.env.local`:
+The waitlist schemas are not exposed through the Supabase REST API; the site reaches them only through `security definer` functions granted to `service_role`. The Supabase migrations were applied by hand and are not recorded in `supabase_migrations.schema_migrations`, so never run `supabase db push` against production with them.
 
-```
-GOOGLE_SHEETS_CLIENT_EMAIL=awesoon-sheets@your-project.iam.gserviceaccount.com
-GOOGLE_SHEETS_PRIVATE_KEY="-----BEGIN RSA PRIVATE KEY-----\nMIIEo...\n-----END RSA PRIVATE KEY-----\n"
-GOOGLE_SHEETS_SPREADSHEET_ID=1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgVE2upms
-NEXT_PUBLIC_GA_MEASUREMENT_ID=G-XXXXXXXXXX
-NEXT_PUBLIC_SITE_URL=https://awesoon.com
-```
+## 6. Scheduled jobs
 
-The private key must be wrapped in double quotes in `.env.local` to preserve the `\n` characters.
+`vercel.json` registers four Vercel Cron jobs that refresh the tools and procurement data (`app/api/cron/ingest/[group]`). Each run is logged in `public.ingest_runs`.
 
----
+## 7. Deploying
 
-## 3. Google Sheets Setup
+Vercel never builds this repo (git deploys are off in `vercel.json`). The Mac builds and Vercel only hosts.
 
-### Step 1: Create a Google Cloud Project
+- The deploy checkout is `~/code/awesoon-website`. Its `.env.local` holds this repo's own `VERCEL_TOKEN` and the build secrets. It must not live in an iCloud folder such as `~/Desktop` or `~/Documents`.
+- `npm run deploy:prod` builds `origin/main` in a throwaway worktree inside a Linux container, checks the new build, makes it live, and puts the previous build back if the new one answers with a server error. `npm run deploy:preview` builds the current commit as a preview.
+- The script is `scripts/vercel-deploy.sh`.
 
-1. Go to console.cloud.google.com
-2. Create a new project (e.g., "Awesoon Website")
-3. Enable the Google Sheets API under APIs & Services → Library
+After a deploy, check `/en`, `/fr`, `/es`, the contact form, the cookie banner on a first visit, and one game play page.
 
-### Step 2: Create a Service Account
+## 8. Security headers
 
-1. Go to APIs & Services → Credentials
-2. Click "Create Credentials" → "Service Account"
-3. Name it `awesoon-sheets` and click through
-4. On the service account page, go to "Keys" → "Add Key" → "Create New Key" → JSON
-5. Download the JSON file
-6. From the JSON file, copy:
-   - `client_email` → `GOOGLE_SHEETS_CLIENT_EMAIL`
-   - `private_key` → `GOOGLE_SHEETS_PRIVATE_KEY`
+`next.config.ts` sends a Content Security Policy with every response, plus HSTS (Vercel), `nosniff`, frame and referrer policies. The policy allows this site, Google tag hosts (GA4 and Google Ads) and nothing else. The game builds and the TapBody demo get their own policies (WebAssembly for the games; jsDelivr and Google Fonts for the demo). Adding a new third-party script, font, image host or embed means adding its host to the policy in `next.config.ts`, or the browser blocks it.
 
-### Step 3: Create the Spreadsheet
+## 9. Translations
 
-1. Go to sheets.google.com and create a new spreadsheet
-2. Name it "Awesoon Leads"
-3. In the spreadsheet URL, copy the ID from `https://docs.google.com/spreadsheets/d/SPREADSHEET_ID/edit`
-4. Set this as `GOOGLE_SHEETS_SPREADSHEET_ID`
+Every user-facing string comes from next-intl. Copy lives in `messages/en.json`, `fr.json` and `es.json` (plus the small files in `messages/procurement/` and `messages/errors/`). Change all three locales in the same commit. Data files with visible text (`src/data/`) carry `fr` and `es` translations.
 
-### Step 4: Share the Spreadsheet
-
-1. Click "Share" in the spreadsheet
-2. Add the service account email (`client_email` from the JSON)
-3. Give it "Editor" access
-
-### Step 5: Add Header Row
-
-Add these headers manually to row 1 of Sheet1:
+## 10. Project structure
 
 ```
-Timestamp | Name | Company | Email | Phone | Industry | Company Size | Problems | Timeline | Budget | Message | Locale | Source URL
+app/                  Live App Router tree
+  [locale]/           Every page, per locale (en, fr, es)
+  api/                submit-lead, waitlists, cron ingest
+  error.tsx, global-error.tsx, [locale]/error.tsx   Error pages with an email fallback
+messages/             Translations
+src/components/       UI, layout, sections, forms
+src/config/           site.ts (nav, contact, slugs), theme.ts (design tokens)
+src/data/             Solutions, insights, support content
+src/lib/              Leads, waitlists, consent, analytics, ingest
+drizzle/              Postgres migrations for public
+supabase/migrations/  Waitlist schemas
+scripts/              Deploy, ingest, tests
+proxy.ts              Locale routing
+next.config.ts        Redirects, rewrites, security headers
 ```
-
----
-
-## 4. i18n Translation Instructions
-
-Translations live in `/messages/`:
-- `en.json`,  English (source of truth)
-- `fr.json`,  French (machine-translated, marked TODO for professional review)
-- `es.json`,  Spanish (machine-translated, marked TODO for professional review)
-
-### Adding a New String
-
-1. Add the key to `messages/en.json` in the appropriate namespace
-2. Add the same key to `messages/fr.json` and `messages/es.json`
-3. Use in components: `const t = useTranslations('namespace')` then `t('key')`
-
-### Adding a New Language
-
-1. Add the locale to `siteConfig.locales` in `src/config/site.ts`
-2. Update the middleware in `middleware.ts`
-3. Create `messages/[locale].json`
-4. Add hreflang alternates in `app/[locale]/layout.tsx`
-
----
-
-## 5. Updating Design Tokens
-
-All design decisions live in `src/config/theme.ts`. This is the single source of truth.
-
-To change the accent color: edit `theme.colors.accent.DEFAULT`. Tailwind picks it up via `tailwind.config.ts`. No component changes needed.
-
-To change typography: edit `theme.typography.fontFamily` and update the font imports in `app/[locale]/layout.tsx`.
-
----
-
-## 6. Deploying to Vercel
-
-### Via Vercel Dashboard
-
-1. Push to GitHub/GitLab/Bitbucket
-2. Go to vercel.com → New Project → Import repository
-3. In Environment Variables, add all variables from section 2
-4. Click Deploy
-
-### Via CLI
-
-```bash
-npm i -g vercel
-vercel login
-vercel --prod
-```
-
-### Inngest endpoint
-
-The website exposes `GET`, `POST`, and `PUT` at `/api/inngest` for Inngest
-discovery, signed execution, and sync. After Vercel deploys, manually sync
-`https://awesoontechnologies.com/api/inngest`. Configure `INNGEST_SIGNING_KEY`
-in Vercel first. The initial registry contains no functions or schedules.
-See [`src/inngest/README.md`](src/inngest/README.md) for setup details.
-
-### Post-Deploy Checklist
-
-- Set all environment variables in Vercel project settings
-- Verify form submissions appear in Google Sheets
-- Confirm GA4 only fires after analytics consent
-- Test all three language routes (`/en`, `/fr`, `/es`)
-- Verify cookie banner appears on first visit
-- Test contact form through all 4 steps
-- Check mobile layout on a real device
-
----
-
-## 7. Sitemap
-
-The site uses Next.js built-in sitemap generation via `app/sitemap.ts`.
-
-For post-build sitemap generation with next-sitemap:
-
-```bash
-npm run build
-npx next-sitemap
-```
-
-The `next-sitemap.config.js` outputs `sitemap.xml` and updates `public/robots.txt`.
-
----
-
-## 8. Project Structure
-
-```
-app/                          # Next.js App Router
-  [locale]/                   # Locale-prefixed routes (en/fr/es)
-    layout.tsx                # Root layout with fonts, GA4, ConsentManager
-    page.tsx                  # Home page
-    solutions/                # Solutions overview + dynamic [slug]
-    insights/                 # Blog index + dynamic [slug]
-    about/
-    contact/
-    privacy/
-    terms/
-    cookies/
-  api/submit-lead/            # Google Sheets form handler
-  globals.css
-  not-found.tsx
-  sitemap.ts
-
-messages/                     # i18n translation files
-  en.json
-  fr.json
-  es.json
-
-src/
-  components/
-    ui/                       # Button, Card, Badge, Input, Select, etc.
-    layout/                   # Navbar, Footer, CookieBanner, ConsentManager
-    sections/                 # Hero, ProcessSteps, SolutionGrid, etc.
-    forms/                    # MultiStepForm, FormStep, FieldWrapper
-  config/
-    theme.ts                  # Design tokens (single source of truth)
-    site.ts                   # Site config, nav links, contact info
-  data/
-    solutions.ts              # Solution page data
-    insights.ts               # Blog post data
-  lib/
-    consent.ts                # Cookie consent read/write
-    analytics.ts              # GA4 event helpers (consent-gated)
-    sheets.ts                 # Google Sheets API client
-
-middleware.ts                 # next-intl locale routing
-tailwind.config.ts            # Extends design tokens
-next.config.ts                # next-intl, image domains, security headers
-```
-
----
-
-## 9. Key Architecture Decisions
-
-**Consent-first GA4:** gtag consent mode v2 defaults all storage to `denied`. Analytics only activates after explicit user consent via the cookie banner.
-
-**No hardcoded strings:** All UI text goes through next-intl `useTranslations()`. Zero hardcoded English strings in components.
-
-**No hardcoded hex colors:** All colors use Tailwind classes referencing `theme.ts` tokens.
-
-**Form rate limiting:** The `/api/submit-lead` route has in-memory rate limiting (10 submissions/IP/hour).
-
-**Service account auth:** Google Sheets uses a service account. The private key is a server-side environment variable only.
