@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import { useTranslations, useLocale } from 'next-intl'
 import { usePathname } from 'next/navigation'
 import Image from 'next/image'
@@ -13,6 +13,8 @@ import FormStep from './FormStep'
 import { trackFormStep, trackLeadFormConversion } from '@/src/lib/analytics'
 import { getUtmParams } from '@/src/lib/utm'
 import { siteConfig } from '@/src/config/site'
+import { BUDGETS, COMPANY_SIZES, HONEYPOT_FIELD, INDUSTRIES, MAX_LENGTH, PROBLEMS, TIMELINES } from '@/src/lib/leads/options'
+import AwayLine from './AwayLine'
 
 // ─── Step configuration ────────────────────────────────────────────────────────
 // Flip `multiSelect` per step to toggle between single- and multi-select chip UI.
@@ -80,6 +82,17 @@ const SOLUTION_CHALLENGE_MAP: Record<string, string[]> = {
   'ai-operations': ['outgrown', 'manual'],
 }
 
+// The assistant on hub and advertising pages saves the chat here when the visitor ticks "send this chat to Ray".
+function savedBrief(): unknown {
+  for (const store of [sessionStorage, localStorage]) {
+    try {
+      const raw = store.getItem('awesoon:brief')
+      if (raw) return JSON.parse(raw)
+    } catch {}
+  }
+  return undefined
+}
+
 function getPreSelectedChallenges(): string[] {
   if (typeof window === 'undefined') return []
   const referrer = document.referrer
@@ -99,19 +112,14 @@ export default function MultiStepForm() {
   const pathname = usePathname()
 
   const [step, setStep] = useState(1)
-  const [data, setData] = useState<FormData>(initialData)
+  // Step 2 is not rendered on the server, so reading the referrer here cannot cause a hydration mismatch.
+  const [data, setData] = useState<FormData>(() => ({ ...initialData, problems: getPreSelectedChallenges() }))
   const [errors, setErrors] = useState<FormErrors>({})
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [isSuccess, setIsSuccess] = useState(false)
+  const [savedOnly, setSavedOnly] = useState(false)
+  const [honeypot, setHoneypot] = useState('')
   const [submitError, setSubmitError] = useState<string | null>(null)
-
-  // Pre-select challenges based on referring solution page
-  useEffect(() => {
-    const preSelected = getPreSelectedChallenges()
-    if (preSelected.length > 0) {
-      setData((prev) => ({ ...prev, problems: preSelected }))
-    }
-  }, [])
 
   const progress = ((step - 1) / TOTAL_STEPS) * 100
   // ─── Field helpers ──────────────────────────────────────────────────────────
@@ -177,11 +185,14 @@ export default function MultiStepForm() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           ...data,
+          [HONEYPOT_FIELD]: honeypot,
+          brief: savedBrief(),
           locale,
           submittedAt: new Date().toISOString(),
           sourceUrl: pathname,
           ...getUtmParams(),
         }),
+        signal: AbortSignal.timeout(20000),
       })
 
       if (response.status === 429) {
@@ -193,7 +204,9 @@ export default function MultiStepForm() {
         return
       }
 
+      const result = (await response.json().catch(() => ({}))) as { saved?: boolean }
       trackLeadFormConversion()
+      setSavedOnly(result.saved === false)
       setIsSuccess(true)
     } catch {
       setSubmitError(t('error.generic'))
@@ -214,7 +227,8 @@ export default function MultiStepForm() {
         <h2 className="font-heading font-bold text-2xl text-text-primary mb-3">
           {t('success.title')}
         </h2>
-        <p className="text-text-secondary mb-8 max-w-md mx-auto">{t('success.message')}</p>
+        <p className="text-text-secondary mb-6 max-w-md mx-auto">{t(savedOnly ? 'success.unsaved' : 'success.message')}</p>
+        <AwayLine className="mx-auto mb-8 max-w-md text-left" />
         <a
           href={siteConfig.team.ray.linkedin}
           target="_blank"
@@ -245,42 +259,11 @@ export default function MultiStepForm() {
   }
 
   // ─── Option sets ────────────────────────────────────────────────────────────
-  const industryOptions = [
-    { value: 'manufacturing', label: t('industries.manufacturing') },
-    { value: 'distribution', label: t('industries.distribution') },
-    { value: 'industrial', label: t('industries.industrial') },
-    { value: 'other', label: t('industries.other') },
-  ]
-
-  const companySizeOptions = [
-    { value: '10-50', label: t('companySizes.small') },
-    { value: '51-200', label: t('companySizes.medium') },
-    { value: '201-500', label: t('companySizes.large') },
-    { value: '500+', label: t('companySizes.enterprise') },
-  ]
-
-  const problemOptions = [
-    { value: 'outgrown', label: t('problems.outgrown') },
-    { value: 'spreadsheets', label: t('problems.spreadsheets') },
-    { value: 'disconnected', label: t('problems.disconnected') },
-    { value: 'manual', label: t('problems.manual') },
-    { value: 'no-scalability', label: t('problems.noScalability') },
-  ]
-
-  const timelineOptions = [
-    { value: 'asap', label: t('timelines.asap') },
-    { value: '1-3-months', label: t('timelines.oneToThree') },
-    { value: '3-6-months', label: t('timelines.threeToSix') },
-    { value: 'exploring', label: t('timelines.exploring') },
-  ]
-
-  const budgetOptions = [
-    { value: 'under-25k', label: t('budgets.under25k') },
-    { value: '25k-75k', label: t('budgets.25kTo75k') },
-    { value: '75k-150k', label: t('budgets.75kTo150k') },
-    { value: 'over-150k', label: t('budgets.over150k') },
-    { value: 'prefer-not-to-say', label: t('budgets.preferNotToSay') },
-  ]
+  const industryOptions = INDUSTRIES.map((o) => ({ value: o.value, label: t(`industries.${o.labelKey}`) }))
+  const companySizeOptions = COMPANY_SIZES.map((o) => ({ value: o.value, label: t(`companySizes.${o.labelKey}`) }))
+  const problemOptions = PROBLEMS.map((o) => ({ value: o.value, label: t(`problems.${o.labelKey}`) }))
+  const timelineOptions = TIMELINES.map((o) => ({ value: o.value, label: t(`timelines.${o.labelKey}`) }))
+  const budgetOptions = BUDGETS.map((o) => ({ value: o.value, label: t(`budgets.${o.labelKey}`) }))
 
   // ─── Render ─────────────────────────────────────────────────────────────────
   return (
@@ -349,6 +332,7 @@ export default function MultiStepForm() {
           <textarea
             id="otherProblem"
             rows={4}
+            maxLength={MAX_LENGTH.otherProblem}
             value={data.otherProblem}
             onChange={(e) => updateField('otherProblem', e.target.value)}
             placeholder={t('placeholders.otherProblem')}
@@ -392,6 +376,7 @@ export default function MultiStepForm() {
         <Input
           id="name"
           label={t('fields.name')}
+          maxLength={MAX_LENGTH.name}
           type="text"
           value={data.name}
           onChange={(e) => updateField('name', e.target.value)}
@@ -403,6 +388,7 @@ export default function MultiStepForm() {
         <Input
           id="company"
           label={t('fields.company')}
+          maxLength={MAX_LENGTH.company}
           type="text"
           value={data.company}
           onChange={(e) => updateField('company', e.target.value)}
@@ -414,6 +400,7 @@ export default function MultiStepForm() {
         <Input
           id="email"
           label={t('fields.email')}
+          maxLength={MAX_LENGTH.email}
           type="email"
           value={data.email}
           onChange={(e) => updateField('email', e.target.value)}
@@ -425,11 +412,37 @@ export default function MultiStepForm() {
         <Input
           id="phone"
           label={t('fields.phone')}
+          maxLength={MAX_LENGTH.phone}
           type="tel"
           value={data.phone}
           onChange={(e) => updateField('phone', e.target.value)}
           autoComplete="tel"
         />
+        <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+          <label htmlFor={HONEYPOT_FIELD}>{t('fields.honeypot')}</label>
+          <input
+            id={HONEYPOT_FIELD}
+            name={HONEYPOT_FIELD}
+            type="text"
+            tabIndex={-1}
+            autoComplete="off"
+            value={honeypot}
+            onChange={(e) => setHoneypot(e.target.value)}
+          />
+        </div>
+        <div className="mt-2 space-y-2 text-sm text-text-secondary">
+          <p>{t('submitNote.next')}</p>
+          <p>
+            {t.rich('submitNote.privacy', {
+              link: (chunks) => (
+                <a href={`/${locale}/privacy`} className="underline underline-offset-2 hover:text-accent">
+                  {chunks}
+                </a>
+              ),
+            })}
+          </p>
+          <AwayLine />
+        </div>
       </FormStep>
 
       {/* Submit error */}

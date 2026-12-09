@@ -295,6 +295,7 @@
   },
   "contact": {
     "title": "Parlons-en",
+    "metaTitle": "Contacter Ray au sujet de vos opérations",
     "subtitle": "Dites-nous ce qui se casse, ce qui grandit ou ce qui bloque. Nous vous aiderons à trouver la bonne prochaine étape.",
     "steps": {
       "1": "Votre entreprise",
@@ -313,7 +314,8 @@
       "company": "Nom de l'entreprise",
       "email": "Courriel professionnel",
       "phone": "Téléphone (optionnel)",
-      "message": "Autre chose à partager?"
+      "message": "Autre chose à partager?",
+      "honeypot": "Laissez ce champ vide"
     },
     "placeholders": {
       "name": "Jean Tremblay",
@@ -330,9 +332,11 @@
       "manufacturing": "Fabrication",
       "distribution": "Distribution et logistique",
       "industrial": "Services industriels",
+      "publicSector": "Secteur public ou gouvernement",
       "other": "Autres opérations en croissance"
     },
     "companySizes": {
+      "micro": "Moins de 10 employés",
       "small": "10–50 employés",
       "medium": "51–200 employés",
       "large": "201–500 employés",
@@ -377,19 +381,28 @@
     },
     "success": {
       "title": "Nous avons reçu votre demande!",
-      "message": "Merci de nous avoir contactés. Ray Rasouli, notre ingénieur logiciel et développeur de solutions, vous contactera dans un délai d'un jour ouvrable pour planifier votre bilan gratuit.",
+      "message": "Merci de nous avoir contactés. Ray Rasouli vous contactera dans un délai d'un jour ouvrable pour planifier votre bilan gratuit.",
+      "unsaved": "Votre demande est parvenue à Ray par courriel, mais notre système n'a pas pu l'enregistrer. Il vous répondra quand même dans un délai d'un jour ouvrable. Sans nouvelles de sa part, écrivez à ray.rasouli@awesoontechnologies.com.",
       "responderName": "Ray Rasouli",
-      "responderTitle": "Ingénieur logiciel & Développeur de solutions, Awesoon"
+      "responderTitle": "Propriétaire, Awesoon"
     },
     "error": {
       "generic": "Une erreur s'est produite. Veuillez réessayer ou nous écrire directement à ray.rasouli@awesoontechnologies.com.",
-      "rateLimit": "Trop de soumissions. Veuillez attendre un moment avant de réessayer."
+      "rateLimit": "Trop de demandes depuis cette connexion. Veuillez patienter quelques minutes ou écrire à Ray à ray.rasouli@awesoontechnologies.com."
+    },
+    "submitNote": {
+      "next": "Ray lit chaque demande lui-même et vous répond dans un délai d'un jour ouvrable pour fixer un appel de 30 minutes.",
+      "privacy": "Nous utilisons vos coordonnées pour répondre à votre demande, et nous ne les vendons jamais. <link>Politique de confidentialité</link>"
+    },
+    "away": {
+      "withDate": "Ray est absent jusqu'au {date}, les réponses peuvent donc prendre un peu plus de temps que d'habitude. Il lit toujours chaque demande lui-même.",
+      "noDate": "Ray est absent en ce moment, les réponses peuvent donc prendre un peu plus de temps que d'habitude. Il lit toujours chaque demande lui-même."
     },
     "expect": {
       "discoveryTitle": "Appel découverte",
       "discoveryText": "Nous commençons par un appel de 30 minutes pour comprendre vos opérations et vos défis actuels.",
       "healthCheckTitle": "Bilan des systèmes gratuit",
-      "healthCheckText": "Nous cartographions votre stack technologique et vos workflows. Vous obtenez une vision claire de votre complexité opérationnelle.",
+      "healthCheckText": "Dans les 2 jours ouvrables suivant notre appel, vous obtenez une vision claire de vos systèmes et de vos processus : les problèmes, où vous pouvez économiser et quoi corriger en premier.",
       "noObligationTitle": "Sans obligation",
       "noObligationText": "Pas de pression commerciale, pas de présentation. Nous partageons notre évaluation honnête et n'avançons que si nous sommes un bon match."
     }
@@ -3218,5 +3231,20 @@
     "publisher": "Créé par Awesoon Technologies Inc. en Colombie-Britannique, Canada.",
     "storesLine": "Bientôt, plus tard, sur l'App Store et Google Play.",
     "heroArt": "Une ville de Tower Draft : maisons et tours au bord d’une rivière, avec routes et arbres."
+  },
+  "leadActions": {
+    "notes": {
+      "holding": {
+        "subject": "Votre demande à Awesoon",
+        "body": "Bonjour {firstName},\n\nMerci pour votre demande. Je m'appelle Ray et je lis chaque demande moi-même.\n\nJ'ai bien reçu la vôtre. Je vous contacte d'ici 1 jour ouvrable pour fixer un appel de 30 minutes sur vos opérations. Si un moment vous convient mieux, répondez simplement à ce courriel pour me le dire.",
+        "away": "Je suis absent jusqu'au {date}, ma réponse peut donc prendre un peu plus de temps que d'habitude, mais je vous reviendrai."
+      },
+      "tried": {
+        "subject": "J'ai essayé de vous joindre",
+        "body": "Bonjour {firstName},\n\nJ'ai essayé de vous joindre aujourd'hui au sujet de votre demande à Awesoon, sans succès.\n\nRépondez-moi avec un bon moment et le meilleur numéro pour vous joindre, et je vous appellerai à ce moment-là."
+      },
+      "signature": "Ray Rasouli\nAwesoon Technologies Inc.\n{address}\n{email}",
+      "stop": "Si vous préférez ne plus avoir de mes nouvelles, répondez « stop » et je ne vous écrirai plus."
+    }
   }
 }
