@@ -1,0 +1,7 @@
+{
+  "title": "Something went wrong on our side",
+  "message": "This page did not load. Try again, or go back to the homepage. If you were sending us a message, email it instead and we will reply.",
+  "retry": "Try again",
+  "home": "Go to the homepage",
+  "emailPrompt": "Prefer email? Write to"
+}
