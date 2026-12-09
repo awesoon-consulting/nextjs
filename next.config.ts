@@ -4,23 +4,77 @@ import { solutionRedirects } from './src/data/redirects'
 
 const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts')
 
+const googleTags = {
+  script: ['https://www.googletagmanager.com', 'https://www.googleadservices.com', 'https://googleads.g.doubleclick.net', 'https://www.google.com'],
+  connect: [
+    'https://*.google-analytics.com',
+    'https://*.analytics.google.com',
+    'https://*.googletagmanager.com',
+    'https://www.googleadservices.com',
+    'https://googleads.g.doubleclick.net',
+    'https://pagead2.googlesyndication.com',
+    'https://www.google.com',
+    'https://google.com',
+    'https://www.google.ca',
+  ],
+  img: [
+    'https://*.google-analytics.com',
+    'https://*.googletagmanager.com',
+    'https://www.googleadservices.com',
+    'https://googleads.g.doubleclick.net',
+    'https://pagead2.googlesyndication.com',
+    'https://www.google.com',
+    'https://google.com',
+    'https://www.google.ca',
+  ],
+  frame: ['https://td.doubleclick.net', 'https://www.googletagmanager.com'],
+}
+
+type Csp = Record<string, string[]>
+
+const siteCsp: Csp = {
+  'default-src': ["'self'"],
+  'script-src': ["'self'", "'unsafe-inline'", ...(process.env.NODE_ENV === 'development' ? ["'unsafe-eval'"] : []), ...googleTags.script],
+  'style-src': ["'self'", "'unsafe-inline'"],
+  'img-src': ["'self'", 'data:', 'blob:', ...googleTags.img],
+  'font-src': ["'self'", 'data:'],
+  'connect-src': ["'self'", ...googleTags.connect],
+  'media-src': ["'self'"],
+  'frame-src': ["'self'", ...googleTags.frame],
+  'worker-src': ["'self'", 'blob:'],
+  'object-src': ["'none'"],
+  'base-uri': ["'self'"],
+  'form-action': ["'self'"],
+  'frame-ancestors': ["'none'"],
+  'upgrade-insecure-requests': [],
+}
+
+// The game builds are Expo web exports that compile WebAssembly and load their own fonts.
+const gameCsp: Csp = {
+  ...siteCsp,
+  'script-src': ["'self'", "'unsafe-inline'", "'wasm-unsafe-eval'"],
+  'img-src': ["'self'", 'data:', 'blob:'],
+  'font-src': ["'self'", 'data:', 'https://fonts.gstatic.com'],
+  'connect-src': ["'self'", 'data:', 'blob:'],
+  'frame-src': ["'none'"],
+  'frame-ancestors': ["'self'"],
+}
+
+// The TapBody demo is a standalone page that loads three.js from jsDelivr and its fonts from Google Fonts.
+const tapbodyDemoCsp: Csp = {
+  ...gameCsp,
+  'script-src': ["'self'", "'unsafe-inline'", 'https://cdn.jsdelivr.net'],
+  'style-src': ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
+  'font-src': ["'self'", 'data:', 'https://fonts.gstatic.com'],
+}
+
+const csp = (policy: Csp) =>
+  Object.entries(policy)
+    .map(([directive, sources]) => [directive, ...sources].join(' '))
+    .join('; ')
+
 const nextConfig: NextConfig = {
-  images: {
-    remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: 'placehold.co',
-      },
-      {
-        protocol: 'https',
-        hostname: 'via.placeholder.com',
-      },
-      {
-        protocol: 'https',
-        hostname: 'images.unsplash.com',
-      },
-    ],
-  },
+  poweredByHeader: false,
   async redirects() {
     const towerDraftPages = ['privacy', 'support'].flatMap((page) => [
       { source: `/games/tower-draft/${page}`, destination: `/en/games/${page}`, permanent: true },
@@ -45,6 +99,7 @@ const nextConfig: NextConfig = {
       {
         source: '/(.*)',
         headers: [
+          { key: 'Content-Security-Policy', value: csp(siteCsp) },
           { key: 'X-Content-Type-Options', value: 'nosniff' },
           { key: 'X-Frame-Options', value: 'DENY' },
           { key: 'X-XSS-Protection', value: '1; mode=block' },
@@ -58,12 +113,33 @@ const nextConfig: NextConfig = {
       {
         // The TapBody demo is framed by the TapBody page on this same site.
         source: '/images/tapbody/demo/:path*',
-        headers: [{ key: 'X-Frame-Options', value: 'SAMEORIGIN' }],
+        headers: [
+          { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+          { key: 'Content-Security-Policy', value: csp(tapbodyDemoCsp) },
+        ],
       },
       {
         // The Tower Draft page frames the taster from this same site.
         source: '/play/tower-draft/:path*',
-        headers: [{ key: 'X-Frame-Options', value: 'SAMEORIGIN' }],
+        headers: [
+          { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+          { key: 'Content-Security-Policy', value: csp(gameCsp) },
+        ],
+      },
+      {
+        source: '/play/tower-draft',
+        headers: [
+          { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+          { key: 'Content-Security-Policy', value: csp(gameCsp) },
+        ],
+      },
+      {
+        source: '/games/:slug/play/:path*',
+        headers: [{ key: 'Content-Security-Policy', value: csp(gameCsp) }],
+      },
+      {
+        source: '/games/:slug/play',
+        headers: [{ key: 'Content-Security-Policy', value: csp(gameCsp) }],
       },
       {
         source: '/games/_shared/canvaskit.wasm',
