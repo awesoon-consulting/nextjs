@@ -68,7 +68,6 @@
     "summary": "{open} licitaciones abiertas y {awards} adjudicaciones en los últimos 12 meses {countryIn}.",
     "summaryMedian": "La adjudicación mediana fue de {median}.",
     "summaryNone": "En los últimos 12 meses no se registraron adjudicaciones con un valor indicado.",
-    "ctaCall": "Reservar una llamada de 30 minutos",
     "ctaDigest": "Recibir el resumen semanal",
     "kOpen": "Licitaciones abiertas",
     "kSoon": "Cierran en 7 días",
@@ -124,7 +123,7 @@
       ],
       [
         "¿Puede Awesoon presentar ofertas o asociarse en estas licitaciones?",
-        "Sí, cuando el trabajo encaja con lo que entregamos. Ray Rasouli revisa cada aviso personalmente. Reserve una llamada o envíenos por correo la referencia del aviso."
+        "Sí, cuando el trabajo encaja con lo que entregamos. Ray Rasouli revisa cada aviso personalmente. Solicite una llamada o envíenos por correo la referencia del aviso."
       ]
     ],
     "framingTitle": "Acerca de esta página",
@@ -139,6 +138,7 @@
     "metaDescription": "Qué compra {buyer} en trabajos de TI, ERP, CRM, bases de datos, diseño y publicidad, con qué frecuencia y por qué valor. Con datos abiertos oficiales.",
     "eyebrow": "Perfil del comprador, {country}",
     "summary": "{awards} adjudicaciones registradas en las categorías de Awesoon, {awards12} en los últimos 12 meses.",
+    "summaryOne": "1 adjudicación registrada en las categorías de Awesoon, {awards12} en los últimos 12 meses.",
     "kAwards": "Adjudicaciones registradas",
     "kAwards12": "Adjudicaciones, 12 meses",
     "kMedian": "Valor mediano de las adjudicaciones",

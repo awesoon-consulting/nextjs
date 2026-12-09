@@ -1,8 +1,9 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { notFound } from 'next/navigation'
 import { setRequestLocale } from 'next-intl/server'
 import TenderTable from '@/src/components/procurement/TenderTable'
-import { Breadcrumbs, DataSoon, Framing, Hero, JsonLd, Section, SourceLine, Stat, card, ghostBtn } from '@/src/components/procurement/ui'
+import { Breadcrumbs, DataSoon, Framing, Hero, JsonLd, Section, SourceLine, Stat, card } from '@/src/components/procurement/ui'
 import { CURRENCY, ISO, getBuyerData } from '@/src/lib/procurement/data'
 import { categoryName, date, fmt, getCopy, money } from '@/src/lib/procurement/copy'
 import { breadcrumbLd, datasetLd, graph, pageMeta } from '@/src/lib/procurement/seo'
@@ -19,8 +20,8 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const { locale, slug } = await params
   const t = getCopy(locale).buyer
   const data = await getBuyerData(slug)
-  const name = data && !data.missing ? data.name : t.missingTitle
-  return pageMeta(locale, `/procurement/buyers/${slug}`, fmt(t.metaTitle, { buyer: name }), fmt(t.metaDescription, { buyer: name }), !!data && !data.missing && data.indexable)
+  const name = data && !data.missing ? `${data.name} (${getCopy(locale).countries[data.country]})` : t.missingTitle
+  return pageMeta(locale, `/procurement/buyers/${slug}`, fmt(t.metaTitle, { buyer: name }), fmt(t.metaDescription, { buyer: name }), false)
 }
 
 export default async function BuyerPage({ params }: { params: Params }) {
@@ -31,23 +32,14 @@ export default async function BuyerPage({ params }: { params: Params }) {
   const data = await getBuyerData(slug)
   const path = `/${locale}/procurement/buyers/${slug}`
 
-  if (!data || data.missing) {
+  if (data?.missing) notFound()
+  if (!data) {
     return (
       <div className="bg-[#0A0A0A] text-white">
         <Hero>
-          <Breadcrumbs items={[{ name: copy.crumb, href: `/${locale}/procurement` }, { name: data ? t.missingTitle : copy.soon.title }]} />
+          <Breadcrumbs items={[{ name: copy.crumb, href: `/${locale}/procurement` }, { name: copy.soon.title }]} />
           <div className="mt-8">
-            {data ? (
-              <div className={`${card} p-8`}>
-                <h1 className="font-heading text-3xl font-bold">{t.missingTitle}</h1>
-                <p className="mt-3 text-neutral-300">{t.missingText}</p>
-                <Link href={`/${locale}/procurement`} className={`${ghostBtn} mt-6`}>
-                  {t.back}
-                </Link>
-              </div>
-            ) : (
-              <DataSoon locale={locale} />
-            )}
+            <DataSoon locale={locale} />
           </div>
         </Hero>
       </div>
@@ -73,7 +65,7 @@ export default async function BuyerPage({ params }: { params: Params }) {
         <Breadcrumbs items={[{ name: copy.crumb, href: `/${locale}/procurement` }, { name: data.name }]} />
         <p className="mt-6 text-sm font-semibold text-[#9DB6DC]">{fmt(t.eyebrow, vars)}</p>
         <h1 className="mt-2 max-w-4xl font-heading text-[2.1rem] leading-[1.1] font-bold tracking-tight sm:text-5xl">{data.name}</h1>
-        <p className="mt-5 max-w-3xl text-lg text-neutral-200">{fmt(t.summary, { awards: data.awards, awards12: data.awards12 })}</p>
+        <p className="mt-5 max-w-3xl text-lg text-neutral-200">{fmt(data.awards === 1 ? t.summaryOne : t.summary, { awards: data.awards, awards12: data.awards12 })}</p>
       </Hero>
 
       <div className="mx-auto max-w-7xl space-y-14 px-4 pb-16 sm:px-6 lg:px-8">
@@ -104,7 +96,6 @@ export default async function BuyerPage({ params }: { params: Params }) {
                 </li>
               ))}
             </ul>
-            <SourceLine sources={data.sources} locale={locale} />
           </section>
 
           <section aria-labelledby="recent" className={`${card} p-6`}>

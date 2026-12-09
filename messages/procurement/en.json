@@ -68,7 +68,6 @@
     "summary": "{open} open tenders and {awards} awards in the last 12 months {countryIn}.",
     "summaryMedian": "The median award was {median}.",
     "summaryNone": "No awards with a stated value were recorded in the last 12 months.",
-    "ctaCall": "Book a 30-minute call",
     "ctaDigest": "Get the weekly digest",
     "kOpen": "Open tenders",
     "kSoon": "Closing in 7 days",
@@ -124,7 +123,7 @@
       ],
       [
         "Can Awesoon bid on or partner for these tenders?",
-        "Yes, where the work fits what we deliver. Ray Rasouli reviews each notice himself. Book a call or email the notice reference."
+        "Yes, where the work fits what we deliver. Ray Rasouli reviews each notice himself. Request a call or email the notice reference."
       ]
     ],
     "framingTitle": "About this page",
@@ -139,6 +138,7 @@
     "metaDescription": "What {buyer} buys in IT, ERP, CRM, database, design and advertising work, how often and at what value. From official open data.",
     "eyebrow": "Buyer profile, {country}",
     "summary": "{awards} recorded awards in Awesoon's categories, {awards12} in the last 12 months.",
+    "summaryOne": "1 recorded award in Awesoon's categories, {awards12} in the last 12 months.",
     "kAwards": "Awards recorded",
     "kAwards12": "Awards, 12 months",
     "kMedian": "Median award value",

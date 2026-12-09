@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { setRequestLocale } from 'next-intl/server'
+import { getTranslations, setRequestLocale } from 'next-intl/server'
 import AwardsChart from '@/src/components/procurement/AwardsChart'
 import TenderTable from '@/src/components/procurement/TenderTable'
 import { Breadcrumbs, DataSoon, Framing, Hero, JsonLd, Section, SourceLine, Stat, card, ghostBtn, primaryBtn } from '@/src/components/procurement/ui'
@@ -36,6 +36,7 @@ export default async function CategoryPage({ params }: { params: Params }) {
   setRequestLocale(locale)
   const copy = getCopy(locale)
   const t = copy.category
+  const tcl = await getTranslations({ locale, namespace: 'closing' })
   const name = categoryName(locale, category)
   const vars = { category: name, countryIn: copy.countryIn[c] }
   const path = `/${locale}/procurement/${c}/${category}`
@@ -76,7 +77,7 @@ export default async function CategoryPage({ params }: { params: Params }) {
         <p className="mt-4 max-w-3xl leading-relaxed text-neutral-400">{fmt(t.framing[0], vars)}</p>
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
           <Link href={`/${locale}/contact`} className={primaryBtn}>
-            {t.ctaCall}
+            {tcl('cta')}
           </Link>
           <Link href={`/${locale}/procurement/digest/${c}`} className={ghostBtn}>
             {t.ctaDigest}
