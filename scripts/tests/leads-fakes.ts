@@ -1,6 +1,6 @@
 import type { Away } from '../../src/lib/leads/away'
 import type { LeadEnv } from '../../src/lib/leads/env'
-import type { DigestData, EventInput, LeadStore, StoredLead } from '../../src/lib/leads/store'
+import { canMove, type DigestData, type EventInput, type LeadStore, type StoredLead } from '../../src/lib/leads/store'
 import type { LeadDeps } from '../../src/lib/leads/submit'
 import { local } from '../../src/lib/leads/time'
 import type { Lead } from '../../src/lib/leads/validate'
@@ -119,7 +119,9 @@ export class FakeStore implements LeadStore {
   async tapStatus(nonce: string, leadId: number, action: string, status: StoredLead['status']) {
     const lead = this.leads.find((l) => l.id === leadId)
     if (!lead) return 'missing' as const
-    if (!this.consume(nonce, leadId, action)) return 'used' as const
+    if (this.uses.has(nonce)) return 'used' as const
+    if (!canMove(lead.status, status)) return 'stale' as const
+    this.consume(nonce, leadId, action)
     lead.status = status
     lead.follow.statusChangedAt = this.clock()
     return 'ok' as const
@@ -152,11 +154,23 @@ export class FakeStore implements LeadStore {
   async getAway() {
     return this.away
   }
+  leased = false
+  async claimTick() {
+    if (this.leased) return false
+    this.leased = true
+    return true
+  }
+  async releaseTick() {
+    this.leased = false
+  }
   async backfillFollowups() {
     return 0
   }
   async unalerted() {
-    return this.leads.filter((l) => !l.follow.alertSentAt && !l.follow.alertHeld && l.follow.alertAttempts < 50).map((l) => structuredClone(l))
+    const settled = this.clock().getTime() - 2 * 60_000
+    return this.leads
+      .filter((l) => !l.follow.alertSentAt && !l.follow.alertHeld && l.follow.alertAttempts < 50 && l.createdAt.getTime() < settled)
+      .map((l) => structuredClone(l))
   }
   async heldUngrouped() {
     return this.leads.filter((l) => l.follow.alertHeld && !l.follow.alertSentAt && !l.follow.groupedAt).map((l) => structuredClone(l))
@@ -182,9 +196,10 @@ export class FakeStore implements LeadStore {
   }
   async digestData(): Promise<DigestData> {
     return {
-      open: this.leads.filter((l) => l.status === 'new'),
+      open: this.leads.filter((l) => l.status === 'new').reverse().slice(0, 50),
+      openTotal: this.leads.filter((l) => l.status === 'new').length,
       booked: this.leads.filter((l) => l.status === 'booked'),
-      unalerted: this.leads.filter((l) => !l.follow.alertSentAt),
+      unalerted: this.leads.filter((l) => !l.follow.alertSentAt && l.status === 'new'),
       events: [],
       waitlists: [],
       ingestFailed: [],

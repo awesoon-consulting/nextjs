@@ -13,6 +13,7 @@ export type TickReport = {
   steps: number
   stuck: string[]
   digest: 'sent' | 'failed' | 'not due'
+  skipped: boolean
   errors: string[]
 }
 
@@ -24,9 +25,23 @@ export function cronAuthorized(request: Request, secret: string | undefined) {
 }
 
 export async function runTick(deps: LeadDeps): Promise<TickReport> {
+  const store = deps.store!
+  const report: TickReport = { backfilled: 0, alerts: { sent: 0, held: 0, failed: 0 }, grouped: 0, steps: 0, stuck: [], digest: 'not due', skipped: false, errors: [] }
+  if (!(await store.claimTick())) {
+    report.skipped = true
+    return report
+  }
+  try {
+    await tick(deps, report)
+  } finally {
+    await store.releaseTick()
+  }
+  return report
+}
+
+async function tick(deps: LeadDeps, report: TickReport) {
   const { env } = deps
   const store = deps.store!
-  const report: TickReport = { backfilled: 0, alerts: { sent: 0, held: 0, failed: 0 }, grouped: 0, steps: 0, stuck: [], digest: 'not due', errors: [] }
   const step = async (name: string, task: () => Promise<void>) => {
     try {
       await task()
@@ -48,7 +63,7 @@ export async function runTick(deps: LeadDeps): Promise<TickReport> {
   })
   if (!env.resendKey || !env.alertTo) {
     report.errors.push('RESEND_API_KEY or LEAD_ALERT_TO is not set')
-    return report
+    return
   }
 
   await step('retry alerts', async () => {
@@ -95,5 +110,4 @@ export async function runTick(deps: LeadDeps): Promise<TickReport> {
   })
 
   await step('cleanup', () => store.cleanup())
-  return report
 }

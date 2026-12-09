@@ -8,7 +8,8 @@ export type Email = {
   idempotencyKey: string
   headers?: Record<string, string>
 }
-export type SendResult = { ok: true } | { ok: false; error: string }
+// definite: Resend refused the email, so it was not sent. Otherwise (timeout, network, 5xx) it may have gone out.
+export type SendResult = { ok: true } | { ok: false; error: string; definite: boolean }
 
 export async function sendEmail(apiKey: string, email: Email, fetchImpl: typeof fetch = fetch): Promise<SendResult> {
   try {
@@ -26,10 +27,11 @@ export async function sendEmail(apiKey: string, email: Email, fetchImpl: typeof 
       }),
       signal: AbortSignal.timeout(8000),
     })
-    if (res.ok) return { ok: true }
-    return { ok: false, error: `resend ${res.status}` }
+    // 409 means this idempotency key was already used, so the email went out on an earlier attempt.
+    if (res.ok || res.status === 409) return { ok: true }
+    return { ok: false, error: `resend ${res.status}`, definite: res.status >= 400 && res.status < 500 }
   } catch (err) {
-    return { ok: false, error: err instanceof Error ? err.name : 'send failed' }
+    return { ok: false, error: err instanceof Error ? err.name : 'send failed', definite: false }
   }
 }
 

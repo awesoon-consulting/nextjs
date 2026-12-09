@@ -149,17 +149,65 @@ test('NOTE: a lead marked not a fit gets no notes', async () => {
   assert.equal(sent.length, 0)
 })
 
-test('NOTE: a failed send changes nothing, so the same button works again', async () => {
-  let up = false
-  const ctx = makeDeps(NOON, { ok: () => up })
+function noteSetup(respond: (deliver: () => void) => Response) {
+  const ctx = makeDeps(NOON)
+  const delivered: string[] = []
+  ctx.deps.fetch = (async (_url: string, init: RequestInit) => respond(() => delivered.push(String(init.body)))) as unknown as typeof fetch
   const parsed = parseLead(goodLead, NOON)
   if (parsed.kind === 'ok') ctx.store.add(parsed.lead)
+  return { ...ctx, delivered }
+}
+
+test('NOTE: a refused send (4xx) changes nothing, so the same button works again', async () => {
+  let refuse = true
+  const { deps, store, delivered } = noteSetup((deliver) => {
+    if (refuse) return new Response('{}', { status: 422 })
+    deliver()
+    return new Response('{}', { status: 200 })
+  })
   const t = signToken(SECRET, 1, 'note_holding', NOON)
-  assert.equal((await handleActionSubmit(post(t), ctx.deps)).status, 502)
-  assert.equal(ctx.store.leads[0].follow.holdingNoteSentAt, null)
-  up = true
-  assert.equal((await handleActionSubmit(post(t), ctx.deps)).status, 200)
-  assert.equal(ctx.sent.length, 1)
+  assert.equal((await handleActionSubmit(post(t), deps)).status, 502)
+  assert.equal(store.leads[0].follow.holdingNoteSentAt, null)
+  refuse = false
+  assert.equal((await handleActionSubmit(post(t), deps)).status, 200)
+  assert.equal(delivered.length, 1)
+})
+
+test('NOTE: a send that may have gone out (timeout after delivery) stays marked, so it never goes twice', async () => {
+  const { deps, store, delivered, setNow } = noteSetup((deliver) => {
+    deliver()
+    throw Object.assign(new Error('aborted'), { name: 'AbortError' })
+  })
+  const t = signToken(SECRET, 1, 'note_holding', NOON)
+  const res = await handleActionSubmit(post(t), deps)
+  assert.equal(res.status, 504)
+  assert.match(await res.text(), /may or may not have reached/)
+  assert.ok(store.leads[0].follow.holdingNoteSentAt)
+  setNow(new Date(NOON.getTime() + 25 * 3600_000))
+  const fresh = signToken(SECRET, 1, 'note_holding', new Date(NOON.getTime() + 25 * 3600_000))
+  assert.equal((await handleActionSubmit(post(fresh), deps)).status, 409)
+  assert.equal(delivered.length, 1)
+})
+
+test('NOTE: a note link lives 3 days; status links live 14', () => {
+  const note = signToken(SECRET, 1, 'note_tried', NOON)
+  const status = signToken(SECRET, 1, 'called', NOON)
+  const day4 = new Date(NOON.getTime() + 4 * 86_400_000)
+  assert.deepEqual(verifyToken(SECRET, note, day4), { ok: false, reason: 'expired' })
+  assert.ok(verifyToken(SECRET, status, day4).ok)
+})
+
+test('TOK: status only moves forward, so an old "called" link cannot reopen a lead marked not a fit', async () => {
+  const { deps, store, sent } = setup()
+  const old = signToken(SECRET, 1, 'called', NOON)
+  assert.equal((await handleActionSubmit(post(signToken(SECRET, 1, 'not_fit', NOON)), deps)).status, 200)
+  assert.equal((await handleActionPage(get(old), deps)).status, 409)
+  assert.equal((await handleActionSubmit(post(old), deps)).status, 409)
+  assert.equal(store.leads[0].status, 'not_fit')
+  assert.equal((await handleActionSubmit(post(signToken(SECRET, 1, 'note_holding', NOON)), deps)).status, 409)
+  assert.equal(sent.length, 0)
+  const page = await handleActionPage(get(signToken(SECRET, 1, 'booked', NOON)), deps)
+  assert.equal(page.status, 409)
 })
 
 test('NOTE: notes exist in en, fr and es with the same parts and no em dashes', () => {

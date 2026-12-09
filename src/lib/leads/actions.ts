@@ -1,6 +1,6 @@
 import { escapeHtml, sendEmail } from '../email/resend'
 import { BUTTONS, NOTE_BUTTONS, noteEmail } from './emails'
-import type { LeadStatus, NoteKind, StoredLead } from './store'
+import { canMove, STATUS_LABEL, type LeadStatus, type NoteKind, type StoredLead } from './store'
 import type { LeadDeps } from './submit'
 import { addDays, formatVancouver, local, nextMorning } from './time'
 import { verifyToken, type Action, type TokenClaims } from './token'
@@ -89,7 +89,12 @@ export async function handleActionPage(request: Request, deps: LeadDeps): Promis
   if (claims.action === 'snooze') {
     return html(`Snooze ${lead.name}?`, p(`No reminders for ${who(lead)} until 7:30 tomorrow morning. The lead stays in the daily digest.`) + form(token, 'Snooze'))
   }
-  return html(`${label(claims.action)}?`, p(`${who(lead)} (${lead.email}). Reminders stop once you confirm.`) + form(token, `Confirm: ${label(claims.action)}`))
+  const target = STATUS[claims.action]!
+  if (!canMove(lead.status, target)) return html('Already further along', p(`${who(lead)} is already marked ${STATUS_LABEL[lead.status]}. Nothing to change.`), 409)
+  return html(
+    `${label(claims.action)}?`,
+    p(`${who(lead)} (${lead.email}). Now: ${STATUS_LABEL[lead.status]}. Reminders stop once you confirm.`) + form(token, `Confirm: ${label(claims.action)}`),
+  )
 }
 
 export async function handleActionSubmit(request: Request, deps: LeadDeps): Promise<Response> {
@@ -124,6 +129,7 @@ export async function handleActionSubmit(request: Request, deps: LeadDeps): Prom
     const result = await store.tapStatus(claims.nonce, leadId, claims.action, status)
     if (result === 'used') return used()
     if (result === 'missing') return html('Lead not found', p('This lead no longer exists.'), 404)
+    if (result === 'stale') return html('Already further along', p('This lead is already marked further along. Nothing changed.'), 409)
     return html('Done', p(`Marked: ${label(claims.action)}.${status === 'booked' ? ' The daily digest tracks the health check.' : ''}`))
   }
 
@@ -155,9 +161,16 @@ export async function handleActionSubmit(request: Request, deps: LeadDeps): Prom
   } catch (err) {
     console.error('lead note log failed:', err instanceof Error ? err.message : 'unknown error')
   }
-  if (!sent.ok) {
+  if (!sent.ok && sent.definite) {
     await store.releaseNote(claims.nonce, leadId, note)
-    return html('The note did not send', p('Nothing went to the lead. Open the same button again in a minute to retry.'), 502)
+    return html('The note did not send', p('The email service refused it, so nothing went to the lead. Open the same button again in a minute to retry.'), 502)
+  }
+  if (!sent.ok) {
+    return html(
+      'Not sure the note went out',
+      p(`The email service did not answer in time, so the note may or may not have reached ${tap.lead.email}. It stays marked as sent so it can never go twice. If you do not hear back, write to them yourself.`),
+      504,
+    )
   }
   return html('Sent', p(`Your note went to ${tap.lead.email}. Replies come to your inbox.`))
 }

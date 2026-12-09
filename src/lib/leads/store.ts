@@ -23,11 +23,21 @@ export type Follow = {
 }
 export type StoredLead = Lead & { id: number; createdAt: Date; status: LeadStatus; follow: Follow }
 export type TapResult = 'ok' | 'used' | 'missing'
+export type StatusTap = TapResult | 'stale'
+
+export const STATUS_LABEL: Record<LeadStatus, string> = { new: 'new', called: 'called', booked: 'call booked', not_fit: 'not a fit' }
+const STATUS_RANK: Record<LeadStatus, number> = { new: 0, called: 1, booked: 2, not_fit: 3 }
+
+// Status only moves forward, so a tap on an old reminder can never reopen a closed lead.
+export function canMove(from: LeadStatus, to: LeadStatus) {
+  return STATUS_RANK[to] > STATUS_RANK[from]
+}
 export type NoteTap = { result: 'ok'; lead: StoredLead } | { result: 'used' | 'missing' | 'blocked' }
 export type EventInput = { kind: string; ok: boolean; leadId?: number | null; ref?: string | null; detail?: string | null }
 export type AlertOutcome = { sent: true } | { sent: false; error: string } | { held: true }
 export type DigestData = {
   open: StoredLead[]
+  openTotal: number
   booked: StoredLead[]
   unalerted: StoredLead[]
   events: { kind: string; ok: boolean; count: number }[]
@@ -47,12 +57,14 @@ export interface LeadStore {
   logEvent(event: EventInput): Promise<void>
   markAlert(leadId: number, outcome: AlertOutcome): Promise<void>
   tokenUsedAt(nonce: string): Promise<Date | null>
-  tapStatus(nonce: string, leadId: number, action: Action, status: LeadStatus): Promise<TapResult>
+  tapStatus(nonce: string, leadId: number, action: Action, status: LeadStatus): Promise<StatusTap>
   tapSnooze(nonce: string, leadId: number, until: Date): Promise<TapResult>
   tapNote(nonce: string, leadId: number, note: NoteKind): Promise<NoteTap>
   releaseNote(nonce: string, leadId: number, note: NoteKind): Promise<void>
   tapAway(nonce: string, action: Action, away: Away): Promise<TapResult>
   getAway(): Promise<Away>
+  claimTick(): Promise<boolean>
+  releaseTick(): Promise<void>
   backfillFollowups(): Promise<number>
   unalerted(): Promise<StoredLead[]>
   heldUngrouped(): Promise<StoredLead[]>
@@ -216,8 +228,11 @@ export function createLeadStore(sql: postgres.Sql | null = connection()): LeadSt
 
     async tapStatus(nonce, leadId, action, status) {
       return tx(async (t) => {
-        const exists = await t`select 1 from public.leads where id = ${leadId} for update`
-        if (exists.length === 0) return 'missing'
+        const [row] = await t`select status from public.leads where id = ${leadId} for update`
+        if (!row) return 'missing'
+        const seen = await t`select 1 from public.lead_action_uses where nonce = ${nonce}`
+        if (seen.length > 0) return 'used'
+        if (!canMove(row.status as LeadStatus, status)) return 'stale'
         if (!(await consume(t, nonce, leadId, action))) return 'used'
         await t`update public.leads set status = ${status} where id = ${leadId}`
         await t`update public.lead_followup set status_changed_at = now() where lead_id = ${leadId}`
@@ -273,6 +288,19 @@ export function createLeadStore(sql: postgres.Sql | null = connection()): LeadSt
       return { on: Boolean(v?.on), until: typeof v?.until === 'string' ? v.until : null }
     },
 
+    // A five-minute lease row, because session advisory locks do not hold through the transaction pooler.
+    async claimTick() {
+      const rows = await tx((t) => t`
+        insert into public.lead_settings (key, value, updated_at) values ('cron_lease', '{}'::jsonb, now())
+        on conflict (key) do update set updated_at = now() where public.lead_settings.updated_at < now() - interval '5 minutes'
+        returning key`)
+      return rows.length === 1
+    },
+
+    async releaseTick() {
+      await tx((t) => t`update public.lead_settings set updated_at = 'epoch' where key = 'cron_lease'`)
+    },
+
     async backfillFollowups() {
       const rows = await tx((t) => t`
         insert into public.lead_followup (lead_id)
@@ -283,7 +311,7 @@ export function createLeadStore(sql: postgres.Sql | null = connection()): LeadSt
 
     async unalerted() {
       return tx((t) =>
-        select(t, `f.alert_sent_at is null and not f.alert_held and f.alert_attempts < $1 and l.created_at > now() - interval '14 days'`, [ALERT_MAX_ATTEMPTS]),
+        select(t, `f.alert_sent_at is null and not f.alert_held and f.alert_attempts < $1 and l.created_at > now() - interval '14 days' and l.created_at < now() - interval '2 minutes'`, [ALERT_MAX_ATTEMPTS]),
       )
     },
 
@@ -318,7 +346,8 @@ export function createLeadStore(sql: postgres.Sql | null = connection()): LeadSt
 
     async digestData() {
       return tx(async (t) => {
-        const open = await select(t, `l.status = 'new'`, [], 'order by l.created_at limit 50')
+        const open = await select(t, `l.status = 'new'`, [], 'order by l.created_at desc limit 50')
+        const [total] = await t`select count(*)::int as n from public.leads where status = 'new'`
         const booked = await select(t, `l.status = 'booked' and f.status_changed_at > now() - interval '14 days'`)
         const unalerted = await select(t, `f.alert_sent_at is null and l.status = 'new'`)
         const events = await t`
@@ -345,6 +374,7 @@ export function createLeadStore(sql: postgres.Sql | null = connection()): LeadSt
         const [mails] = await t`select count(*)::int as n from public.lead_events where day = (now() at time zone 'America/Vancouver')::date and ok`
         return {
           open,
+          openTotal: Number(total.n),
           booked,
           unalerted,
           events: events.map((e) => ({ kind: String(e.kind), ok: Boolean(e.ok), count: Number(e.count) })),

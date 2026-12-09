@@ -10,6 +10,8 @@ export type TokenClaims = { leadId: number | null; action: Action; exp: number; 
 export type Verified = { ok: true; claims: TokenClaims } | { ok: false; reason: 'invalid' | 'expired' }
 
 export const TOKEN_TTL_MS = 14 * 24 * 60 * 60 * 1000
+// A note link writes to a prospect, so it lives shorter; the daily digest always carries fresh ones.
+export const NOTE_TOKEN_TTL_MS = 3 * 24 * 60 * 60 * 1000
 const ALL: readonly string[] = [...LEAD_ACTIONS, ...SETTING_ACTIONS]
 
 function mac(secret: string, payload: string) {
@@ -17,7 +19,8 @@ function mac(secret: string, payload: string) {
 }
 
 export function signToken(secret: string, leadId: number | null, action: Action, now = new Date()): string {
-  const claims = { l: leadId, a: action, e: Math.floor((now.getTime() + TOKEN_TTL_MS) / 1000), n: randomBytes(16).toString('base64url') }
+  const ttl = action === 'note_holding' || action === 'note_tried' ? NOTE_TOKEN_TTL_MS : TOKEN_TTL_MS
+  const claims = { l: leadId, a: action, e: Math.floor((now.getTime() + ttl) / 1000), n: randomBytes(16).toString('base64url') }
   const payload = Buffer.from(JSON.stringify(claims)).toString('base64url')
   return `${payload}.${mac(secret, payload)}`
 }

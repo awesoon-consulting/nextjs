@@ -212,6 +212,52 @@ test('QUOTA: reminders pause at the daily cap and the lead stays in the digest',
   assert.equal(store.leads[0].follow.reminderSentAt, null)
 })
 
+test('DIGEST: newest leads and any lead without an alert always make the digest, with a count of the rest', async () => {
+  const { deps, store, sent, setNow } = makeDeps(at('2026-12-01', 9))
+  for (let i = 0; i < 60; i++) {
+    const l = seed(store, at('2026-12-01', 9), `spam${i}@acme.test`)
+    l.follow.alertSentAt = at('2026-12-01', 9)
+    l.follow.dueTodaySentAt = at('2026-12-01', 9)
+  }
+  const real = seed(store, at('2026-12-09', 23), 'real@buyer.test')
+  real.follow.alertHeld = true
+  real.follow.groupedAt = at('2026-12-09', 23)
+  setNow(at('2026-12-10', 7, 30))
+  await runTick(deps)
+  const digest = sent.find((m) => m.subject.startsWith('Daily'))!
+  assert.equal(digest.subject, 'Daily leads digest: 61 waiting')
+  assert.match(digest.text, /real@buyer\.test/)
+  assert.match(digest.text, /alert not sent yet/)
+  assert.match(digest.text, /11 older ones not shown here/)
+  assert.doesNotMatch(digest.text, /Inventory counts never match/, 'the digest repeats contact details only')
+})
+
+test('H2: a Resend 409 on a retry means the first attempt went out, so the lead is marked sent', async () => {
+  let status = 500
+  const { deps, store, setNow } = makeDeps(at('2026-12-09', 10))
+  deps.fetch = (async () => new Response('{}', { status })) as unknown as typeof fetch
+  seed(store, at('2026-12-09', 10))
+  setNow(at('2026-12-09', 10, 15))
+  await runTick(deps)
+  assert.equal(store.leads[0].follow.alertSentAt, null)
+  status = 409
+  setNow(at('2026-12-09', 10, 30))
+  const report = await runTick(deps)
+  assert.equal(report.alerts.sent, 1)
+  assert.ok(store.leads[0].follow.alertSentAt)
+})
+
+test('CRON: two overlapping runs never both send; the second is skipped', async () => {
+  const { deps, store, sent, setNow } = makeDeps(at('2026-12-09', 10))
+  seed(store, at('2026-12-09', 10))
+  setNow(at('2026-12-09', 10, 15))
+  const [a, b] = await Promise.all([runTick(deps), runTick(deps)])
+  assert.deepEqual([a.skipped, b.skipped].sort(), [false, true])
+  assert.equal(alertsOnly(sent).length, 1)
+  const later = await runTick(deps)
+  assert.equal(later.skipped, false)
+})
+
 test('CRON: the cron route needs the exact CRON_SECRET bearer', () => {
   const req = (auth?: string) => new Request('https://site.test/api/cron/leads', { headers: auth ? { authorization: auth } : {} })
   assert.equal(cronAuthorized(req(), 'secret'), false)

@@ -99,8 +99,11 @@ function buttonsText(list: Button[]) {
 
 const NO_SECRET = 'Action links are off because LEAD_ACTION_SECRET is not set.'
 
-function leadBlock(env: LeadEnv, lead: StoredLead, now: Date) {
-  const rows = leadRows(lead, lead.createdAt, now)
+const SHORT = new Set(['Name', 'Company', 'Email', 'Phone', 'Received'])
+
+// The digest repeats only what Ray needs to call; the full record stays in the first alert.
+function leadBlock(env: LeadEnv, lead: StoredLead, now: Date, short = false) {
+  const rows = leadRows(lead, lead.createdAt, now).filter(([k]) => !short || SHORT.has(k))
   const main = buttons(env, lead.id, BUTTONS, now)
   const notes = lead.status === 'not_fit' ? [] : buttons(env, lead.id, NOTE_BUTTONS, now)
   const text = [rows.map(([k, v]) => `${k}: ${v}`).join('\n'), '', main.length ? buttonsText([...main, ...notes]) : NO_SECRET].join('\n')
@@ -178,15 +181,20 @@ export function digestEmail(env: LeadEnv, data: DigestData, away: Away, today: s
   const problems = data.events
     .filter((e) => !e.ok)
     .map((e) => `${e.count} x ${e.kind.replace(/_/g, ' ')}${e.kind === 'rate_limited' || e.kind.endsWith('_capped') || e.kind === 'lead_held' ? '' : ' failed'}`)
+  const waiting = [...data.unalerted, ...data.open.filter((l) => !data.unalerted.some((u) => u.id === l.id))]
+  const hidden = Math.max(0, data.openTotal - waiting.length)
   const sections = [
     section(
-      'Waiting for your call',
-      data.open.map(
+      'Waiting for your call (newest first)',
+      [
+        ...waiting.map(
         (l) =>
           `${l.name}, ${l.company}: ${age(l.createdAt, now)} old${l.follow.snoozeCount ? `, snoozed ${l.follow.snoozeCount}x` : ''}${
             l.follow.alertSentAt ? '' : ', alert not sent yet'
           }`,
-      ),
+        ),
+        ...(hidden ? [`${hidden} older ones not shown here`] : []),
+      ],
       'Nobody is waiting.',
     ),
     section(
@@ -202,9 +210,9 @@ export function digestEmail(env: LeadEnv, data: DigestData, away: Away, today: s
   const awayState = active ? `Away line is ON${away.until ? ` until ${away.until}` : ''}.` : 'Away line is off.'
   const awayLink = actionUrl(env, null, active ? 'away_off' : 'away_on', now)
   const awayButton: Button[] = awayLink ? [{ label: active ? 'Turn the away line off' : 'Turn the away line on', url: awayLink }] : []
-  const leadBlocks = data.open.map((l) => leadBlock(env, l, now))
+  const leadBlocks = waiting.map((l) => leadBlock(env, l, now, true))
 
-  const summary = `${data.open.length} waiting, ${data.booked.length} booked, ${data.mailsToday} emails sent today. ${awayState}`
+  const summary = `${data.openTotal} waiting, ${data.booked.length} booked, ${data.mailsToday} emails sent today. ${awayState}`
   const text = [
     summary,
     ...sections.map((s) => `${s.title}\n${s.lines.map((l) => `- ${l}`).join('\n')}`),
@@ -218,5 +226,5 @@ export function digestEmail(env: LeadEnv, data: DigestData, away: Away, today: s
       .map((b) => `<hr style="border:0;border-top:1px solid #dde;margin:18px 0">${b.html}`)
       .join('')}`,
   )
-  return { subject: `Daily leads digest: ${data.open.length} waiting`, text, html }
+  return { subject: `Daily leads digest: ${data.openTotal} waiting`, text, html }
 }
