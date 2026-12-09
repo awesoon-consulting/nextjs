@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
+import AwayLine from '@/src/components/forms/AwayLine'
 import MultiStepForm from '@/src/components/forms/MultiStepForm'
 import AnimateIn from '@/src/components/ui/AnimateIn'
 
@@ -38,6 +39,7 @@ export default async function ContactPage({
                   {t('title')}
                 </h1>
                 <p className="text-lg text-text-secondary mb-10">{t('subtitle')}</p>
+                <AwayLine className="-mt-4 mb-10" />
               </div>
             </AnimateIn>
 

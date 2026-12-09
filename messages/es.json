@@ -314,7 +314,8 @@
       "company": "Nombre de la empresa",
       "email": "Correo electrónico laboral",
       "phone": "Teléfono (opcional)",
-      "message": "¿Algo más que quieras compartir?"
+      "message": "¿Algo más que quieras compartir?",
+      "honeypot": "Deje este campo vacío"
     },
     "placeholders": {
       "name": "Juan García",
@@ -331,9 +332,11 @@
       "manufacturing": "Manufactura",
       "distribution": "Distribución y logística",
       "industrial": "Servicios industriales",
+      "publicSector": "Sector público o gobierno",
       "other": "Otras operaciones en crecimiento"
     },
     "companySizes": {
+      "micro": "Menos de 10 empleados",
       "small": "10–50 empleados",
       "medium": "51–200 empleados",
       "large": "201–500 empleados",
@@ -379,18 +382,27 @@
     "success": {
       "title": "¡Hemos recibido tu solicitud!",
       "message": "Gracias por contactarnos. Ray Rasouli, nuestro ingeniero de software y desarrollador de soluciones, estará en contacto dentro de 1 día hábil para programar tu diagnóstico gratuito.",
+      "unsaved": "Su solicitud le llegó a Ray por correo, pero nuestro sistema no pudo guardarla. Aun así, le responderá en un plazo de 1 día hábil. Si no recibe noticias, escriba a ray.rasouli@awesoontechnologies.com.",
       "responderName": "Ray Rasouli",
       "responderTitle": "Ingeniero de Software & Desarrollador de Soluciones, Awesoon"
     },
     "error": {
       "generic": "Algo salió mal. Por favor intenta de nuevo o escríbenos directamente a ray.rasouli@awesoontechnologies.com.",
-      "rateLimit": "Demasiados envíos. Por favor espera un momento antes de intentar de nuevo."
+      "rateLimit": "Demasiadas solicitudes desde esta conexión. Espere unos minutos o escriba a Ray a ray.rasouli@awesoontechnologies.com."
+    },
+    "submitNote": {
+      "next": "Ray lee cada solicitud personalmente y responde en un plazo de 1 día hábil para acordar una llamada de 30 minutos.",
+      "privacy": "Usamos sus datos para responder a su solicitud y nunca los vendemos. <link>Política de privacidad</link>"
+    },
+    "away": {
+      "withDate": "Ray está fuera hasta el {date}, así que las respuestas pueden tardar un poco más de lo habitual. Sigue leyendo cada solicitud personalmente.",
+      "noDate": "Ray está fuera en este momento, así que las respuestas pueden tardar un poco más de lo habitual. Sigue leyendo cada solicitud personalmente."
     },
     "expect": {
       "discoveryTitle": "Llamada de descubrimiento",
       "discoveryText": "Empezamos con una llamada de 30 minutos para entender tus operaciones y desafíos actuales.",
       "healthCheckTitle": "Diagnóstico de sistemas gratuito",
-      "healthCheckText": "Mapeamos tu stack tecnológico y flujos de trabajo. Obtienes una visión clara de dónde está tu complejidad operativa.",
+      "healthCheckText": "En los 2 días hábiles posteriores a nuestra llamada, recibe una visión clara de sus sistemas y procesos: los problemas, dónde puede ahorrar y qué corregir primero.",
       "noObligationTitle": "Sin compromiso",
       "noObligationText": "Sin presión de ventas, sin presentación. Compartimos nuestra evaluación honesta y solo avanzamos si encajamos de verdad."
     }
@@ -3174,5 +3186,20 @@
     "publisher": "Hecho por Awesoon Technologies Inc. en Columbia Británica, Canadá.",
     "storesLine": "Llegará más adelante a la App Store y Google Play.",
     "heroArt": "Un pueblo de Tower Draft: casas y torres junto a un río, con calles y árboles."
+  },
+  "leadActions": {
+    "notes": {
+      "holding": {
+        "subject": "Su solicitud a Awesoon",
+        "body": "Hola {firstName}:\n\nGracias por su solicitud. Soy Ray y leo cada una personalmente.\n\nYa tengo la suya. Me pondré en contacto en un plazo de 1 día hábil para acordar una llamada de 30 minutos sobre sus operaciones. Si le conviene más un horario concreto, responda a este correo y dígamelo.",
+        "away": "Estoy fuera hasta el {date}, así que mi respuesta puede tardar un poco más de lo habitual, pero le responderé."
+      },
+      "tried": {
+        "subject": "Intenté comunicarme con usted",
+        "body": "Hola {firstName}:\n\nHoy intenté comunicarme con usted por su solicitud a Awesoon, pero no lo logré.\n\nResponda con un buen horario y el mejor número para llamarle, y le llamaré entonces."
+      },
+      "signature": "Ray Rasouli\nAwesoon Technologies Inc.\n{address}\n{email}",
+      "stop": "Si prefiere no recibir más mensajes míos, responda «stop» y no le escribiré de nuevo."
+    }
   }
 }

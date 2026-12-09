@@ -313,7 +313,8 @@
       "company": "Company Name",
       "email": "Work Email",
       "phone": "Phone (optional)",
-      "message": "Anything else you'd like to share?"
+      "message": "Anything else you'd like to share?",
+      "honeypot": "Leave this field empty"
     },
     "placeholders": {
       "name": "Jane Smith",
@@ -330,9 +331,11 @@
       "manufacturing": "Manufacturing",
       "distribution": "Distribution and Logistics",
       "industrial": "Industrial Services",
+      "publicSector": "Public sector or government",
       "other": "Other Growing Operations"
     },
     "companySizes": {
+      "micro": "Under 10 employees",
       "small": "10–50 employees",
       "medium": "51–200 employees",
       "large": "201–500 employees",
@@ -378,18 +381,27 @@
     "success": {
       "title": "We've received your request!",
       "message": "Thank you for reaching out. Ray Rasouli, our Software Engineer and Solution Developer, will be in touch within 1 business day to schedule your free systems health check.",
+      "unsaved": "Your request reached Ray by email, but our system had trouble saving it. He will still reply within 1 business day. If you do not hear back, email ray.rasouli@awesoontechnologies.com.",
       "responderName": "Ray Rasouli",
       "responderTitle": "Software Engineer and Solution Developer, Awesoon"
     },
     "error": {
       "generic": "Something went wrong. Please try again or email us directly at ray.rasouli@awesoontechnologies.com.",
-      "rateLimit": "Too many submissions. Please wait a moment before trying again."
+      "rateLimit": "Too many requests from this connection. Please wait a few minutes, or email Ray at ray.rasouli@awesoontechnologies.com."
+    },
+    "submitNote": {
+      "next": "Ray reads every request himself and replies within 1 business day to set up a 30-minute call.",
+      "privacy": "We use your details to reply to your request, and we never sell them. <link>Privacy policy</link>"
+    },
+    "away": {
+      "withDate": "Ray is away until {date}, so replies may take a little longer than usual. He still reads every request himself.",
+      "noDate": "Ray is away right now, so replies may take a little longer than usual. He still reads every request himself."
     },
     "expect": {
       "discoveryTitle": "Discovery call",
       "discoveryText": "We start with a 30-minute call to understand your operations and current challenges.",
       "healthCheckTitle": "Free systems health check",
-      "healthCheckText": "We map your current tech stack and workflows. You get a clear picture of where your operational complexity lives.",
+      "healthCheckText": "Within 2 business days of our call, you get a clear picture of your systems and workflows: the issues, where you can save, and what to fix first.",
       "noObligationTitle": "No obligation",
       "noObligationText": "No sales pressure, no pitch deck. We share our honest assessment and only move forward if we're a genuine fit."
     }
@@ -3173,5 +3185,20 @@
     "publisher": "Made by Awesoon Technologies Inc. in British Columbia, Canada.",
     "storesLine": "Coming later to the App Store and Google Play.",
     "heroArt": "A Tower Draft town: homes and towers beside a river, with roads and trees."
+  },
+  "leadActions": {
+    "notes": {
+      "holding": {
+        "subject": "Your request to Awesoon",
+        "body": "Hi {firstName},\n\nThank you for your request. I'm Ray, and I read every one myself.\n\nI have yours, and I'll reach out within 1 business day to set up a 30-minute call about your operations. If a certain time suits you best, just reply to this email and tell me.",
+        "away": "I'm away until {date}, so my reply may take a little longer than usual, but I will get back to you."
+      },
+      "tried": {
+        "subject": "I tried to reach you",
+        "body": "Hi {firstName},\n\nI tried to reach you today about your request to Awesoon, and I missed you.\n\nReply with a good time and the best number to call, and I'll call you then."
+      },
+      "signature": "Ray Rasouli\nAwesoon Technologies Inc.\n{address}\n{email}",
+      "stop": "If you would rather not hear from me again, reply \"stop\" and I won't email you again."
+    }
   }
 }
