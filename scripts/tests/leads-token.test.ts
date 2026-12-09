@@ -215,7 +215,7 @@ test('NOTE: notes exist in en, fr and es with the same parts and no em dashes', 
     const n = m.leadActions.notes
     for (const text of [n.holding.subject, n.holding.body, n.holding.away, n.tried.subject, n.tried.body, n.signature, n.stop]) {
       assert.ok(text.length > 0)
-      assert.ok(!text.includes('—'))
+      assert.ok(!text.includes('\u2014'))
     }
     assert.match(n.holding.body, /\{firstName\}/)
     assert.match(n.signature, /\{address\}/)
@@ -252,7 +252,7 @@ test('AWAY: contact copy carries the away line, privacy line and what happens ne
     assert.ok(c.away.noDate && c.submitNote.next && c.success.unsaved)
     assert.match(c.submitNote.privacy, /<link>.+<\/link>/)
     assert.ok(c.industries.publicSector && c.companySizes.micro)
-    assert.ok(!JSON.stringify(c).includes('—'))
+    assert.ok(!JSON.stringify(c).includes('\u2014'))
   }
   assert.notEqual(fr.contact.away.withDate, en.contact.away.withDate)
   assert.notEqual(es.contact.away.withDate, en.contact.away.withDate)
