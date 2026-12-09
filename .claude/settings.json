@@ -1,6 +1,36 @@
 {
   "permissions": {
-    "allow": ["Bash(*)", "Read", "Edit", "Write", "Glob", "Grep", "WebFetch", "WebSearch"],
-    "defaultMode": "bypassPermissions"
+    "allow": [
+      "Read",
+      "Glob",
+      "Grep",
+      "Bash(npm run build)",
+      "Bash(npm run lint)",
+      "Bash(npm run typecheck)",
+      "Bash(npm run test:tools)",
+      "Bash(npx tsx --test scripts/tests/*)",
+      "Bash(git status*)",
+      "Bash(git diff*)",
+      "Bash(git log*)",
+      "Bash(git show*)"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Edit(./.env)",
+      "Edit(./.env.*)",
+      "Read(./iron-burner-*.json)",
+      "Read(**/*[Ss]ervice*[Aa]ccount*.json)",
+      "Read(**/google-credentials*.json)",
+      "Read(**/*-firebase-adminsdk-*.json)",
+      "Read(./.next/**)",
+      "Read(./tsconfig.tsbuildinfo)",
+      "Read(./.artifacts/screenshots/**)",
+      "Bash(cat .env*)",
+      "Bash(cat ./.env*)",
+      "Bash(cat iron-burner-*)",
+      "Bash(vercel env pull*)"
+    ],
+    "defaultMode": "default"
   }
 }
