@@ -15,7 +15,8 @@ const env: Env = {
   contactEmail: 'hello@tapbody.test',
 }
 
-type Call = { url: string; init: RequestInit; body: any }
+type Body = { to: string[]; from: string; subject: string; text: string; headers: Record<string, string> } & Record<string, unknown>
+type Call = { url: string; init: RequestInit; body: Body }
 
 function fakeFetch(rpcRows: Record<string, unknown[]>, resendOk = true) {
   const calls: Call[] = []
