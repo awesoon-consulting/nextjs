@@ -7,7 +7,8 @@ import { siteConfig } from '@/src/config/site'
 import { getLocalizedSupportBySlug, getAllSupportSlugs } from '@/src/data/support'
 import { getLocalizedSolutionBySlug } from '@/src/data/solutions'
 import { getPlatformsForSupport } from '@/src/data/platforms'
-import CTABlock from '@/src/components/sections/CTABlock'
+import ClosingBand from '@/src/components/sections/ClosingBand'
+import { pageMetadata } from '@/src/lib/seo'
 import PlatformStack from '@/src/components/sections/PlatformStack'
 import Badge from '@/src/components/ui/Badge'
 import Button from '@/src/components/ui/Button'
@@ -15,6 +16,8 @@ import Button from '@/src/components/ui/Button'
 interface SupportDetailPageProps {
   params: Promise<{ locale: string; slug: string }>
 }
+
+export const dynamicParams = false
 
 export async function generateStaticParams() {
   const slugs = getAllSupportSlugs()
@@ -31,10 +34,7 @@ export async function generateMetadata({
 
   if (!supportItem) return {}
 
-  return {
-    title: supportItem.title,
-    description: supportItem.seoSummary,
-  }
+  return pageMetadata(locale, `/support/${slug}`, supportItem.title, supportItem.seoSummary)
 }
 
 export default async function SupportDetailPage({ params }: SupportDetailPageProps) {
@@ -45,7 +45,7 @@ export default async function SupportDetailPage({ params }: SupportDetailPagePro
   if (!supportItem) notFound()
 
   const t = await getTranslations({ locale })
-  const platforms = getPlatformsForSupport(slug)
+  const platforms = getPlatformsForSupport(slug, locale)
 
   return (
     <>
@@ -81,7 +81,7 @@ export default async function SupportDetailPage({ params }: SupportDetailPagePro
           <p className="text-lg text-text-secondary mb-8">{supportItem.description}</p>
           <Link href={`/${locale}/contact`}>
             <Button variant="primary" size="lg">
-              {supportItem.ctaText}
+              {t('closing.cta')}
             </Button>
           </Link>
         </div>
@@ -185,7 +185,7 @@ export default async function SupportDetailPage({ params }: SupportDetailPagePro
                   </p>
                   <Link href={`/${locale}/contact`}>
                     <Button variant="primary" size="md" fullWidth>
-                      {supportItem.ctaText}
+                      {t('closing.cta')}
                     </Button>
                   </Link>
                 </div>
@@ -218,7 +218,7 @@ export default async function SupportDetailPage({ params }: SupportDetailPagePro
         </div>
       </section>
 
-      <CTABlock />
+      <ClosingBand />
     </>
   )
 }

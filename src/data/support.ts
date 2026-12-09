@@ -9,7 +9,8 @@ export interface SupportData {
   whatWeDo: string[]
   platformMentions: string[]
   outcomes: string[]
-  ctaText: string
+  // Read only by the stale src/app tree, which fix/platform deletes; live pages use closing.cta.
+  ctaText?: string
   relatedSolutionSlugs: string[]
   translations?: Partial<
     Record<
@@ -22,7 +23,7 @@ export interface SupportData {
 export const supportItems: SupportData[] = [
   {
     slug: 'systems-operations-support',
-    title: 'Systems & Operations Support',
+    title: 'Systems and operations support',
     description:
       'Post-launch support for operational systems, integrations, reporting workflows, and the day-to-day issues that pile up after go-live.',
     problemHeadline: "The project ended, but your systems still need an adult in the room",
@@ -55,7 +56,6 @@ export const supportItems: SupportData[] = [
       'More stability after go-live and fewer surprises during day-to-day operations',
       'Confidence that support does not vanish the moment the project is over',
     ],
-    ctaText: 'Get Ongoing Support',
     relatedSolutionSlugs: [
       'systems-audit',
       'system-integration',
@@ -98,7 +98,6 @@ export const supportItems: SupportData[] = [
           'Plus de stabilité après le go-live',
           'La certitude que le support ne disparaît pas une fois le projet terminé',
         ],
-        ctaText: 'Obtenir un support continu',
       },
       es: {
         title: 'Soporte de sistemas y operaciones',
@@ -135,17 +134,16 @@ export const supportItems: SupportData[] = [
           'Más estabilidad después del go-live',
           'La tranquilidad de tener soporte continuo después del proyecto',
         ],
-        ctaText: 'Obtén soporte continuo',
       },
     },
   },
   {
     slug: 'crm-support',
-    title: 'CRM Support',
+    title: 'CRM support',
     description:
       'Hands-on CRM support for teams using Salesforce, HubSpot, or Zoho and needing cleanup, admin help, workflow changes, reporting fixes, and adoption support.',
     problemHeadline: 'Your CRM is live, but it is not helping your team the way it should',
-    category: 'CRM Support',
+    category: 'CRM support',
     seoSummary:
       'CRM support for Salesforce, HubSpot, and Zoho environments that need admin help, cleanup, reporting fixes, workflow support, and provider replacement.',
     painPoints: [
@@ -174,7 +172,6 @@ export const supportItems: SupportData[] = [
       'Stronger sales-to-operations visibility and fewer handoff surprises',
       'A support partner who can own both system details and business context',
     ],
-    ctaText: 'Get CRM Support',
     relatedSolutionSlugs: ['crm-implementation', 'system-integration', 'ai-operations'],
     translations: {
       fr: {
@@ -212,7 +209,6 @@ export const supportItems: SupportData[] = [
           'De meilleurs relais entre ventes et opérations',
           'Un partenaire qui comprend le système et le contexte métier',
         ],
-        ctaText: 'Obtenir du support CRM',
       },
       es: {
         title: 'Soporte CRM',
@@ -249,17 +245,16 @@ export const supportItems: SupportData[] = [
           'Mejores handoffs entre ventas y operaciones',
           'Un partner que entiende sistema y contexto del negocio',
         ],
-        ctaText: 'Obtén soporte CRM',
       },
     },
   },
   {
     slug: 'erp-support',
-    title: 'ERP Support',
+    title: 'ERP support',
     description:
       'ERP support for live systems that need post-go-live stabilization, workflow fixes, reporting cleanup, admin help, and a better support partner.',
     problemHeadline: 'Your ERP is live, but the implementation pain never really ended',
-    category: 'ERP Support',
+    category: 'ERP support',
     seoSummary:
       'ERP support for NetSuite, Odoo, Epicor, and similar platforms needing stabilization, admin help, cleanup, and provider replacement.',
     painPoints: [
@@ -288,7 +283,6 @@ export const supportItems: SupportData[] = [
       'An easier path away from a support provider that is no longer serving you well',
       'A team that feels supported after go-live instead of stranded by it',
     ],
-    ctaText: 'Get ERP Support',
     relatedSolutionSlugs: ['erp-implementation', 'vendor-management', 'systems-audit'],
     translations: {
       fr: {
@@ -326,7 +320,6 @@ export const supportItems: SupportData[] = [
           'Une sortie plus fluide d’un prestataire devenu insuffisant',
           'Une équipe mieux soutenue après le go-live',
         ],
-        ctaText: 'Obtenir du support ERP',
       },
       es: {
         title: 'Soporte ERP',
@@ -363,17 +356,16 @@ export const supportItems: SupportData[] = [
           'Una salida más ordenada de un proveedor que ya no sirve',
           'Un equipo que se siente acompañado después del go-live',
         ],
-        ctaText: 'Obtén soporte ERP',
       },
     },
   },
   {
     slug: 'ecommerce-support-maintenance',
-    title: 'Ecommerce Support & Maintenance',
+    title: 'Ecommerce support and maintenance',
     description:
       'Ongoing ecommerce support for storefront changes, operational fixes, integration issues, maintenance, and provider transitions after launch.',
     problemHeadline: 'Your store is live, but ecommerce operations still need constant attention',
-    category: 'Ecommerce Support',
+    category: 'Ecommerce support',
     seoSummary:
       'Ecommerce support and maintenance for storefront updates, platform changes, integration issues, fulfillment workflows, and ongoing operational support.',
     painPoints: [
@@ -402,7 +394,6 @@ export const supportItems: SupportData[] = [
       'A support relationship that can handle both maintenance and meaningful operational change',
       'More confidence in your ecommerce stack after launch, not just at launch',
     ],
-    ctaText: 'Get Ecommerce Support',
     relatedSolutionSlugs: ['ecommerce-development', 'system-integration', 'custom-api-development'],
     translations: {
       fr: {
@@ -440,7 +431,6 @@ export const supportItems: SupportData[] = [
           'Une relation support capable de gérer maintenance et changements structurants',
           'Plus de confiance dans votre stack ecommerce après lancement',
         ],
-        ctaText: 'Obtenir du support ecommerce',
       },
       es: {
         title: 'Soporte y mantenimiento ecommerce',
@@ -477,7 +467,6 @@ export const supportItems: SupportData[] = [
           'Una relación de soporte capaz de manejar mantenimiento y cambios relevantes',
           'Más confianza en tu stack ecommerce después del lanzamiento',
         ],
-        ctaText: 'Obtén soporte ecommerce',
       },
     },
   },

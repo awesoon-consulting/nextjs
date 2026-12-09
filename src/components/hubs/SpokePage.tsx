@@ -34,8 +34,8 @@ export default async function SpokePage({ view: v, locale }: { view: SpokeView; 
   const faq = await spokeFaq(v, locale)
   const how = v.howItRuns ?? shared.sharedHow
   const keep = v.keep ?? shared.sharedKeep
-  const platforms = v.platformSlug ? getPlatformsForSolution(v.platformSlug) : []
-  const insights = v.insights.map((s) => getInsightBySlug(s)).filter((x) => !!x)
+  const platforms = v.platformSlug ? getPlatformsForSolution(v.platformSlug, locale) : []
+  const insights = v.insights.map((s) => getInsightBySlug(s, locale)).filter((x) => !!x)
   const related = v.related.map((s) => ({ slug: s, title: getSpokeView(s, locale, tr)?.title ?? s, href: `/${locale}${spokePath(s)}` }))
   const assistantSpokes = (v.hub === 'games' ? [v.slug, ...v.related] : HUB_SPOKES[v.hub]).map((s) => ({
     slug: s,

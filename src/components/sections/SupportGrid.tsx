@@ -27,12 +27,12 @@ export default function SupportGrid({ variant = 'page' }: SupportGridProps) {
             <p className="mb-3 text-xs font-semibold uppercase tracking-[0.28em] text-text-muted dark:text-white/60">
               {t('eyebrow.support')}
             </p>
-            <h2
+            <h1
               id="support-title"
               className="font-heading font-bold text-4xl sm:text-5xl text-text-primary mb-4"
             >
               {t(`${introKey}.title`)}
-            </h2>
+            </h1>
             <p className="text-lg text-text-secondary max-w-3xl mx-auto">
               {t(`${introKey}.subtitle`)}
             </p>

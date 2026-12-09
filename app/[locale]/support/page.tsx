@@ -1,7 +1,8 @@
 import type { Metadata } from 'next'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import SupportGrid from '@/src/components/sections/SupportGrid'
-import CTABlock from '@/src/components/sections/CTABlock'
+import ClosingBand from '@/src/components/sections/ClosingBand'
+import { pageMetadata } from '@/src/lib/seo'
 
 export async function generateMetadata({
   params,
@@ -11,10 +12,7 @@ export async function generateMetadata({
   const { locale } = await params
   const t = await getTranslations({ locale, namespace: 'support' })
 
-  return {
-    title: t('title'),
-    description: t('subtitle'),
-  }
+  return pageMetadata(locale, '/support', t('title'), t('subtitle'))
 }
 
 export default async function SupportPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -24,7 +22,7 @@ export default async function SupportPage({ params }: { params: Promise<{ locale
   return (
     <div className="pt-16">
       <SupportGrid />
-      <CTABlock />
+      <ClosingBand />
     </div>
   )
 }

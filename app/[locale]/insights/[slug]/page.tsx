@@ -1,16 +1,19 @@
 import type { Metadata } from 'next'
-import { setRequestLocale } from 'next-intl/server'
+import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { getInsightBySlug, getAllInsightSlugs } from '@/src/data/insights'
 import { siteConfig } from '@/src/config/site'
 import Badge from '@/src/components/ui/Badge'
-import CTABlock from '@/src/components/sections/CTABlock'
+import ClosingBand from '@/src/components/sections/ClosingBand'
+import { baseUrl, jsonLdScript, pageMetadata, provider } from '@/src/lib/seo'
 import AnimateIn from '@/src/components/ui/AnimateIn'
 
 interface InsightPageProps {
   params: Promise<{ locale: string; slug: string }>
 }
+
+export const dynamicParams = false
 
 export async function generateStaticParams() {
   const slugs = getAllInsightSlugs()
@@ -20,29 +23,40 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: InsightPageProps): Promise<Metadata> {
-  const { slug } = await params
-  const post = getInsightBySlug(slug)
+  const { locale, slug } = await params
+  const post = getInsightBySlug(slug, locale)
   if (!post) return {}
-
-  return {
-    title: post.title,
-    description: post.excerpt,
-  }
+  return pageMetadata(locale, `/insights/${slug}`, post.title, post.excerpt, { type: 'article', publishedTime: post.publishedAt, modifiedTime: post.updatedAt })
 }
 
 export default async function InsightPage({ params }: InsightPageProps) {
   const { locale, slug } = await params
   setRequestLocale(locale)
-  const post = getInsightBySlug(slug)
+  const post = getInsightBySlug(slug, locale)
 
   if (!post) notFound()
 
-  // Split content into paragraphs/sections for rendering
+  const t = await getTranslations({ locale })
   const contentLines = post.content.split('\n')
+  const day = (d: string) => new Date(d).toLocaleDateString(locale, { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })
+  const articleLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: post.title,
+    description: post.excerpt,
+    inLanguage: locale,
+    datePublished: post.publishedAt,
+    dateModified: post.updatedAt,
+    url: `${baseUrl()}/${locale}/insights/${post.slug}`,
+    author: { '@type': 'Person', name: post.author, url: siteConfig.social.linkedin },
+    publisher: provider(),
+    keywords: post.tags.join(', '),
+    ...(post.sourceLinks?.length ? { citation: post.sourceLinks.map((s) => s.url) } : {}),
+  }
 
   return (
     <>
-      {/* Header */}
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(articleLd)} />
       <section className="border-b border-neutral-200 bg-white pt-32 pb-16 dark:border-white/10 dark:bg-primary">
         <AnimateIn variant="slide-up" threshold={0.08}>
           <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -53,14 +67,14 @@ export default async function InsightPage({ params }: InsightPageProps) {
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
               </svg>
-              All Insights
+              {t('insightPage.allInsights')}
             </Link>
             <div className="flex items-center gap-3 mb-4">
               <Badge variant="accent" size="sm">
-                {post.category.charAt(0).toUpperCase() + post.category.slice(1)}
+                {t(`insights.categories.${post.category}` as Parameters<typeof t>[0])}
               </Badge>
               <span className="text-sm text-text-muted dark:text-neutral-400">
-                {post.readingTime} min read
+                {t('common.minRead', { time: post.readingTime })}
               </span>
             </div>
             <h1 className="mb-4 font-heading text-4xl font-bold leading-tight text-text-primary dark:text-text-inverse sm:text-5xl">
@@ -75,18 +89,13 @@ export default async function InsightPage({ params }: InsightPageProps) {
               </div>
               <div>
                 <p className="text-sm font-medium text-text-primary dark:text-neutral-300">
-                  {post.author}
+                  {post.author}, {t('insightPage.authorTitle')}
                 </p>
-                <time
-                  dateTime={post.publishedAt}
-                  className="text-xs text-text-muted dark:text-neutral-400"
-                >
-                  {new Date(post.publishedAt).toLocaleDateString('en-US', {
-                    year: 'numeric',
-                    month: 'long',
-                    day: 'numeric',
-                  })}
-                </time>
+                <p className="text-xs text-text-muted dark:text-neutral-400">
+                  {t('insightPage.published')} <time dateTime={post.publishedAt}>{day(post.publishedAt)}</time>
+                  {'. '}
+                  {t('insights.updated')} <time dateTime={post.updatedAt}>{day(post.updatedAt)}</time>
+                </p>
               </div>
             </div>
           </div>
@@ -99,13 +108,6 @@ export default async function InsightPage({ params }: InsightPageProps) {
           <AnimateIn variant="slide-up" threshold={0.03}>
             <div className="prose prose-lg prose-neutral dark:prose-invert max-w-none">
               {contentLines.map((line, idx) => {
-                if (line.startsWith('# ')) {
-                  return (
-                    <h1 key={idx} className="font-heading font-bold text-4xl text-text-primary mt-8 mb-4">
-                      {line.slice(2)}
-                    </h1>
-                  )
-                }
                 if (line.startsWith('## ')) {
                   return (
                     <h2 key={idx} className="font-heading font-bold text-2xl text-text-primary mt-10 mb-4">
@@ -153,7 +155,21 @@ export default async function InsightPage({ params }: InsightPageProps) {
             </div>
           </AnimateIn>
 
-          {/* Tags */}
+          {post.sourceLinks && post.sourceLinks.length > 0 && (
+            <div className="mt-12 border-t border-neutral-200 pt-8 dark:border-white/10">
+              <h2 className="font-heading text-lg font-semibold text-text-primary">{t('insightPage.sources')}</h2>
+              <ul className="mt-3 space-y-2">
+                {post.sourceLinks.map((src) => (
+                  <li key={src.url}>
+                    <a href={src.url} target="_blank" rel="noopener noreferrer" className="text-sm text-text-secondary underline underline-offset-4 hover:text-text-primary">
+                      {src.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
           <AnimateIn variant="slide-up" delay={120} threshold={0.03}>
             <div className="mt-12 border-t border-neutral-200 pt-8 dark:border-white/10">
               <div className="flex flex-wrap gap-2">
@@ -168,7 +184,7 @@ export default async function InsightPage({ params }: InsightPageProps) {
         </div>
       </article>
 
-      <CTABlock />
+      <ClosingBand />
     </>
   )
 }

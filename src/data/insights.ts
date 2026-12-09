@@ -1,7 +1,4 @@
-/**
- * Blog/insights data. Replace with a CMS or MDX files as the content grows.
- * Currently uses static placeholder data to demonstrate structure.
- */
+import { insightTranslations } from './insights-i18n'
 
 export interface InsightPost {
   slug: string
@@ -10,8 +7,8 @@ export interface InsightPost {
   content: string
   category: string
   author: string
-  authorTitle: string
   publishedAt: string
+  updatedAt: string
   readingTime: number // minutes
   tags: string[]
   relatedSlugs: string[]
@@ -19,18 +16,18 @@ export interface InsightPost {
   sourceLinks?: { label: string; url: string }[]
 }
 
-export const insights: InsightPost[] = [
+export type InsightTranslation = Pick<InsightPost, 'title' | 'excerpt' | 'content' | 'tags'>
+
+const posts: InsightPost[] = [
   {
     slug: 'why-erp-projects-fail',
-    title: 'Why Most ERP Projects Fail (And How to Avoid It)',
+    title: 'Why most ERP projects fail, and how to avoid it',
     excerpt:
-      `ERP implementations have a notorious failure rate. After working through dozens of these projects, we've identified the patterns that predict failure,  and how to avoid them.`,
+      `ERP implementations have a notorious failure rate. The same patterns predict failure on project after project. Here is what they are, and how to avoid them.`,
     content: `
-# Why Most ERP Projects Fail (And How to Avoid It)
+ERP implementations have a notorious failure rate, and the reasons repeat from one mid-market manufacturer or distributor to the next. Here are the patterns that predict failure, and what the successful projects do differently.
 
-ERP implementations have a notorious failure rate. Studies put it anywhere from 50% to 75% depending on how you define "failure." After working through dozens of these projects with mid-market manufacturers and distributors, we've identified the patterns that predict failure,  and what the successful projects do differently.
-
-## The Most Common Failure Mode: Letting the Vendor Lead
+## The most common failure mode: Letting the vendor lead
 
 The single biggest predictor of ERP project failure is letting the software vendor lead the requirements process.
 
@@ -42,15 +39,15 @@ The vendor knows their software better than you do. They know how to configure i
 
 The fix: Define your requirements before you talk to a single vendor. Start with your people,  what does each person on the floor actually need to do their job? What data do they need to see? What decisions does the system need to support? Build that list, then evaluate vendors against it.
 
-## Underestimating Data Migration
+## Underestimating data migration
 
-Every ERP project we've seen underestimates data migration. Every single one.
+Most ERP projects underestimate data migration.
 
 Your historical data is messy. It was entered by different people over different years with different standards. Item numbers are inconsistent. Customer records are duplicated. Costs are wrong. Some of it doesn't even exist digitally,  it's in filing cabinets or people's heads.
 
 The fix: Allocate 30% of your total project timeline to data cleanup and migration. Start the data audit on day one. Have a clear owner. Don't let go-live be blocked by last-minute data chaos.
 
-## Change Management as an Afterthought
+## Change management as an afterthought
 
 Most ERP projects think of training as something you do in the last two weeks before go-live. Show people how to click through the screens, hand them a manual, and call it done.
 
@@ -65,9 +62,9 @@ ERP projects fail when the implementation is led by vendor consultants instead o
 The projects that succeed are the ones where the client owns the outcome,  where someone internal is accountable, where requirements came from the business, and where the team was brought along, not dragged along.
     `.trim(),
     category: 'erp',
-    author: 'Awesoon Team',
-    authorTitle: 'Operations Consulting',
+    author: 'Ray Rasouli',
     publishedAt: '2026-02-15',
+    updatedAt: '2026-12-09',
     readingTime: 7,
     tags: ['ERP', 'Implementation', 'Operations', 'Change Management'],
     relatedSlugs: ['spreadsheet-to-erp-migration', 'vendor-selection-process'],
@@ -75,17 +72,15 @@ The projects that succeed are the ones where the client owns the outcome,  where
   },
   {
     slug: 'spreadsheet-to-erp-migration',
-    title: 'The Practical Guide to Moving Off Spreadsheets',
+    title: 'A practical guide to moving off spreadsheets',
     excerpt:
       `Most mid-market companies know they need to get off Excel but don't know where to start. Here's the framework we use to make that transition without disrupting operations.`,
     content: `
-# The Practical Guide to Moving Off Spreadsheets
-
 You know you need to get off Excel. Your operations director knows it. Your IT team knows it. And yet, years go by and the spreadsheets keep multiplying.
 
 Here's the thing: moving off spreadsheets isn't primarily a technology problem. It's a change management and prioritization problem. This guide covers the framework we use to help companies make the transition without blowing up their operations.
 
-## Step 1: Audit Everything First
+## Step 1: Audit everything first
 
 Before you can decide what to replace spreadsheets with, you need to know exactly what's running on spreadsheets. We call this the spreadsheet audit.
 
@@ -102,7 +97,7 @@ You'll typically find three categories:
 
 Only the first category needs to be migrated. The second category needs a process fix before any tech change. The third category can stay.
 
-## Step 2: Prioritize by Business Risk
+## Step 2: Prioritize by business risk
 
 Not all spreadsheets are equal risk. Prioritize by:
 - Frequency of use: Daily-use spreadsheets are higher priority than monthly ones
@@ -112,7 +107,7 @@ Not all spreadsheets are equal risk. Prioritize by:
 
 Build a 2x2 of risk vs. migration complexity and start with high-risk, low-complexity migrations.
 
-## Step 3: Choose the Right Replacement
+## Step 3: Choose the right replacement
 
 This is where most companies make mistakes. They assume "get off spreadsheets" means "implement an ERP." Sometimes it does. Often it doesn't.
 
@@ -130,9 +125,9 @@ The mistake is trying to replace everything with one tool. Except in specific ca
 Moving off spreadsheets successfully requires an honest audit, risk-based prioritization, the right tool selection, and real change management. Companies that do it right save hours every week and dramatically reduce their operational risk.
     `.trim(),
     category: 'operations',
-    author: 'Awesoon Team',
-    authorTitle: 'Operations Consulting',
+    author: 'Ray Rasouli',
     publishedAt: '2026-01-28',
+    updatedAt: '2026-12-09',
     readingTime: 8,
     tags: ['Spreadsheets', 'Operations', 'ERP', 'Process Improvement'],
     relatedSlugs: ['why-erp-projects-fail', 'vendor-selection-process'],
@@ -140,19 +135,17 @@ Moving off spreadsheets successfully requires an honest audit, risk-based priori
   },
   {
     slug: 'vendor-selection-process',
-    title: 'How to Run a Vendor Selection Process That Actually Works',
+    title: 'How to run a vendor selection that works',
     excerpt:
       `Most software vendor selections are theater. The outcome is decided by who gave the best demo, not by which tool is best for the job. Here's how to run an objective process.`,
     content: `
-# How to Run a Vendor Selection Process That Actually Works
-
 Most software vendor selections are theater. By the time you've sat through four vendor demos, your team has formed opinions based on which demo they liked best,  and you end up buying software based on a polished pitch instead of an objective evaluation.
 
-The consequences are real. We've seen companies spend $150,000 on an ERP that was wrong for their operations from the start, simply because the vendor's demo team was better than the competition's.
+The consequences are real. A company can spend $150,000 on an ERP that was wrong for their operations from the start, simply because the vendor's demo team was better than the competition's.
 
 Here's how to run a process that actually selects the right tool.
 
-## Start with Requirements, Not RFPs
+## Start with requirements, not RFPs
 
 The traditional RFP process doesn't work for software selection. Vendors have entire teams dedicated to responding to RFPs, and they're very good at writing answers that technically respond to your questions while meaning very little.
 
@@ -167,7 +160,7 @@ A good requirements document answers:
 
 This document becomes your north star. Every vendor is evaluated against it.
 
-## Script the Demos
+## Script the demos
 
 Don't let vendors run free-form demos. They'll show you what they're good at, not whether they can handle what you actually need.
 
@@ -175,13 +168,13 @@ Instead, give vendors a script. Provide them with realistic sample data from you
 
 The scenarios where vendors fumble are more informative than the features they highlight.
 
-## Score Objectively
+## Score objectively
 
 Build a scoring matrix based on your requirements document. Assign weights to each requirement based on how critical it is. Score each vendor on each requirement.
 
 This doesn't have to be complicated,  a simple spreadsheet with 15–20 requirements and a 1–5 scale will do. The value is forcing your team to be explicit about their assessments rather than voting on gut feel.
 
-## Don't Skip Reference Checks
+## Don't skip reference checks
 
 Call references. Not the references the vendor provides,  those are curated. Find customers on LinkedIn or through industry groups and call them cold.
 
@@ -192,9 +185,9 @@ Ask: What would you do differently if you were starting this implementation agai
 Software vendor selection should be a structured, objective process driven by your requirements. When it is, you dramatically reduce the risk of expensive buyer's remorse and increase the likelihood of a successful implementation.
     `.trim(),
     category: 'strategy',
-    author: 'Awesoon Team',
-    authorTitle: 'Operations Consulting',
+    author: 'Ray Rasouli',
     publishedAt: '2026-01-10',
+    updatedAt: '2026-12-09',
     readingTime: 6,
     tags: ['Vendor Selection', 'Software', 'Strategy', 'ERP'],
     relatedSlugs: ['why-erp-projects-fail', 'system-integration-guide'],
@@ -202,19 +195,17 @@ Software vendor selection should be a structured, objective process driven by yo
   },
   {
     slug: 'system-integration-guide',
-    title: 'Connecting Your Tech Stack: A Practical Integration Guide',
+    title: 'Connecting your tech stack: a practical integration guide',
     excerpt:
       `Most mid-market companies have 5–10 software systems with minimal integration between them. Here's the framework for deciding what to connect, how to connect it, and what tools to use.`,
     content: `
-# Connecting Your Tech Stack: A Practical Integration Guide
-
 The average mid-market manufacturer or distributor has somewhere between 5 and 15 software systems. Most of them don't talk to each other.
 
 The result: manual data re-entry, inconsistent data, reporting that takes hours to pull together, and a constant background hum of "which system has the right number?"
 
 This guide covers the framework we use to design and build integrations that actually work.
 
-## Map Before You Build
+## Map before you build
 
 Before you touch a single API, map your current data flows,  or lack thereof.
 
@@ -222,7 +213,7 @@ Create a simple diagram with each system as a node. Draw arrows showing where da
 
 This map will reveal your highest-value integration opportunities,  the manual transfers that happen most frequently, touch the most people, or have the highest error risk.
 
-## Choose the Right Integration Approach
+## Choose the right integration approach
 
 Not all integrations need to be built the same way. The right approach depends on your systems, your budget, and your maintenance capacity.
 
@@ -234,7 +225,7 @@ Custom API integrations: For complex transformations, high data volumes, or syst
 
 Middleware/ESB: For large enterprises with dozens of systems, an enterprise service bus or middleware platform makes sense. For most mid-market companies, this is overkill.
 
-## Build for Failure, Not for the Happy Path
+## Build for failure, not for the happy path
 
 The most common mistake in integration projects is building for the happy path,  what happens when everything works as expected.
 
@@ -253,9 +244,9 @@ System integration is infrastructure work. Done well, it's invisible,  data flow
 Start with a map. Prioritize by impact. Choose the simplest approach that meets your requirements. And build for failure from day one.
     `.trim(),
     category: 'integration',
-    author: 'Awesoon Team',
-    authorTitle: 'Operations Consulting',
+    author: 'Ray Rasouli',
     publishedAt: '2025-12-18',
+    updatedAt: '2026-12-09',
     readingTime: 9,
     tags: ['Integration', 'API', 'Tech Stack', 'Operations'],
     relatedSlugs: ['why-erp-projects-fail', 'vendor-selection-process'],
@@ -263,17 +254,15 @@ Start with a map. Prioritize by impact. Choose the simplest approach that meets 
   },
   {
     slug: 'ai-operations-readiness',
-    title: 'AI Readiness for Operations Teams: What to Fix Before You Buy the Hype',
+    title: 'AI readiness for operations teams: what to fix before you buy',
     excerpt:
       "Most operations teams don't have an AI problem. They have a data quality, workflow clarity, and systems trust problem. Here's how to get AI-ready the right way.",
     content: `
-# AI Readiness for Operations Teams: What to Fix Before You Buy the Hype
-
 Every mid-market operations leader is hearing the same pitch: add AI and your team will move faster, make better decisions, and operate with less overhead.
 
 Sometimes that's true. But in most cases, AI amplifies the condition of your underlying operation. If your systems are fragmented, your data is unreliable, and your SOPs only exist in people's heads, AI won't fix that. It will surface the mess faster.
 
-## Start with Operational Reality
+## Start with operational reality
 
 Before you evaluate copilots, RAG tools, or agentic workflow platforms, answer four questions:
 - Is the underlying process stable enough to automate?
@@ -283,7 +272,7 @@ Before you evaluate copilots, RAG tools, or agentic workflow platforms, answer f
 
 If the answer to any of those is no, the first investment should not be an AI layer. It should be operational cleanup.
 
-## RAG Is Only as Good as the Retrieval Layer
+## RAG is only as good as the retrieval layer
 
 Retrieval-augmented generation can be powerful for operations teams. It can help employees find SOPs, answer policy questions, surface customer context, and reduce time spent hunting through files.
 
@@ -295,7 +284,7 @@ But RAG fails when:
 
 The hard part is not the model. The hard part is governance.
 
-## Agentic Workflows Need Guardrails
+## Agentic workflows need guardrails
 
 Agentic automation sounds attractive because it promises to move beyond answering questions and into taking action.
 
@@ -307,7 +296,7 @@ That only works when the workflow has:
 
 An agent that can trigger a purchase order, update a customer record, or route a warehouse exception is only useful if the surrounding controls are mature.
 
-## The Best Early AI Use Cases
+## The best early AI use cases
 
 The highest-value AI use cases in mid-market operations are usually:
 - Internal knowledge assistants backed by approved SOPs and policy documents
@@ -322,9 +311,9 @@ These use cases create value quickly without pretending AI should replace core s
 The right AI strategy starts with operational clarity. Fix data flow issues. Clean up ownership. Document workflows. Then add AI where it reduces friction, not where it creates a new layer of ambiguity.
     `.trim(),
     category: 'technology',
-    author: 'Awesoon Team',
-    authorTitle: 'Operations Consulting',
+    author: 'Ray Rasouli',
     publishedAt: '2026-03-22',
+    updatedAt: '2026-12-09',
     readingTime: 8,
     tags: ['AI', 'RAG', 'Operations', 'Governance'],
     relatedSlugs: ['building-rag-agents-for-operations', 'system-integration-guide'],
@@ -346,17 +335,15 @@ The right AI strategy starts with operational clarity. Fix data flow issues. Cle
   },
   {
     slug: 'building-rag-agents-for-operations',
-    title: 'Where RAG and Agentic Workflows Actually Fit in Mid-Market Operations',
+    title: 'Where RAG and agentic workflows fit in mid-market operations',
     excerpt:
       'RAG and agentic systems can create real operational leverage, but only when they are connected to the right workflows, data sources, and controls.',
     content: `
-# Where RAG and Agentic Workflows Actually Fit in Mid-Market Operations
-
 RAG and agentic AI get lumped together in software pitches, but they solve different problems.
 
 RAG helps people get grounded answers from approved sources. Agentic systems go a step further and take action inside workflows. Operations teams need both concepts, but they should not buy or implement them the same way.
 
-## Where RAG Delivers Fast Value
+## Where RAG delivers fast value
 
 RAG works best when the job is to find, summarize, or explain information that already exists somewhere in the business.
 
@@ -368,7 +355,7 @@ Strong examples include:
 
 This is often the cleanest first AI win because it improves speed without directly changing records in your core systems.
 
-## Where Agentic Automation Makes Sense
+## Where agentic automation makes sense
 
 Agentic workflows become interesting when there is a clear operational trigger, a defined action, and measurable business impact.
 
@@ -380,7 +367,7 @@ Examples:
 
 The key is not autonomy for its own sake. The key is controlled execution in repetitive, rules-based workflows.
 
-## What Needs to Exist First
+## What needs to exist first
 
 Before either approach works reliably, you need:
 - Stable source systems
@@ -391,7 +378,7 @@ Before either approach works reliably, you need:
 
 Without those foundations, your AI layer becomes another disconnected system for the team to work around.
 
-## How to Sequence the Rollout
+## How to sequence the rollout
 
 For most mid-market companies, the right sequence is:
 1. Fix spreadsheet dependencies and core data flow issues
@@ -405,9 +392,9 @@ For most mid-market companies, the right sequence is:
 RAG is usually the first practical layer. Agentic workflows come next when the process is stable enough to automate action. Companies that sequence this well get compounding value instead of compounding confusion.
     `.trim(),
     category: 'technology',
-    author: 'Awesoon Team',
-    authorTitle: 'Operations Consulting',
+    author: 'Ray Rasouli',
     publishedAt: '2026-03-22',
+    updatedAt: '2026-12-09',
     readingTime: 9,
     tags: ['AI', 'RAG', 'Agents', 'Integration'],
     relatedSlugs: ['ai-operations-readiness', 'system-integration-guide'],
@@ -429,17 +416,15 @@ RAG is usually the first practical layer. Agentic workflows come next when the p
   },
   {
     slug: 'retire-spreadsheets-without-breaking-operations',
-    title: 'How to Retire Spreadsheets Without Breaking Operations',
+    title: 'How to retire spreadsheets without breaking operations',
     excerpt:
       'Spreadsheet replacement works when teams map what each file does, classify risk, and migrate the process before they migrate the tool.',
     content: `
-# How to Retire Spreadsheets Without Breaking Operations
-
 Most spreadsheet replacement projects fail for a simple reason. The team starts by asking what software to buy instead of asking what the spreadsheet is actually doing for the business.
 
 In real operations, spreadsheets are rarely just files. They are unofficial systems for planning, pricing, scheduling, exception handling, and reporting. If you remove them without understanding that role, you just move chaos from Excel into a more expensive platform.
 
-## Start with a Function Audit
+## Start with a function audit
 
 Before you migrate anything, build an inventory of the spreadsheets that matter. For each file, answer:
 - What decision does this spreadsheet support?
@@ -450,7 +435,7 @@ Before you migrate anything, build an inventory of the spreadsheets that matter.
 
 This forces the team to distinguish between business-critical spreadsheets and the files that are only convenient.
 
-## Separate Process from File Format
+## Separate process from file format
 
 Many spreadsheet problems are not really spreadsheet problems. They are signs of missing process ownership, weak system design, or disconnected applications.
 
@@ -458,7 +443,7 @@ That means the first goal is not to eliminate every spreadsheet. The goal is to 
 
 Useful ad hoc analysis can stay in spreadsheets. Core operational execution should not.
 
-## Prioritize by Risk, Not by Noise
+## Prioritize by risk, not by noise
 
 The loudest spreadsheet complaints are not always the most important ones.
 
@@ -470,7 +455,7 @@ Start with spreadsheets that:
 
 This gives you a rational migration sequence instead of a politically driven one.
 
-## Match the Replacement to the Job
+## Match the replacement to the job
 
 Not every spreadsheet should become an ERP module.
 
@@ -483,7 +468,7 @@ Some should move into:
 
 The right answer depends on the process, the owner, and the downstream dependencies. Good replacement work is architectural, not ideological.
 
-## Build the Exit Plan Before the Cutover
+## Build the exit plan before the cutover
 
 Spreadsheet retirement only sticks when the team knows exactly when the old file becomes read-only, who owns the new process, and how training will happen.
 
@@ -501,9 +486,9 @@ Without that, the spreadsheet comes back the first time the new process feels sl
 Retiring spreadsheets safely is less about software and more about operational design. Audit the function, prioritize by risk, match the tool to the workflow, and shut down the old path with intention. That is how you reduce risk without disrupting the business.
     `.trim(),
     category: 'operations',
-    author: 'Awesoon Team',
-    authorTitle: 'Operations Consulting',
+    author: 'Ray Rasouli',
     publishedAt: '2026-03-22',
+    updatedAt: '2026-12-09',
     readingTime: 9,
     tags: ['Spreadsheets', 'Migration', 'Operations', 'Systems'],
     relatedSlugs: ['spreadsheet-to-erp-migration', 'system-integration-guide', 'ai-operations-readiness'],
@@ -525,19 +510,17 @@ Retiring spreadsheets safely is less about software and more about operational d
   },
   {
     slug: 'vendor-selection-in-ai-and-integration-sprawl',
-    title: 'Vendor Selection in a World of AI Claims and Integration Sprawl',
+    title: 'Vendor selection in a world of AI claims and integration sprawl',
     excerpt:
       'The best software selection process asks what the platform must do, what it must connect to, and what risks the supplier must prove they can manage.',
     content: `
-# Vendor Selection in a World of AI Claims and Integration Sprawl
-
 Modern software selection is harder than it used to be. Every vendor now claims strong AI capabilities, fast implementation, easy integrations, and immediate ROI.
 
 The problem is that most of those claims are presented in a vacuum. They are not tested against your workflows, your data model, your permissions, or your implementation capacity.
 
 That is how mid-market companies end up buying a polished demo instead of buying a system that fits reality.
 
-## Start with Workflow Requirements
+## Start with workflow requirements
 
 Before you compare vendors, define what the system actually needs to support.
 
@@ -551,7 +534,7 @@ That should include:
 
 If those requirements are vague, the vendor with the best presentation usually wins for the wrong reasons.
 
-## Treat Integration Fit as a Primary Criterion
+## Treat integration fit as a primary criterion
 
 In most operations environments, the software is only part of the decision. The other part is what that software has to connect to.
 
@@ -565,7 +548,7 @@ That means your scorecard should include:
 
 If the integration layer is weak, the total cost of ownership goes up fast after the contract is signed.
 
-## Evaluate AI Claims Like Any Other Feature
+## Evaluate AI claims like any other feature
 
 Vendors often market AI as a reason to accelerate the buying decision. That is exactly when teams should slow down.
 
@@ -578,7 +561,7 @@ Ask:
 
 If the answers are vague, the AI story should not improve the vendor's score.
 
-## Procurement Should Surface Operational Risk
+## Procurement should surface operational risk
 
 Software selection is not only a functional exercise. It is also a risk exercise.
 
@@ -597,9 +580,9 @@ This is especially important when vendors are asking buyers to trust automation 
 Strong vendor selection gets harder when software categories overlap and every platform claims AI leadership. The answer is not speed. The answer is better criteria. Start with workflows, score integration fit seriously, interrogate AI claims, and make risk part of the decision model from the beginning.
     `.trim(),
     category: 'strategy',
-    author: 'Awesoon Team',
-    authorTitle: 'Operations Consulting',
+    author: 'Ray Rasouli',
     publishedAt: '2026-03-22',
+    updatedAt: '2026-12-09',
     readingTime: 8,
     tags: ['Vendor Selection', 'AI', 'Integration', 'Procurement'],
     relatedSlugs: ['vendor-selection-process', 'ai-operations-readiness', 'why-erp-projects-fail'],
@@ -625,8 +608,20 @@ Strong vendor selection gets harder when software categories overlap and every p
   },
 ]
 
-export function getInsightBySlug(slug: string): InsightPost | undefined {
-  return insights.find((p) => p.slug === slug)
+function localize(post: InsightPost, locale: string): InsightPost {
+  const t = locale === 'fr' || locale === 'es' ? insightTranslations[locale][post.slug] : undefined
+  return t ? { ...post, ...t } : post
+}
+
+export const insights: InsightPost[] = [...posts].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt) || b.publishedAt.localeCompare(a.publishedAt))
+
+export function getInsights(locale: string): InsightPost[] {
+  return insights.map((p) => localize(p, locale))
+}
+
+export function getInsightBySlug(slug: string, locale = 'en'): InsightPost | undefined {
+  const post = insights.find((p) => p.slug === slug)
+  return post && localize(post, locale)
 }
 
 export function getAllInsightSlugs(): string[] {
