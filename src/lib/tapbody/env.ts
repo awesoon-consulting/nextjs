@@ -39,7 +39,7 @@ export function readTapbodyEnv(): Env {
     supabaseKey: process.env.SUPABASE_SECRET_KEY ?? '',
     resendKey: process.env.RESEND_API_KEY!,
     from: process.env.TAPBODY_WAITLIST_FROM ?? 'TapBody <waitlist@awesoontechnologies.com>',
-    notifyTo: process.env.TAPBODY_WAITLIST_NOTIFY_TO ?? 'awesoonmarketing@gmail.com',
+    notifyTo: process.env.TAPBODY_WAITLIST_NOTIFY_TO || process.env.LEAD_ALERT_TO || null,
     siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? siteConfig.url,
     senderAddress: siteConfig.contact.address,
     contactEmail: siteConfig.contact.email,

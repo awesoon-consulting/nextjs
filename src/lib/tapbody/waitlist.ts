@@ -8,7 +8,7 @@ export type Env = {
   supabaseKey: string
   resendKey: string
   from: string
-  notifyTo: string
+  notifyTo: string | null
   siteUrl: string
   senderAddress: string
   contactEmail: string
@@ -188,7 +188,8 @@ export function sendConfirmation(
 }
 
 // The notice never carries the full address, so the inbox does not become a second copy of the list.
-export function sendNotice(env: Env, signup: Signup, result: SignupResult, fetchImpl: typeof fetch = fetch) {
+export async function sendNotice(env: Env, signup: Signup, result: SignupResult, fetchImpl: typeof fetch = fetch) {
+  if (!env.notifyTo) return false
   return sendEmail(
     env,
     {

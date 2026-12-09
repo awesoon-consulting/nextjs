@@ -1,6 +1,7 @@
 import { confirmSignup, parseSignup, saveSignup, sendConfirmation, sendNotice, unsubscribe, type Env } from './waitlist'
+import { guardedSends, type MailGuard } from '../leads/guard'
 
-export type Deps = { env: Env; fetch: typeof fetch; limited: (key: string) => boolean }
+export type Deps = { env: Env; fetch: typeof fetch; limited: (key: string) => boolean; guard?: MailGuard }
 
 const ACCEPTED = { ok: true, message: 'Check your email to confirm your spot.' }
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
@@ -33,13 +34,11 @@ export async function handleSignup(request: Request, deps: Deps): Promise<Respon
     return Response.json({ ok: false, error: 'Could not save. Please try again.' }, { status: 500 })
   }
 
-  const sends: Promise<boolean>[] = []
-  if (result.sendConfirm) sends.push(sendConfirmation(deps.env, parsed.signup.email, result, deps.fetch, parsed.signup.locale))
-  if (result.created) sends.push(sendNotice(deps.env, parsed.signup, result, deps.fetch))
-  const outcomes = await Promise.allSettled(sends)
-  if (outcomes.some((o) => o.status === 'rejected' || o.value === false)) {
-    console.error('ownvane waitlist email failed for signup', result.waitlistId)
-  }
+  const { signup } = parsed
+  await guardedSends(deps.guard, result.waitlistId, [
+    ...(result.sendConfirm ? [{ kind: 'waitlist_confirm', send: () => sendConfirmation(deps.env, signup.email, result, deps.fetch, signup.locale) }] : []),
+    ...(result.created ? [{ kind: 'waitlist_notice', send: () => sendNotice(deps.env, signup, result, deps.fetch) }] : []),
+  ])
 
   // Same reply for new and repeat addresses, so the form never reveals who is on the list.
   return Response.json(ACCEPTED)
