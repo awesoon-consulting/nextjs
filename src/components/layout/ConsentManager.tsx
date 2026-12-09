@@ -13,7 +13,7 @@ declare global {
   interface Window {
     gtag?: (...args: unknown[]) => void
     dataLayer?: unknown[]
-    loadGtag?: () => void
+    loadGtag?: (granted: { analytics: boolean; marketing: boolean }) => void
   }
 }
 
@@ -40,7 +40,9 @@ function applyGtagConsent(categories: ConsentCategories) {
     ad_user_data: categories.marketing ? 'granted' : 'denied',
     ad_personalization: categories.marketing ? 'granted' : 'denied',
   })
-  if (categories.analytics) window.loadGtag?.()
+  if (categories.analytics || categories.marketing) {
+    window.loadGtag?.({ analytics: categories.analytics, marketing: categories.marketing })
+  }
 }
 
 function initGtagConsentDefaults() {
@@ -77,9 +79,11 @@ export default function ConsentManager({ children }: ConsentManagerProps) {
     marketing: false,
   })
 
-  // Initialize gtag consent defaults immediately (SSR-safe)
   useEffect(() => {
     initGtagConsentDefaults()
+  }, [])
+
+  useEffect(() => {
     if (consent) {
       applyGtagConsent(consent)
     }

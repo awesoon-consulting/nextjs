@@ -417,7 +417,8 @@
   "cookie": {
     "banner": {
       "title": "We use cookies",
-      "description": "We use essential cookies to make our site work. With your permission, we'd also like to use analytics cookies to understand how you use our site and improve your experience.",
+      "ariaLabel": "Cookie choices",
+      "description": "Necessary cookies keep the site working. If you agree, Google Analytics counts visits, and Google Ads measures our ads and can show them to you again. Nothing runs until you choose.",
       "acceptAll": "Accept all",
       "rejectAll": "Reject all",
       "manage": "Manage preferences",
@@ -434,11 +435,11 @@
         },
         "analytics": {
           "title": "Analytics cookies",
-          "description": "These cookies help us understand how visitors use our site. We use Google Analytics 4. No personal data is sent without your consent."
+          "description": "Google Analytics counts visits and shows us which pages help people. Ad storage stays off unless you also allow marketing."
         },
         "marketing": {
           "title": "Marketing cookies",
-          "description": "These cookies are used to deliver relevant ads and track campaign effectiveness. Currently, we do not use any marketing cookies."
+          "description": "Google Ads measures which of our ads bring visitors and inquiries, and can show our ads to you again on other sites."
         }
       }
     }
@@ -1044,7 +1045,7 @@
     "updated": "Last updated 23 September 2026",
     "lead": "These games do not collect any personal data.",
     "appliesTo": "Applies to every Awesoon game: Amber Drawers, Livery Lanes, Chasework, Ringline, Corbel, Penny Loaf, Chalk Round, Hue Frame, Pinthread and Mulligan Rail.",
-    "note": "This is version 1 of the policy. It applied to game versions before 1.1.0, which show no ads. Version 2 replaces it.",
+    "note": "This is version 1 of the policy. It applied to game versions before 1.1.0, which show no ads. Version 5, the current policy, replaces it.",
     "intro": "Each game runs entirely on your device. There is no account, no sign-in and no server. Your progress, scores, statistics and settings are stored on the device itself, and they are never sent to us or to anyone else.",
     "sections": [
       {
@@ -1085,7 +1086,7 @@
     ],
     "contactH": "Contact",
     "contactB": "Questions about this policy:",
-    "currentLink": "Read version 2, the current policy"
+    "currentLink": "Read the current policy"
   },
   "serviceLines": {
     "consultation": {

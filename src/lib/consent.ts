@@ -12,6 +12,9 @@ export type ConsentCategories = {
 
 export const CONSENT_KEY = 'awesoon_consent'
 
+// Version 1 choices were made before the banner named Google Ads, so they are asked again.
+export const CONSENT_VERSION = 2
+
 /**
  * Read consent from localStorage. Returns null if not yet set.
  */
@@ -20,9 +23,9 @@ export function getConsent(): ConsentCategories | null {
   try {
     const raw = localStorage.getItem(CONSENT_KEY)
     if (!raw) return null
-    const parsed = JSON.parse(raw) as ConsentCategories
-    // Necessary is always true
-    return { ...parsed, necessary: true }
+    const parsed = JSON.parse(raw) as ConsentCategories & { version?: number }
+    if (parsed.version !== CONSENT_VERSION) return null
+    return { necessary: true, analytics: parsed.analytics === true, marketing: parsed.marketing === true }
   } catch {
     return null
   }
@@ -33,16 +36,17 @@ export function getConsent(): ConsentCategories | null {
  */
 export function setConsent(categories: ConsentCategories): void {
   if (typeof window === 'undefined') return
-  const safe: ConsentCategories = { ...categories, necessary: true }
-  localStorage.setItem(CONSENT_KEY, JSON.stringify(safe))
+  localStorage.setItem(
+    CONSENT_KEY,
+    JSON.stringify({ necessary: true, analytics: categories.analytics, marketing: categories.marketing, version: CONSENT_VERSION })
+  )
 }
 
 /**
  * Returns true if the user has made a consent decision (accept or reject).
  */
 export function hasConsent(): boolean {
-  if (typeof window === 'undefined') return false
-  return localStorage.getItem(CONSENT_KEY) !== null
+  return getConsent() !== null
 }
 
 /**

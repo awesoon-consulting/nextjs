@@ -58,7 +58,7 @@ export default function CookieBanner({ onManage }: CookieBannerProps) {
     <div
       ref={barRef}
       role="dialog"
-      aria-label="Cookie consent"
+      aria-label={t('banner.ariaLabel')}
       aria-live="polite"
       className="fixed bottom-0 left-0 right-0 z-50 border-t border-neutral-200 bg-white px-4 py-3 shadow-[0_-8px_30px_rgba(10,10,10,0.12)] dark:border-white/10 dark:bg-primary"
     >
