@@ -8,6 +8,7 @@ import Journey from './_components/Journey'
 import WaitlistForm, { type OwnvaneWaitlistLabels } from './_components/WaitlistForm'
 import { geist } from './_components/fonts'
 import './ownvane.css'
+import { pageMetadata } from '@/src/lib/seo'
 
 interface OwnvanePageProps {
   params: Promise<{ locale: string }>
@@ -43,23 +44,8 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: OwnvanePageProps): Promise<Metadata> {
   const { locale } = await params
   const m = await ownvaneMessages(locale)
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL ?? siteConfig.url
-  return {
-    title: m.title,
-    description: m.description,
-    alternates: {
-      canonical: `${baseUrl}/${locale}/ownvane`,
-      languages: { ...Object.fromEntries(siteConfig.locales.map((l) => [l, `${baseUrl}/${l}/ownvane`])), 'x-default': `${baseUrl}/en/ownvane` },
-    },
-    openGraph: {
-      title: m.ogTitle,
-      description: m.description,
-      type: 'website',
-      url: `${baseUrl}/${locale}/ownvane`,
-      siteName: 'Ownvane',
-    },
-    twitter: { card: 'summary', title: m.ogTitle, description: m.description },
-  }
+  const meta = pageMetadata(locale, '/ownvane', m.title, m.description)
+  return { ...meta, openGraph: { ...meta.openGraph, title: m.ogTitle, siteName: 'Ownvane' }, twitter: { ...meta.twitter, title: m.ogTitle } }
 }
 
 export default async function OwnvanePage({ params }: OwnvanePageProps) {

@@ -58,8 +58,6 @@ export async function getSourceInfo(id: string): Promise<SourceInfo | null> {
   }
 }
 
-export function baseUrl() {
-  return process.env.NEXT_PUBLIC_SITE_URL ?? 'https://awesoon.com'
-}
+export { baseUrl } from '@/src/lib/seo'
 
 export { formatDate } from './format'

@@ -7,6 +7,7 @@ import { categories, projects, tr, workCopy as c } from '@/src/data/work'
 import WorkGrid from './_components/WorkGrid'
 import WorkVisual from './_components/WorkVisual'
 import { Assistant, MethodStrip, PrimaryCta, baseUrl } from './_components/shared'
+import { pageMetadata, provider } from '@/src/lib/seo'
 
 export function generateStaticParams() {
   return siteConfig.locales.map((locale) => ({ locale }))
@@ -16,16 +17,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params
   const title = tr(c.title, locale)
   const description = tr(c.subtitle, locale)
-  return {
-    title,
-    description,
-    alternates: {
-      canonical: `${baseUrl}/${locale}/work`,
-      languages: Object.fromEntries(siteConfig.locales.map((l) => [l, `${baseUrl}/${l}/work`])),
-    },
-    openGraph: { title, description, type: 'website', url: `${baseUrl}/${locale}/work`, images: ['/images/og-image.png'] },
-    twitter: { card: 'summary_large_image', title, description },
-  }
+  return pageMetadata(locale, '/work', title, description)
 }
 
 export default async function WorkPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -49,15 +41,15 @@ export default async function WorkPage({ params }: { params: Promise<{ locale: s
     '@type': 'CollectionPage',
     name: tr(c.title, locale),
     description: tr(c.subtitle, locale),
-    url: `${baseUrl}/${locale}/work`,
+    url: `${baseUrl()}/${locale}/work`,
     inLanguage: locale,
-    publisher: { '@type': 'Organization', name: siteConfig.name, url: baseUrl },
+    publisher: provider(),
     mainEntity: {
       '@type': 'ItemList',
       itemListElement: projects.map((p, i) => ({
         '@type': 'ListItem',
         position: i + 1,
-        item: { '@type': 'CreativeWork', name: tr(p.name, locale), description: tr(p.line, locale), url: `${baseUrl}/${locale}${p.href}`, creator: { '@type': 'Organization', name: siteConfig.name } },
+        item: { '@type': 'CreativeWork', name: tr(p.name, locale), description: tr(p.line, locale), url: `${baseUrl()}/${locale}${p.href}`, creator: provider() },
       })),
     },
   }

@@ -22,7 +22,7 @@ export default async function HubPage({ hub, locale }: { hub: HubId; locale: str
   const name = th('name')
   const faq = m.hubs.hub[hub].faq
   const choose = m.hubs.hub[hub].choose
-  const insights = HUB_INSIGHTS[hub].map((s) => getInsightBySlug(s)).filter((x) => !!x)
+  const insights = HUB_INSIGHTS[hub].map((s) => getInsightBySlug(s, locale)).filter((x) => !!x)
   const crumbs = [
     { name: tc('home'), path: '' },
     { name: tc('services'), path: '/solutions' },

@@ -11,8 +11,11 @@ import Situations from '@/src/components/sections/glossary/Situations'
 import { Closing, Crumbs, Faq, Hero, SideCta } from '@/src/components/sections/glossary/Shell'
 import { JsonLd, baseUrl, pageMeta } from '@/src/components/sections/glossary/seo'
 import { eyebrow, ghostBtn, h2, lift, primaryBtn } from '@/src/components/sections/glossary/ui'
+import { provider } from '@/src/lib/seo'
 
 type Props = { params: Promise<{ locale: string; slug: string }> }
+
+export const dynamicParams = false
 
 export function generateStaticParams() {
   return siteConfig.locales.flatMap((locale) => getAllComparisonSlugs().map((slug) => ({ locale, slug })))
@@ -32,6 +35,7 @@ export default async function ComparisonPage({ params }: Props) {
   const c = getComparison(slug)
   if (!c) notFound()
   const t = await getTranslations({ locale, namespace: 'comparePage' })
+  const tcl = await getTranslations({ locale, namespace: 'closing' })
   const tg = await getTranslations({ locale, namespace: 'glossaryPage' })
   const l = asLocale(locale)
   const copy = c.copy[l]
@@ -53,7 +57,7 @@ export default async function ComparisonPage({ params }: Props) {
         inLanguage: locale,
         dateModified: c.checked,
         author: { '@type': 'Person', name: 'Ray Rasouli' },
-        publisher: { '@type': 'Organization', name: 'Awesoon Technologies Inc.', url: baseUrl() },
+        publisher: provider(),
         about: [{ '@type': 'SoftwareApplication', name: c.a }, { '@type': 'SoftwareApplication', name: c.b }],
       },
       {
@@ -78,7 +82,7 @@ export default async function ComparisonPage({ params }: Props) {
         lede={copy.intro}
         actions={
           <>
-            <Link href={contact} className={primaryBtn}>{t('cta')}</Link>
+            <Link href={contact} className={primaryBtn}>{tcl('cta')}</Link>
             <AskButton className={ghostBtn}>{t('askHero')}</AskButton>
           </>
         }
@@ -187,7 +191,7 @@ export default async function ComparisonPage({ params }: Props) {
         <SideCta
           title={t('asideTitle')}
           body={t('asideBody')}
-          cta={t('cta')}
+          cta={tcl('cta')}
           note={t('ctaNote')}
           href={contact}
           tocLabel={t('onPage')}
@@ -199,7 +203,7 @@ export default async function ComparisonPage({ params }: Props) {
           ]}
         />
       </div>
-      <Closing title={t('closeTitle')} body={t('closeBody')} cta={t('cta')} note={t('ctaNote')} href={contact} />
+      <Closing title={t('closeTitle')} body={t('closeBody')} cta={tcl('cta')} note={t('ctaNote')} href={contact} />
     </div>
   )
 }

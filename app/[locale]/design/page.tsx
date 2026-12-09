@@ -9,21 +9,12 @@ import DesignKeepFaq from '@/src/components/design/DesignKeepFaq'
 import RelatedSpokes from '@/src/components/hubs/RelatedSpokes'
 import FounderBand from '@/src/components/sections/FounderBand'
 import ClosingBand from '@/src/components/sections/ClosingBand'
-import { siteConfig } from '@/src/config/site'
+import { baseUrl, pageMetadata, provider } from '@/src/lib/seo'
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
   const t = await getTranslations({ locale, namespace: 'designPage.meta' })
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL ?? siteConfig.url
-  return {
-    title: t('title'),
-    description: t('description'),
-    alternates: {
-      canonical: `${baseUrl}/${locale}/design`,
-      languages: Object.fromEntries(siteConfig.locales.map((l) => [l, `${baseUrl}/${l}/design`])),
-    },
-    openGraph: { title: t('title'), description: t('description'), type: 'website', url: `${baseUrl}/${locale}/design` },
-  }
+  return pageMetadata(locale, '/design', t('title'), t('description'))
 }
 
 export default async function DesignPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -31,7 +22,6 @@ export default async function DesignPage({ params }: { params: Promise<{ locale:
   setRequestLocale(locale)
   const t = await getTranslations({ locale, namespace: 'designPage' })
   const m = (await getMessages({ locale })) as unknown as { designPage: { faq: { items: { q: string; a: string }[] } } }
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL ?? siteConfig.url
   const services = ['brand', 'interface', 'system', 'art'] as const
 
   const jsonLd = [
@@ -41,9 +31,9 @@ export default async function DesignPage({ params }: { params: Promise<{ locale:
       name: t('meta.title'),
       description: t('meta.description'),
       serviceType: services.map((s) => t(`services.items.${s}.name`)),
-      url: `${baseUrl}/${locale}/design`,
+      url: `${baseUrl()}/${locale}/design`,
       areaServed: 'North America',
-      provider: { '@type': 'Organization', name: 'Awesoon Technologies Inc.', url: baseUrl, founder: { '@type': 'Person', name: 'Ray Rasouli' } },
+      provider: provider(),
       hasOfferCatalog: {
         '@type': 'OfferCatalog',
         name: t('services.title'),

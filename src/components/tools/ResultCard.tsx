@@ -22,6 +22,7 @@ function scriptedReply(text: string, priceWords: string[]): 'price' | 'reply' {
 export default function ResultCard({ tool, toolName, summary, shareUrl }: { tool: 'calc' | 'finder'; toolName: string; summary: string; shareUrl: string }) {
   const t = useTranslations('tools.result')
   const ta = useTranslations('tools.assistant')
+  const tcl = useTranslations('closing')
   const locale = useLocale()
   const uid = useId()
   const [copied, setCopied] = useState(false)
@@ -89,7 +90,7 @@ export default function ResultCard({ tool, toolName, summary, shareUrl }: { tool
           {t('ask')}
         </button>
         <Link href={`/${locale}/contact`} className={ghostBtn}>
-          {t('book')}
+          {tcl('cta')}
         </Link>
         <button type="button" onClick={share} className={ghostBtn}>
           {t('share')}
@@ -115,7 +116,7 @@ export default function ResultCard({ tool, toolName, summary, shareUrl }: { tool
                   <p className={m.bot ? 'text-[15px] leading-relaxed text-white' : 'rounded-[18px_18px_4px_18px] bg-white px-4 py-2.5 text-[15px] text-[#0A0A0A]'}>{m.text}</p>
                   {m.book && (
                     <Link href={`/${locale}/contact`} className={`${primaryBtn} mt-3`}>
-                      {t('book')}
+                      {tcl('cta')}
                     </Link>
                   )}
                 </div>

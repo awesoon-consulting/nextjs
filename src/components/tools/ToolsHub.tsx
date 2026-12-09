@@ -10,7 +10,7 @@ const FILTERS: ('all' | ToolHub)[] = ['all', 'automation', 'procurement', 'erpCr
 
 export default function ToolsHub({ previews }: { previews: Record<string, string> }) {
   const t = useTranslations('tools.hub')
-  const tr = useTranslations('tools.result')
+  const tcl = useTranslations('closing')
   const locale = useLocale()
   const [filter, setFilter] = useState<'all' | ToolHub>('all')
   const [help, setHelp] = useState(false)
@@ -91,7 +91,7 @@ export default function ToolsHub({ previews }: { previews: Record<string, string
           <div className="tl-rise mt-5 flex flex-wrap items-center gap-4 rounded-2xl bg-[#0F1D33] p-5" role="status">
             <p className="text-white">{t('helpOtherReply')}</p>
             <Link href={`/${locale}/contact`} className={primaryBtn}>
-              {tr('book')}
+              {tcl('cta')}
             </Link>
           </div>
         )}

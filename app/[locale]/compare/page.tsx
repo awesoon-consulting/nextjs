@@ -21,6 +21,7 @@ export default async function ComparePage({ params }: { params: Promise<{ locale
   const { locale } = await params
   setRequestLocale(locale)
   const t = await getTranslations({ locale, namespace: 'comparePage' })
+  const tcl = await getTranslations({ locale, namespace: 'closing' })
   const l = asLocale(locale)
   const contact = `/${locale}/contact`
   const url = `${baseUrl()}/${locale}${PATH}`
@@ -42,7 +43,7 @@ export default async function ComparePage({ params }: { params: Promise<{ locale
         lede={t('lede')}
         actions={
           <>
-            <Link href={contact} className={primaryBtn}>{t('cta')}</Link>
+            <Link href={contact} className={primaryBtn}>{tcl('cta')}</Link>
             <AskButton className={ghostBtn}>{t('askHero')}</AskButton>
           </>
         }
@@ -77,7 +78,7 @@ export default async function ComparePage({ params }: { params: Promise<{ locale
           </div>
         </div>
       </div>
-      <Closing title={t('closeTitle')} body={t('closeBody')} cta={t('cta')} note={t('ctaNote')} href={contact} />
+      <Closing title={t('closeTitle')} body={t('closeBody')} cta={tcl('cta')} note={t('ctaNote')} href={contact} />
     </div>
   )
 }

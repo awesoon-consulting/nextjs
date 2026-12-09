@@ -10,8 +10,11 @@ import { getLocalizedGames } from '@/src/data/games'
 import { getAllCaseStudies, getCaseStudy, projects, tr, workCopy as c } from '@/src/data/work'
 import FlowDiagram from '../_components/FlowDiagram'
 import { Assistant, MethodStrip, PrimaryCta, baseUrl } from '../_components/shared'
+import { pageMetadata, provider } from '@/src/lib/seo'
 
 type Params = Promise<{ locale: string; slug: string }>
+
+export const dynamicParams = false
 
 export function generateStaticParams() {
   return siteConfig.locales.flatMap((locale) => getAllCaseStudies().map((cs) => ({ locale, slug: cs.slug })))
@@ -23,16 +26,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   if (!cs) return {}
   const title = tr(cs.name, locale)
   const description = tr(cs.summary, locale)
-  return {
-    title,
-    description,
-    alternates: {
-      canonical: `${baseUrl}/${locale}/work/${slug}`,
-      languages: Object.fromEntries(siteConfig.locales.map((l) => [l, `${baseUrl}/${l}/work/${slug}`])),
-    },
-    openGraph: { title, description, type: 'article', url: `${baseUrl}/${locale}/work/${slug}`, images: ['/images/og-image.png'] },
-    twitter: { card: 'summary_large_image', title, description },
-  }
+  return pageMetadata(locale, `/work/${slug}`, title, description, { type: 'article' })
 }
 
 export default async function CaseStudyPage({ params }: { params: Params }) {
@@ -51,11 +45,11 @@ export default async function CaseStudyPage({ params }: { params: Params }) {
     name,
     headline: name,
     description: tr(cs.summary, locale),
-    url: `${baseUrl}/${locale}/work/${cs.slug}`,
+    url: `${baseUrl()}/${locale}/work/${cs.slug}`,
     inLanguage: locale,
     keywords: cs.stack.join(', '),
-    creator: { '@type': 'Organization', name: siteConfig.name, url: baseUrl, founder: { '@type': 'Person', name: 'Ray Rasouli' } },
-    ...(games.length ? { hasPart: games.map((g) => ({ '@type': 'VideoGame', name: g.name, url: `${baseUrl}/${locale}/games/${g.slug}` })) } : {}),
+    creator: provider(),
+    ...(games.length ? { hasPart: games.map((g) => ({ '@type': 'VideoGame', name: g.name, url: `${baseUrl()}/${locale}/games/${g.slug}` })) } : {}),
   }
 
   return (

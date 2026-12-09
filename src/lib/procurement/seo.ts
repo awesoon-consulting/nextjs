@@ -1,20 +1,11 @@
 import type { Metadata } from 'next'
-import { siteConfig } from '@/src/config/site'
+import { baseUrl, pageMetadata, provider } from '@/src/lib/seo'
 import type { Source } from './data'
 
-export const baseUrl = () => process.env.NEXT_PUBLIC_SITE_URL ?? siteConfig.url
+export { baseUrl }
 
 export function pageMeta(locale: string, path: string, title: string, description: string, indexable: boolean): Metadata {
-  return {
-    title,
-    description,
-    alternates: {
-      canonical: `/${locale}${path}`,
-      languages: { en: `/en${path}`, fr: `/fr${path}`, es: `/es${path}`, 'x-default': `/en${path}` },
-    },
-    robots: indexable ? { index: true, follow: true } : { index: false, follow: true },
-    openGraph: { type: 'website', title, description, url: `/${locale}${path}`, siteName: siteConfig.name, locale },
-  }
+  return pageMetadata(locale, path, title, description, { index: indexable })
 }
 
 export function breadcrumbLd(items: { name: string; path: string }[]) {
@@ -32,7 +23,7 @@ export function datasetLd(opts: { name: string; description: string; path: strin
     description: opts.description,
     url: `${baseUrl()}${opts.path}`,
     isAccessibleForFree: true,
-    creator: { '@type': 'Organization', name: 'Awesoon Technologies Inc.', url: baseUrl(), founder: { '@type': 'Person', name: 'Ray Rasouli' } },
+    creator: provider(),
     license: opts.sources[0]?.licenceUrl,
     isBasedOn: opts.sources.map((s) => ({ '@type': 'Dataset', name: s.name, url: s.url, license: s.licenceUrl, creditText: s.attribution })),
     spatialCoverage: opts.countries.map((c) => ({ '@type': 'Country', name: c })),

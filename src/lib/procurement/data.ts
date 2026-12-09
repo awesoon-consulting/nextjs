@@ -7,6 +7,7 @@ import { ukContractsFinder } from '@/src/lib/ingest/connectors/uk-contracts-find
 import { ukFindATender } from '@/src/lib/ingest/connectors/uk-find-a-tender'
 import { usaspending } from '@/src/lib/ingest/connectors/usaspending'
 import { BID_CATEGORIES } from '@/src/data/public-sector'
+import { cleanTitle, displayName } from './format'
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
@@ -137,8 +138,8 @@ const LAST12 = sql`awarded > now() - interval '12 months' and awarded <= now()`
 
 function mapTender(c: CountrySlug, r: any): Tender {
   return {
-    title: r.title,
-    buyer: r.buyer,
+    title: cleanTitle(r.title),
+    buyer: r.buyer && displayName(r.buyer),
     buyerSlug: r.buyer ? buyerSlug(c, r.buyer) : null,
     value: Number(r.value) > 0 ? Number(r.value) : null,
     currency: r.currency,
@@ -151,8 +152,8 @@ function mapTender(c: CountrySlug, r: any): Tender {
 
 function mapAward(c: CountrySlug, r: any): Award {
   return {
-    title: r.title,
-    buyer: r.buyer,
+    title: cleanTitle(r.title),
+    buyer: r.buyer && displayName(r.buyer),
     buyerSlug: r.buyer ? buyerSlug(c, r.buyer) : null,
     supplier: r.supplier,
     value: Number(r.value) > 0 ? Number(r.value) : null,
@@ -245,7 +246,7 @@ export const getCategoryData = cache((c: CountrySlug, category: string) =>
       median: num(agg.median),
       total: num(agg.total),
       months: months.map((m) => ({ month: m.month, count: m.count, value: Number(m.value) })),
-      topBuyers: top.map((b) => ({ name: b.buyer, slug: buyerSlug(c, b.buyer), awards: b.n, total: Number(b.total) })),
+      topBuyers: top.map((b) => ({ name: displayName(b.buyer), slug: buyerSlug(c, b.buyer), awards: b.n, total: Number(b.total) })),
       sources: await sourcesFor(db, COUNTRY_SOURCES[c]),
       indexable: tenders.length >= GATES.categoryOpen || agg.n >= GATES.categoryAwards12,
     } satisfies CategoryData
@@ -299,7 +300,7 @@ export const getBuyerData = cache((slug: string) =>
     const open = await rows(db, sql`select * from tenders where ${where} and ${OPEN} order by closes asc limit 20`)
     return {
       missing: false as const,
-      name,
+      name: displayName(name),
       country: c,
       awards: agg.n,
       awards12: agg.n12,

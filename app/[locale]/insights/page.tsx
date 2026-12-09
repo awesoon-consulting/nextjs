@@ -1,7 +1,8 @@
 import type { Metadata } from 'next'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import InsightGrid from '@/src/components/sections/InsightGrid'
-import CTABlock from '@/src/components/sections/CTABlock'
+import ClosingBand from '@/src/components/sections/ClosingBand'
+import { pageMetadata } from '@/src/lib/seo'
 
 export async function generateMetadata({
   params,
@@ -11,10 +12,7 @@ export async function generateMetadata({
   const { locale } = await params
   const t = await getTranslations({ locale, namespace: 'insights' })
 
-  return {
-    title: t('title'),
-    description: t('subtitle'),
-  }
+  return pageMetadata(locale, '/insights', t('title'), t('subtitle'))
 }
 
 export default async function InsightsPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -25,7 +23,7 @@ export default async function InsightsPage({ params }: { params: Promise<{ local
     <>
       <div className="pt-16">
         <InsightGrid />
-        <CTABlock />
+        <ClosingBand />
       </div>
     </>
   )

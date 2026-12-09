@@ -1,7 +1,9 @@
 import type { Metadata } from 'next'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import TeamGrid from '@/src/components/sections/TeamGrid'
-import CTABlock from '@/src/components/sections/CTABlock'
+import ClosingBand from '@/src/components/sections/ClosingBand'
+import { siteConfig } from '@/src/config/site'
+import { pageMetadata } from '@/src/lib/seo'
 import AnimateIn from '@/src/components/ui/AnimateIn'
 
 export async function generateMetadata({
@@ -12,10 +14,7 @@ export async function generateMetadata({
   const { locale } = await params
   const t = await getTranslations({ locale, namespace: 'about' })
 
-  return {
-    title: t('title'),
-    description: t('hero.subtext'),
-  }
+  return pageMetadata(locale, '/about', t('title'), t('description'))
 }
 
 export default async function AboutPage({
@@ -28,10 +27,18 @@ export default async function AboutPage({
   const t = await getTranslations({ locale, namespace: 'about' })
 
   const values = [0, 1, 2, 3] as const
+  const facts: [string, string][] = [
+    [t('facts.legalName'), 'Awesoon Technologies Inc.'],
+    [t('facts.registration'), t('facts.registrationValue')],
+    [t('facts.address'), siteConfig.contact.address],
+    [t('facts.serves'), t('facts.servesValue')],
+    [t('facts.reply'), t('facts.replyValue')],
+    [t('facts.start'), t('facts.startValue')],
+    [t('facts.independent'), t('facts.independentValue')],
+  ]
 
   return (
     <>
-      {/* Hero */}
       <section className="border-b border-neutral-200 bg-white pt-32 pb-20 dark:border-white/10 dark:bg-primary">
         <AnimateIn variant="slide-up" threshold={0.08}>
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
@@ -45,7 +52,6 @@ export default async function AboutPage({
         </AnimateIn>
       </section>
 
-      {/* Mission */}
       <section className="py-20 bg-surface">
         <AnimateIn variant="slide-up" threshold={0.08}>
           <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
@@ -57,7 +63,6 @@ export default async function AboutPage({
         </AnimateIn>
       </section>
 
-      {/* Values */}
       <section className="py-20 bg-neutral-50 dark:bg-secondary/30" aria-labelledby="values-heading">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <AnimateIn variant="slide-up" threshold={0.08}>
@@ -85,11 +90,25 @@ export default async function AboutPage({
         </div>
       </section>
 
-      {/* Team */}
       <TeamGrid />
 
-      {/* CTA */}
-      <CTABlock />
+      <section className="py-20 bg-surface" aria-labelledby="facts-heading">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 id="facts-heading" className="font-heading font-bold text-3xl text-text-primary mb-8">
+            {t('facts.title')}
+          </h2>
+          <dl className="divide-y divide-neutral-200 border-y border-neutral-200 dark:divide-white/10 dark:border-white/10">
+            {facts.map(([k, v]) => (
+              <div key={k} className="grid gap-1 py-4 sm:grid-cols-[180px_1fr] sm:gap-6">
+                <dt className="text-sm font-semibold text-text-muted dark:text-neutral-400">{k}</dt>
+                <dd className="text-base text-text-primary">{v}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      <ClosingBand />
     </>
   )
 }

@@ -5,6 +5,7 @@ import { RECENT_DAYS, getCalendar } from '@/src/lib/cost-platform/calendar'
 import { baseUrl, formatDate } from '@/src/lib/cost-platform/shared'
 import CalendarView from '@/src/components/cost-platform/CalendarView'
 import { CtaBand, DataSoon, Hero, JsonLd, Prose, breadcrumbLd, linkCls } from '@/src/components/cost-platform/ui'
+import { pageMetadata, provider } from '@/src/lib/seo'
 
 export const revalidate = 86400
 
@@ -14,19 +15,14 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params
   const t = await getTranslations({ locale, namespace: 'costPlatform.calendar' })
   const cal = await getCalendar()
-  return {
-    title: t('metaTitle'),
-    description: t('metaDescription'),
-    robots: cal && cal.recent.length + cal.upcoming.length > 0 ? undefined : { index: false, follow: true },
-    alternates: { canonical: `/${locale}${PATH}`, languages: { en: `/en${PATH}`, fr: `/fr${PATH}`, es: `/es${PATH}`, 'x-default': `/en${PATH}` } },
-    openGraph: { type: 'website', title: t('metaTitle'), description: t('metaDescription'), url: `/${locale}${PATH}`, siteName: siteConfig.name, locale },
-  }
+  return pageMetadata(locale, PATH, t('metaTitle'), t('metaDescription'), { index: !!cal && cal.recent.length + cal.upcoming.length > 0 })
 }
 
 export default async function ApiCalendarPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
   setRequestLocale(locale)
   const t = await getTranslations({ locale, namespace: 'costPlatform' })
+  const tcl = await getTranslations({ locale, namespace: 'closing' })
   const cal = await getCalendar()
   const base = baseUrl()
   const crumbs = [
@@ -48,7 +44,7 @@ export default async function ApiCalendarPage({ params }: { params: Promise<{ lo
               url: `${base}/${locale}${PATH}`,
               isAccessibleForFree: true,
               creator: cal.sources.map((s) => ({ '@type': 'Organization', name: s.name, url: s.url })),
-              publisher: { '@type': 'Organization', name: 'Awesoon Technologies Inc.', founder: { '@type': 'Person', name: 'Ray Rasouli' } },
+              publisher: provider(),
               ...(latest ? { dateModified: latest } : {}),
             },
           ]
@@ -69,7 +65,7 @@ export default async function ApiCalendarPage({ params }: { params: Promise<{ lo
       </Hero>
 
       {!cal ? (
-        <DataSoon title={t('common.soonTitle')} text={t('common.soonText')} cta={t('common.bookCall')} href={`/${locale}/contact`} />
+        <DataSoon title={t('common.soonTitle')} text={t('common.soonText')} cta={tcl('cta')} href={`/${locale}/contact`} />
       ) : (
         <CalendarView locale={locale} upcoming={cal.upcoming} recent={cal.recent} vendors={cal.vendors} days={RECENT_DAYS} email={siteConfig.contact.email} />
       )}
@@ -100,7 +96,7 @@ export default async function ApiCalendarPage({ params }: { params: Promise<{ lo
         </div>
       </section>
 
-      <CtaBand title={t('integration.ctaTitle')} text={t('integration.ctaText')} cta={t('common.bookCall')} href={`/${locale}/contact`} note={t('common.founderLine')} />
+      <CtaBand title={t('integration.ctaTitle')} text={t('integration.ctaText')} cta={tcl('cta')} href={`/${locale}/contact`} note={t('common.founderLine')} />
     </div>
   )
 }

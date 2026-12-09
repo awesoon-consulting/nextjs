@@ -6,7 +6,7 @@ import { computeCost, WAGES } from '@/src/lib/tools/cost'
 import { buildSearcher, type CodeIndex } from '@/src/lib/tools/codeSearch'
 import codes from '@/src/data/procurement-codes.json'
 import { TOOLS } from '@/src/data/tools'
-import { siteConfig } from '@/src/config/site'
+import { provider } from '@/src/lib/seo'
 
 type Msgs = { tools: { hub: { faq: { q: string; a: string }[] } } }
 
@@ -31,8 +31,8 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
     '@context': 'https://schema.org',
     '@type': 'ItemList',
     name: t('meta.title'),
-    itemListElement: TOOLS.filter((x) => x.path).map((x, i) => ({ '@type': 'ListItem', position: i + 1, url: `${baseUrl}/${locale}${x.path}`, name: t(`tools.${x.id}.name`) })),
-    publisher: { '@type': 'Organization', name: siteConfig.name, founder: { '@type': 'Person', name: 'Ray Rasouli' } },
+    itemListElement: TOOLS.filter((x) => x.path).map((x, i) => ({ '@type': 'ListItem', position: i + 1, url: `${baseUrl()}/${locale}${x.path}`, name: t(`tools.${x.id}.name`) })),
+    publisher: provider(),
   }
   return (
     <>

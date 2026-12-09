@@ -1,10 +1,4 @@
-/**
- * @file     platforms.ts
- * @layer    src > data
- * @readme   ./README.md
- * @purpose  Platform/vendor metadata for each solution page. Drives the PlatformStack component.
- * @depends  none
- */
+import { platformFitTranslations } from './platforms-i18n'
 
 export interface Platform {
   name: string
@@ -507,12 +501,17 @@ export const supportPlatforms: Record<string, Platform[]> = {
   ],
 }
 
-export function getPlatformsForSolution(slug: string): Platform[] {
-  return solutionPlatforms[slug] ?? []
+function localize(list: Platform[], locale: string): Platform[] {
+  if (locale !== 'fr' && locale !== 'es') return list
+  return list.map((p) => ({ ...p, fit: platformFitTranslations[locale][p.fit] ?? p.fit }))
 }
 
-export function getPlatformsForSupport(slug: string): Platform[] {
-  return supportPlatforms[slug] ?? []
+export function getPlatformsForSolution(slug: string, locale = 'en'): Platform[] {
+  return localize(solutionPlatforms[slug] ?? [], locale)
+}
+
+export function getPlatformsForSupport(slug: string, locale = 'en'): Platform[] {
+  return localize(supportPlatforms[slug] ?? [], locale)
 }
 
 /**

@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { useTranslations, useLocale } from 'next-intl'
-import { insights } from '@/src/data/insights'
+import { getInsights } from '@/src/data/insights'
 import Card from '@/src/components/ui/Card'
 import Badge from '@/src/components/ui/Badge'
 import AnimateIn from '@/src/components/ui/AnimateIn'
@@ -15,7 +15,8 @@ export default function InsightGrid({ limit }: InsightGridProps) {
   const tEyebrow = useTranslations('eyebrow')
   const locale = useLocale()
 
-  const posts = limit ? insights.slice(0, limit) : insights
+  const all = getInsights(locale)
+  const posts = limit ? all.slice(0, limit) : all
 
   if (posts.length === 0) {
     return (
@@ -35,12 +36,12 @@ export default function InsightGrid({ limit }: InsightGridProps) {
             <p className="mb-3 text-xs font-semibold uppercase tracking-[0.28em] text-text-muted dark:text-white/60">
               {tEyebrow('editorial')}
             </p>
-            <h2
+            <h1
               id="insights-title"
               className="font-heading font-bold text-4xl sm:text-5xl text-text-primary mb-4"
             >
               {t('title')}
-            </h2>
+            </h1>
             <p className="text-lg text-text-secondary max-w-2xl mx-auto">{t('subtitle')}</p>
           </div>
         </AnimateIn>
@@ -68,16 +69,12 @@ export default function InsightGrid({ limit }: InsightGridProps) {
                   </h3>
                   <p className="text-sm text-text-secondary leading-relaxed flex-1">{post.excerpt}</p>
                   <div className="mt-4 flex items-center justify-between">
-                    <time
-                      dateTime={post.publishedAt}
-                      className="text-xs text-text-muted"
-                    >
-                      {new Date(post.publishedAt).toLocaleDateString(locale, {
-                        year: 'numeric',
-                        month: 'long',
-                        day: 'numeric',
-                      })}
-                    </time>
+                    <span className="text-xs text-text-muted">
+                      {t('updated')}{' '}
+                      <time dateTime={post.updatedAt}>
+                        {new Date(post.updatedAt).toLocaleDateString(locale, { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })}
+                      </time>
+                    </span>
                     <span className="text-sm font-medium text-accent flex items-center group-hover:gap-1 transition-all dark:text-neutral-200">
                       {t('readMore')}
                       <svg

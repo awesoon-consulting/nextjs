@@ -1,8 +1,11 @@
 export type AssistantReplyKind = 'text' | 'brief' | 'book'
 
+export type AssistantTopic = 'orders' | 'spreadsheets' | 'government' | 'generic'
+
 export interface AssistantReply {
   messageKey: string
   prefixKey?: string
+  topic?: AssistantTopic
   kind: AssistantReplyKind
 }
 
@@ -18,14 +21,15 @@ export async function getAssistantReply(text: string, turn: number, keywords: As
   if (turn === 0) {
     const t = text.toLowerCase()
     const hit = (list: string[]) => list.some((k) => k && t.includes(k))
-    const prefixKey = hit(keywords.orders)
-      ? 'openOrders'
+    const topic: AssistantTopic = hit(keywords.orders)
+      ? 'orders'
       : hit(keywords.spreadsheets)
-        ? 'openSpreadsheets'
+        ? 'spreadsheets'
         : hit(keywords.government)
-          ? 'openGovernment'
-          : 'openGeneric'
-    return { prefixKey, messageKey: 'followUp', kind: 'text' }
+          ? 'government'
+          : 'generic'
+    const prefixKey = `open${topic[0].toUpperCase()}${topic.slice(1)}`
+    return { prefixKey, topic, messageKey: 'followUp', kind: 'text' }
   }
   if (turn === 1) return { messageKey: 'briefIntro', kind: 'brief' }
   return { messageKey: 'handOff', kind: 'book' }

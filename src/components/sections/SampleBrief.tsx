@@ -41,8 +41,8 @@ export default function SampleBrief() {
                     <li key={n} className="flex gap-3 rounded-2xl bg-neutral-100 p-4 dark:bg-white/[0.04]">
                       <span className="font-heading text-sm font-semibold text-accent dark:text-[#00AEEF]">0{n}</span>
                       <span>
-                        <span className="block font-heading text-sm font-semibold text-text-primary dark:text-white">{a(`brief${n}Title`)}</span>
-                        <span className="block text-sm text-text-secondary dark:text-neutral-300">{a(`brief${n}Text`)}</span>
+                        <span className="block font-heading text-sm font-semibold text-text-primary dark:text-white">{a(`brief.orders.${n}.title`)}</span>
+                        <span className="block text-sm text-text-secondary dark:text-neutral-300">{a(`brief.orders.${n}.text`)}</span>
                       </span>
                     </li>
                   ))}

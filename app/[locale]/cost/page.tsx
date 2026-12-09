@@ -1,11 +1,11 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
-import { siteConfig } from '@/src/config/site'
 import { getCostIndex } from '@/src/lib/cost-platform/cost'
 import { COUNTRIES } from '@/src/lib/cost-platform/regions'
 import { baseUrl, getSourceInfo } from '@/src/lib/cost-platform/shared'
 import { CtaBand, DataSoon, Hero, JsonLd, Prose, breadcrumbLd, card } from '@/src/components/cost-platform/ui'
+import { pageMetadata, provider } from '@/src/lib/seo'
 
 export const revalidate = 86400
 
@@ -16,19 +16,14 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const t = await getTranslations({ locale, namespace: 'costPlatform.costIndex' })
   const groups = await getCostIndex()
   const any = groups?.some((g) => g.regions.some((r) => r.indexable))
-  return {
-    title: t('metaTitle'),
-    description: t('metaDescription'),
-    robots: any ? undefined : { index: false, follow: true },
-    alternates: { canonical: `/${locale}${PATH}`, languages: { en: `/en${PATH}`, fr: `/fr${PATH}`, es: `/es${PATH}`, 'x-default': `/en${PATH}` } },
-    openGraph: { type: 'website', title: t('metaTitle'), description: t('metaDescription'), url: `/${locale}${PATH}`, siteName: siteConfig.name, locale },
-  }
+  return pageMetadata(locale, PATH, t('metaTitle'), t('metaDescription'), { index: !!any })
 }
 
 export default async function CostIndexPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
   setRequestLocale(locale)
   const t = await getTranslations({ locale, namespace: 'costPlatform' })
+  const tcl = await getTranslations({ locale, namespace: 'closing' })
   const groups = await getCostIndex()
   const base = baseUrl()
   const crumbs = [
@@ -50,7 +45,7 @@ export default async function CostIndexPage({ params }: { params: Promise<{ loca
               description: t('costIndex.metaDescription'),
               url: `${base}/${locale}${PATH}`,
               isAccessibleForFree: true,
-              publisher: { '@type': 'Organization', name: 'Awesoon Technologies Inc.', founder: { '@type': 'Person', name: 'Ray Rasouli' } },
+              publisher: provider(),
               creator: sources.map((s) => ({ '@type': 'Organization', name: s!.name, url: s!.url })),
               spatialCoverage: groups.map((g) => ({ '@type': 'Country', name: t(`costIndex.countries.${g.slug}`) })),
             },
@@ -68,7 +63,7 @@ export default async function CostIndexPage({ params }: { params: Promise<{ loca
       </Hero>
 
       {!groups ? (
-        <DataSoon title={t('common.soonTitle')} text={t('common.soonText')} cta={t('common.bookCall')} href={`/${locale}/contact`} />
+        <DataSoon title={t('common.soonTitle')} text={t('common.soonText')} cta={tcl('cta')} href={`/${locale}/contact`} />
       ) : (
         <section className="mx-auto max-w-7xl space-y-14 px-4 pb-16 sm:px-6 lg:px-8">
           {groups.map((g) => (
@@ -104,7 +99,7 @@ export default async function CostIndexPage({ params }: { params: Promise<{ loca
         </div>
       </section>
 
-      <CtaBand title={t('cost.ctaTitle')} text={t('cost.ctaText')} cta={t('common.bookCall')} href={`/${locale}/contact`} note={t('common.founderLine')} />
+      <CtaBand title={t('cost.ctaTitle')} text={t('cost.ctaText')} cta={tcl('cta')} href={`/${locale}/contact`} note={t('common.founderLine')} />
     </div>
   )
 }

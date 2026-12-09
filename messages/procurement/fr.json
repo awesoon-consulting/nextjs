@@ -68,7 +68,6 @@
     "summary": "{open} appels d'offres ouverts et {awards} adjudications au cours des 12 derniers mois {countryIn}.",
     "summaryMedian": "L'adjudication médiane était de {median}.",
     "summaryNone": "Aucune adjudication avec une valeur indiquée n'a été enregistrée au cours des 12 derniers mois.",
-    "ctaCall": "Réserver un appel de 30 minutes",
     "ctaDigest": "Recevoir le résumé hebdomadaire",
     "kOpen": "Appels d'offres ouverts",
     "kSoon": "Fermeture dans 7 jours",
@@ -124,7 +123,7 @@
       ],
       [
         "Awesoon peut-elle soumissionner ou s'associer pour ces appels d'offres?",
-        "Oui, lorsque le travail correspond à ce que nous livrons. Ray Rasouli examine lui-même chaque avis. Réservez un appel ou envoyez-nous la référence de l'avis par courriel."
+        "Oui, lorsque le travail correspond à ce que nous livrons. Ray Rasouli examine lui-même chaque avis. Demandez un appel ou envoyez-nous la référence de l'avis par courriel."
       ]
     ],
     "framingTitle": "À propos de cette page",
@@ -139,6 +138,7 @@
     "metaDescription": "Ce que {buyer} achète en TI, PGI, GRC, bases de données, conception et publicité, à quelle fréquence et pour quelle valeur. À partir des données ouvertes officielles.",
     "eyebrow": "Profil de l'acheteur, {country}",
     "summary": "{awards} adjudications enregistrées dans les catégories d'Awesoon, dont {awards12} au cours des 12 derniers mois.",
+    "summaryOne": "1 adjudication enregistrée dans les catégories d'Awesoon, dont {awards12} au cours des 12 derniers mois.",
     "kAwards": "Adjudications enregistrées",
     "kAwards12": "Adjudications, 12 mois",
     "kMedian": "Valeur médiane des adjudications",

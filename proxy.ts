@@ -6,6 +6,7 @@ const intlMiddleware = createMiddleware({
   locales: siteConfig.locales,
   defaultLocale: siteConfig.defaultLocale,
   localePrefix: 'always',
+  alternateLinks: false,
 })
 
 export default function proxy(request: NextRequest) {
@@ -38,5 +39,6 @@ export default function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/((?!api|_next|play|videos|images|fonts|llms|favicon.ico|favicon.png|icon.png|apple-icon.png|robots.txt|sitemap.xml|ads.txt|app-ads.txt|games/[a-z-]+/play|games/_shared).*)'],
+  // A path with a file extension is a file in public/ (PDFs, images, txt) and never gets a locale prefix.
+  matcher: ['/((?!api|_next|play|videos|images|fonts|capability-statement|games/[a-z-]+/play|games/_shared|.*\\..*).*)'],
 }

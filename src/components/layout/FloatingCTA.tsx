@@ -9,7 +9,7 @@ const HIDE_WHEN_VISIBLE = ['#assistant-input', '#design-input', '#token-demo', '
 
 export default function FloatingCTA() {
   const locale = useLocale()
-  const t = useTranslations('floatingCta')
+  const t = useTranslations('closing')
   const pathname = usePathname()
   const [scrolled, setScrolled] = useState(false)
   const [blocked, setBlocked] = useState(0)
@@ -50,7 +50,7 @@ export default function FloatingCTA() {
         tabIndex={visible ? 0 : -1}
         className="inline-flex h-12 items-center gap-2 rounded-full bg-white px-6 text-sm font-semibold whitespace-nowrap text-[#0A0A0A] shadow-[0_12px_32px_-12px_rgba(0,0,0,0.6)] transition-colors hover:bg-[#E5E5E5]"
       >
-        {t('pill')} <span aria-hidden="true">→</span>
+        {t('cta')} <span aria-hidden="true">→</span>
       </Link>
     </div>
   )

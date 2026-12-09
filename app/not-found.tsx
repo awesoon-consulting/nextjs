@@ -32,7 +32,7 @@ export default function NotFound() {
               </div>
 
               <h1 className="mb-4 font-heading text-4xl font-bold text-text-primary dark:text-text-inverse sm:text-5xl">
-                Page Not Found
+                Page not found
               </h1>
               <p className="mb-8 text-lg text-text-secondary dark:text-neutral-400">
                 We couldn&apos;t find that page. It may have been moved, or the URL might be
@@ -44,13 +44,13 @@ export default function NotFound() {
                   href="/en"
                   className="inline-flex items-center justify-center rounded-full bg-primary px-6 py-3 font-semibold text-text-inverse transition-colors hover:bg-secondary focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:bg-white dark:text-[#0A0A0A] dark:hover:bg-[#E5E5E5] dark:focus-visible:ring-offset-primary"
                 >
-                  Go to Homepage
+                  Go to the homepage
                 </Link>
                 <Link
                   href="/en/contact"
                   className="inline-flex items-center justify-center rounded-full border-2 border-accent dark:border-white/20 dark:text-white px-6 py-3 font-semibold text-accent transition-colors dark:hover:bg-white/[0.08] dark:hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-primary"
                 >
-                  Contact Us
+                  Contact us
                 </Link>
               </div>
             </div>

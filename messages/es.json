@@ -7,7 +7,6 @@
     "support": "Soporte",
     "insights": "Perspectivas",
     "about": "Nosotros",
-    "cta": "Hablemos",
     "openMenu": "Abrir menú de navegación",
     "closeMenu": "Cerrar menú de navegación",
     "megaMenu": {
@@ -26,9 +25,8 @@
     "services": "Servicios",
     "work": "Proyectos",
     "publicSector": "Sector público",
-    "bookCall": "Reservar una llamada",
     "contact": "Contacto",
-    "allSolutions": "Todas las soluciones",
+    "allSolutions": "Todos los servicios",
     "supportHeading": "Soporte",
     "free": "Gratis",
     "notSure": "¿No sabe por dónde empezar?",
@@ -38,25 +36,14 @@
     "mobileNav": "Navegación móvil",
     "language": "Idioma",
     "healthCheckTitle": "Revisión gratuita de sus sistemas",
-    "healthCheckText": "Una lista clara de qué falla, cuánto cuesta y qué arreglar primero.",
-    "healthCheckCta": "Reservar llamada de 30 min"
+    "healthCheckText": "Una lista clara de qué falla, cuánto cuesta y qué arreglar primero."
   },
   "hero": {
-    "headline": "Tus operaciones superaron tus herramientas. Nosotros lo arreglamos.",
-    "headline1": "Tus operaciones superaron",
-    "headlineAccent": "tus herramientas.",
+    "headline": "Sus operaciones superaron sus herramientas. Nosotros lo arreglamos.",
+    "headline1": "Sus operaciones superaron",
+    "headlineAccent": "sus herramientas.",
     "headline2": "Nosotros lo arreglamos.",
-    "subtext": "Trabajamos con equipos en crecimiento para arreglar sistemas rotos y construir los que realmente funcionan; prácticos, independientes y diseñados para el uso real, para que tu equipo pueda enfocarse en lo que mejor sabe hacer.",
-    "primaryCta": "Hablemos",
-    "secondaryCta": "Ver cómo trabajamos",
-    "trustBadge": "Elegido por líderes operacionales en Norteamérica",
-    "trustSignals": {
-      "auditTurnaround": "Tiempo promedio del diagnóstico",
-      "seniorDelivery": "Entrega por operador senior"
-    },
-    "teamLabels": {
-      "rayTitle": "Ingeniero de Software & Soluciones"
-    }
+    "subtext": "Trabajamos con equipos en crecimiento para arreglar sistemas rotos y construir los que realmente funcionan; prácticos, independientes y diseñados para el uso real, para que su equipo pueda enfocarse en lo que mejor sabe hacer."
   },
   "whoWeHelp": {
     "title": "A quién ayudamos",
@@ -64,7 +51,7 @@
     "industries": {
       "manufacturing": {
         "title": "Manufactura",
-        "description": "Producción, inventario y finanzas no están alineados; y estás atascado uniendo sistemas solo para mantener las cosas en marcha."
+        "description": "Producción, inventario y finanzas no están alineados; y usted está atascado uniendo sistemas solo para mantener las cosas en marcha."
       },
       "distribution": {
         "title": "Distribución y logística",
@@ -72,33 +59,33 @@
       },
       "industrial": {
         "title": "Servicios industriales",
-        "description": "Los equipos de campo operan con hojas de cálculo y herramientas desconectadas; y eso empieza a fallar a medida que escalas."
+        "description": "Los equipos de campo operan con hojas de cálculo y herramientas desconectadas; y eso empieza a fallar a medida que usted escala."
       },
       "other": {
         "title": "Otras operaciones en crecimiento",
-        "description": "Cualquier empresa en crecimiento donde los sistemas no han seguido el ritmo; y tu equipo compensa con trabajo manual, soluciones provisionales o contrataciones adicionales."
+        "description": "Cualquier empresa en crecimiento donde los sistemas no han seguido el ritmo; y su equipo compensa con trabajo manual, soluciones provisionales o contrataciones adicionales."
       }
     }
   },
   "differentiators": {
     "title": "Por qué nosotros",
-    "subtitle": "No somos una firma de consultoría grande. Somos operadores que hemos vivido el problema.",
+    "subtitle": "No es una gran firma de consultoría. Un dueño que mapea cómo trabaja usted y construye la solución él mismo.",
     "items": [
       {
-        "title": "Trabaja con operadores, no con consultores",
-        "description": "Hemos sido responsables de cómo funciona realmente el negocio; sistemas, flujos de trabajo y operaciones diarias. Por eso construimos sistemas que realmente funcionan en el mundo real."
+        "title": "Trabaje con la persona que lo construye",
+        "description": "La persona que mapea su proceso es la que construye el sistema, así que nada se pierde en un traspaso."
       },
       {
         "title": "Independientes por diseño",
-        "description": "La tecnología debe servir a tus operaciones, no al revés. No estamos atados a proveedores ni plataformas; cada recomendación se basa en tu negocio, no en la agenda de otro."
+        "description": "La tecnología debe servir a sus operaciones, no al revés. No estamos atados a proveedores ni plataformas; cada recomendación se basa en su negocio, no en la agenda de otro."
       },
       {
-        "title": "Quita la carga a tu equipo",
-        "description": "Tu equipo no debería tener que convertirse en expertos en sistemas solo para mantener las cosas funcionando. Nosotros nos encargamos del trabajo pesado para que puedan enfocarse en el negocio."
+        "title": "Quite la carga a su equipo",
+        "description": "Su equipo no debería tener que convertirse en expertos en sistemas solo para mantener las cosas funcionando. Nosotros nos encargamos del trabajo pesado para que puedan enfocarse en el negocio."
       },
       {
         "title": "Liderado por el fundador, de principio a fin",
-        "description": "Trabajas directamente con el fundador de principio a fin; sin traspasos. Mantenemos nuestra lista de clientes pequeña para darte atención enfocada, decisiones más rápidas y responsabilidad real."
+        "description": "Usted trabaja directamente con el fundador de principio a fin; sin traspasos. Mantenemos nuestra lista de clientes pequeña para darle atención enfocada, decisiones más rápidas y responsabilidad real."
       }
     ]
   },
@@ -107,34 +94,34 @@
     "freeNoCommitment": "Gratis, sin compromiso",
     "deliveredHealthCheck": "Entregado en 2 días hábiles",
     "ctaNudge": "Sin presentación. Sin compromisos. Solo claridad.",
-    "ctaButton": "Empieza con un diagnóstico gratuito",
-    "subtitle": "Cuatro pasos. Empieza donde quieras. Te encontramos donde estés y te llevamos tan lejos como necesites.",
+    "ctaButton": "Empiece con un diagnóstico gratuito",
+    "subtitle": "Cuatro pasos. Empiece donde quiera. Lo encontramos donde esté y lo llevamos tan lejos como necesite.",
     "steps": [
       {
         "number": "01",
         "title": "Diagnóstico de sistemas",
-        "description": "Entendemos rápidamente cómo trabaja tu equipo, las herramientas que usas y dónde fallan las cosas. Te vas con problemas claros, oportunidades de ahorro y un plan de acción."
+        "description": "Entendemos rápidamente cómo trabaja su equipo, las herramientas que usa y dónde fallan las cosas. Usted se va con problemas claros, oportunidades de ahorro y un plan de acción."
       },
       {
         "number": "02",
         "title": "Diseño de solución",
-        "description": "Trabajamos contigo para traducir lo que encontramos en un plan claro; definir requisitos, seleccionar las herramientas correctas, trabajar con las empresas de software y trazar el camino hacia la implementación."
+        "description": "Trabajamos con usted para traducir lo que encontramos en un plan claro; definir requisitos, seleccionar las herramientas correctas, trabajar con las empresas de software y trazar el camino hacia la implementación."
       },
       {
         "number": "03",
         "title": "Implementación",
-        "description": "Trabajamos contigo para hacer realidad el plan; manejando tanto o tan poco como necesites, desde la configuración del sistema hasta integraciones y gestión del proyecto."
+        "description": "Trabajamos con usted para hacer realidad el plan; manejando tanto o tan poco como necesite, desde la configuración del sistema hasta integraciones y gestión del proyecto."
       },
       {
         "number": "04",
         "title": "Soporte y optimización",
-        "description": "Nos quedamos contigo; tan involucrados como necesites, brindando soporte, haciendo mejoras y ayudando a que tus sistemas evolucionen con tu negocio."
+        "description": "Nos quedamos con usted; tan involucrados como necesite, brindando soporte, haciendo mejoras y ayudando a que sus sistemas evolucionen con su negocio."
       }
     ]
   },
   "solutions": {
     "title": "Soluciones",
-    "subtitle": "Cada participación comienza con una comprensión profunda de tus operaciones.",
+    "subtitle": "Cada participación comienza con una comprensión profunda de sus operaciones.",
     "learnMore": "Saber más",
     "cards": {
       "aiOperations": {
@@ -144,27 +131,27 @@
       },
       "opsOutgrown": {
         "title": "Operaciones superadas",
-        "description": "Tu negocio ha escalado pero tus sistemas no han seguido el ritmo. Diseñamos e implementamos la infraestructura que tu próxima etapa de crecimiento exige.",
+        "description": "Su negocio ha escalado pero sus sistemas no han seguido el ritmo. Diseñamos e implementamos la infraestructura que su próxima etapa de crecimiento exige.",
         "slug": "ops-outgrown-tools"
       },
       "spreadsheetOps": {
         "title": "Operaciones en hojas de cálculo",
-        "description": "Gestionar tu empresa en Excel es un riesgo. Reemplazamos los procesos dependientes de hojas de cálculo con sistemas confiables y escalables.",
+        "description": "Gestionar su empresa en Excel es un riesgo. Reemplazamos los procesos dependientes de hojas de cálculo con sistemas confiables y escalables.",
         "slug": "spreadsheet-operations"
       },
       "systemIntegration": {
         "title": "Integración de sistemas",
-        "description": "Los sistemas desconectados crean trabajo manual, errores y puntos ciegos. Conectamos tus herramientas para que los datos fluyan automáticamente.",
+        "description": "Los sistemas desconectados crean trabajo manual, errores y puntos ciegos. Conectamos sus herramientas para que los datos fluyan automáticamente.",
         "slug": "system-integration"
       },
       "erpImplementation": {
         "title": "Implementación de ERP",
-        "description": "Sin una visión operacional sólida, los proyectos ERP pueden fallar. Ahí es donde entramos nosotros; seleccionando, configurando e implementando un ERP que realmente se adapte a tus operaciones.",
+        "description": "Sin una visión operacional sólida, los proyectos ERP pueden fallar. Ahí es donde entramos nosotros; seleccionando, configurando e implementando un ERP que realmente se adapte a sus operaciones.",
         "slug": "erp-implementation"
       },
       "crmImplementation": {
         "title": "Implementación de CRM",
-        "description": "Tu equipo de ventas necesita más que una base de datos de contactos. Implementamos CRMs que dan a tu equipo visibilidad del pipeline y datos accionables.",
+        "description": "Su equipo de ventas necesita más que una base de datos de contactos. Implementamos CRMs que dan a su equipo visibilidad del pipeline y datos accionables.",
         "slug": "crm-implementation"
       },
       "apiIntegrations": {
@@ -184,17 +171,17 @@
       },
       "vendorManagement": {
         "title": "Selección de software",
-        "description": "Elegir el software equivocado es costoso. Ejecutamos un proceso estructurado de selección para que elijas la herramienta correcta para tus operaciones específicas.",
+        "description": "Elegir el software equivocado es costoso. Ejecutamos un proceso estructurado de selección para que elija la herramienta correcta para sus operaciones específicas.",
         "slug": "vendor-management"
       },
       "systemsAudit": {
         "title": "Diagnóstico de sistemas",
-        "description": "¿No sabes por dónde empezar? Nuestro diagnóstico de sistemas te da un mapa completo de tu stack tecnológico operacional, brechas y una hoja de ruta priorizada.",
+        "description": "¿No sabe por dónde empezar? Nuestro diagnóstico de sistemas le da un mapa completo de su stack tecnológico operacional, brechas y una hoja de ruta priorizada.",
         "slug": "systems-audit"
       },
       "mobileWarehouse": {
         "title": "Almacén móvil y códigos de barras",
-        "description": "Procesos manuales, picking en papel y actualizaciones tardías crean errores de inventario y fricción operativa. Una solución de almacén móvil permite la captura de datos en tiempo real integrada con tu ERP.",
+        "description": "Procesos manuales, picking en papel y actualizaciones tardías crean errores de inventario y fricción operativa. Una solución de almacén móvil permite la captura de datos en tiempo real integrada con su ERP.",
         "slug": "mobile-warehouse-barcoding"
       },
       "projectManagement": {
@@ -204,7 +191,7 @@
       },
       "processFoundations": {
         "title": "Procesos operativos y fundamentos",
-        "description": "A veces el problema no es tu sistema; es cómo se está usando. Te ayudamos a corregir los fundamentos para que tus operaciones funcionen como deberían.",
+        "description": "A veces el problema no es su sistema; es cómo se está usando. Le ayudamos a corregir los fundamentos para que sus operaciones funcionen como deberían.",
         "slug": "operational-process-foundations"
       }
     }
@@ -215,7 +202,7 @@
   },
   "support": {
     "title": "Soporte",
-    "subtitle": "Soporte post-lanzamiento liderado por operadores para los sistemas que ya sostienen tu negocio. Estabilización, mantenimiento, solicitudes de cambio, reemplazo de proveedor y mejora continua.",
+    "subtitle": "Soporte post-lanzamiento liderado por operadores para los sistemas que ya sostienen su negocio. Estabilización, mantenimiento, solicitudes de cambio, reemplazo de proveedor y mejora continua.",
     "learnMore": "Saber más",
     "cards": {
       "systemsOperationsSupport": {
@@ -233,8 +220,8 @@
     }
   },
   "insights": {
-    "title": "Perspectivas operacionales",
-    "subtitle": "Orientación práctica de operadores que han estado en las trincheras.",
+    "title": "Perspectivas operativas",
+    "subtitle": "Guías prácticas de Ray Rasouli sobre ERP, integración, hojas de cálculo e IA en operaciones.",
     "readMore": "Leer más",
     "allPosts": "Todas las publicaciones",
     "categories": {
@@ -244,54 +231,66 @@
       "strategy": "Estrategia",
       "technology": "Tecnología"
     },
-    "noPosts": "Aún no hay publicaciones. Vuelve pronto."
+    "noPosts": "Aún no hay publicaciones. Vuelva pronto.",
+    "updated": "Actualizado el"
   },
   "about": {
-    "title": "Sobre Awesoon",
+    "title": "Acerca de Ray Rasouli",
     "hero": {
-      "headline": "Creamos Awesoon para hacer las cosas de manera diferente.",
-      "subtext": "Hemos vivido los desafíos de hacer crecer un negocio con sistemas desconectados, recursos limitados y soluciones que no encajaban del todo. También hemos trabajado con consultores que traían marcos rígidos, empujaban software y pasaban por alto cómo realmente funciona el negocio en el día a día. Así no es como trabajamos. Nos asociamos con empresas para construir sistemas prácticos y flexibles que apoyen cómo realmente operan; sin complejidad innecesaria, costos excesivos ni marcos rígidos. Creemos que el mejor trabajo surge de una verdadera colaboración; por eso elegimos trabajar con clientes que valoran la colaboración, la transparencia y hacer las cosas bien."
+      "headline": "Dirijo Awesoon y hago el trabajo yo mismo.",
+      "subtext": "Soy Ray Rasouli, dueño de Awesoon Technologies Inc., en Vancouver, BC. Mi trayectoria es el desarrollo de software y soluciones empresariales, junto con consultoría. He construido y reemplazado plataformas completas, desde migraciones de comercio electrónico e integraciones de ERP hasta canales de datos y herramientas internas de automatización. Fundé Awesoon para que las empresas en crecimiento tengan una sola persona con experiencia que entienda cómo funciona el trabajo, arregle los sistemas que lo sostienen y se quede después del lanzamiento."
     },
     "mission": {
-      "title": "Nuestra misión",
-      "text": "Hacer que las operaciones sean fáciles; no de forma ingenua, sino en el sentido que viene de tener los sistemas correctos, los datos correctos y los procesos correctos trabajando juntos. Damos a los equipos en crecimiento la infraestructura conectada que necesitan para crecer sin el caos, sin honorarios de consultoría inflados y sin soluciones genéricas que no encajan."
+      "title": "Cómo trabajo",
+      "text": "Dirijo cada proyecto desde la primera llamada hasta la entrega y sigo siendo responsable. Cuando un proyecto necesita un especialista, lo incorporo y sigo dirigiendo el trabajo. Mantengo una lista corta de clientes, no cobro comisiones por software y respondo personalmente cada consulta en 1 día hábil."
     },
     "values": {
-      "title": "Nuestros valores",
+      "title": "Lo que defiendo",
       "items": [
         {
-          "title": "Honestidad sobre el pulido",
-          "description": "Te diremos lo que realmente pensamos, no lo que suena bien en una presentación."
+          "title": "Honestidad antes que apariencia",
+          "description": "Le digo lo que pienso, no lo que suena bien en una presentación."
         },
         {
-          "title": "Implementación sobre consejos",
-          "description": "Las recomendaciones no valen nada si nunca se ejecutan. Construimos contigo."
+          "title": "Construir antes que aconsejar",
+          "description": "Una recomendación no vale nada si nunca se construye. La construyo con usted."
         },
         {
-          "title": "Adecuado en lugar de mejor en su clase",
-          "description": "El mejor sistema para ti es el que tu equipo realmente usará."
+          "title": "Lo adecuado antes que el nombre más grande",
+          "description": "El mejor sistema para usted es el que su equipo va a usar. Elijo pensando en la adopción, no en la lista de funciones."
         },
         {
-          "title": "Largo plazo sobre ganancias rápidas",
-          "description": "Diseñamos para donde va tu negocio, no solo para donde está hoy."
+          "title": "El largo plazo antes que las victorias rápidas",
+          "description": "Diseño para hacia dónde va su empresa, no solo para donde está hoy."
         }
       ]
     },
     "team": {
-      "title": "El equipo",
-      "subtitle": "Un operador que ha estado en las trincheras; y construyó los sistemas para salir de ellas.",
+      "title": "Con quién trabaja",
+      "subtitle": "Un solo dueño, desde la primera llamada hasta la entrega.",
       "photoAlt": "Ray Rasouli",
       "members": {
         "ray": {
-          "title": "Ingeniero de Software & Desarrollador de Soluciones",
-          "bio": "Desarrollador full-stack que ha construido y reemplazado plataformas enteras desde cero; desde migraciones de e-commerce e integraciones ERP hasta pipelines de datos asistidos por IA y herramientas de automatización internas. Maneja todo, desde diseño de bases de datos hasta infraestructura cloud, con un enfoque en eliminar flujos manuales y dar a los equipos operativos sistemas en los que realmente pueden confiar."
+          "title": "Dueño",
+          "bio": "Desarrollo de software y soluciones empresariales, junto con consultoría. Trabajo desde el diseño de bases de datos hasta la infraestructura en la nube, con un objetivo: eliminar el trabajo manual para que los equipos de operaciones tengan sistemas confiables."
         }
       }
     },
-    "cta": {
-      "headline": "Las operaciones deberían ser fáciles. Vamos a lograrlo.",
-      "subtext": "Empecemos con un diagnóstico de sistemas gratuito. Sin presentación, sin presión; solo una mirada objetiva a tus operaciones y un camino claro para que funcionen como deberían.",
-      "button": "Hablemos"
+    "description": "Ray Rasouli es dueño de Awesoon Technologies Inc., en Vancouver, BC, y dirige personalmente cada proyecto. Desarrollo de software y soluciones empresariales, junto con consultoría.",
+    "facts": {
+      "title": "La empresa",
+      "legalName": "Razón social",
+      "registration": "Registrada",
+      "registrationValue": "Columbia Británica, Canadá, número de empresa BC1381961",
+      "address": "Dirección",
+      "serves": "Atiende a",
+      "servesValue": "Canadá, Estados Unidos, Reino Unido y Australia",
+      "reply": "Respuesta",
+      "replyValue": "Ray responde cada consulta en 1 día hábil",
+      "start": "Primer paso",
+      "startValue": "Un diagnóstico de sistemas gratuito: una llamada de 30 minutos y luego una breve lista escrita de lo que conviene corregir primero, en 2 días hábiles",
+      "independent": "Independiente",
+      "independentValue": "Sin reventa de software y sin comisiones de proveedores"
     }
   },
   "contact": {
@@ -396,9 +395,9 @@
     }
   },
   "footer": {
-    "tagline": "Awesoon significa fácil. Vancouver, BC. Al servicio de Norteamérica.",
+    "tagline": "Awesoon significa fácil. Vancouver, BC. Al servicio de Canadá, Estados Unidos, el Reino Unido y Australia.",
     "readyHeadline": "¿Listo para operaciones que realmente se sientan fáciles?",
-    "readySubtext": "Una llamada de 30 minutos. Sin presentación. Solo una mirada honesta a tus sistemas y un camino claro hacia adelante.",
+    "readySubtext": "Una llamada de 30 minutos. Sin presentación comercial. Una mirada honesta a sus sistemas y un camino claro.",
     "contactHeading": "Contacto",
     "humanReplies": "Una persona real responde en un día hábil",
     "solutions": "Soluciones",
@@ -463,50 +462,50 @@
     "headline": "No pudimos encontrar esa página.",
     "message": "Puede haber sido movida o la URL podría ser incorrecta.",
     "homeCta": "Ir al inicio",
-    "contactCta": "Contáctanos"
+    "contactCta": "Contáctenos"
   },
   "eyebrow": {
     "whyAwesoon": "Why Us",
-    "soundFamiliar": "¿Te suena familiar?",
+    "soundFamiliar": "¿Le suena familiar?",
     "problemsWeSolve": "Problemas que resolvemos",
-    "support": "Sigue con soporte",
+    "support": "Siga con soporte",
     "howWeWork": "Cómo trabajamos",
     "editorial": "Editorial",
-    "takeFirstStep": "Da el primer paso"
-  },
-  "floatingCta": {
-    "pill": "Reservar una llamada de 30 minutos"
+    "takeFirstStep": "Dé el primer paso"
   },
   "solutionPage": {
-    "painPointsTitle": "¿Te resulta familiar?",
+    "painPointsTitle": "¿Le resulta familiar?",
     "whatWeDoTitle": "Qué hacemos",
-    "outcomesTitle": "Qué obtienes",
+    "outcomesTitle": "Qué obtiene",
     "aiTitle": "Valor agregado de IA, RAG y agentes",
     "aiSubtitle": "Cuando la base operativa ya es estable, esta solución también abre espacio para un despliegue práctico de IA.",
     "sidebarTitle": "¿Listo para empezar?",
-    "sidebarText": "Empieza con un diagnóstico gratuito de sistemas. Sin presentación, sin presión.",
+    "sidebarText": "Empiece con un diagnóstico gratuito de sistemas. Sin presentación, sin presión.",
     "relatedSolutions": "Soluciones relacionadas",
     "relatedInsights": "Artículos relacionados",
     "platformsTitle": "Plataformas con las que trabajamos",
-    "platformsSubtitle": "Somos versátiles. Toca cualquier logo para ver dónde encaja mejor.",
-    "platformsTapHint": "Toca una plataforma arriba para saber cuándo es la adecuada."
+    "platformsSubtitle": "Somos versátiles. Toque cualquier logo para ver dónde encaja mejor.",
+    "platformsTapHint": "Toque una plataforma arriba para saber cuándo es la adecuada."
   },
   "supportPage": {
-    "painPointsTitle": "Lo que normalmente dispara la necesidad de soporte",
+    "painPointsTitle": "Lo que suele generar la necesidad de soporte",
     "whatWeDoTitle": "Cómo ayudamos",
-    "platformsTitle": "Plataformas y entornos que soportamos",
+    "platformsTitle": "Plataformas y entornos que atendemos",
     "platformsSubtitle": "Soportamos entornos operativos reales, no solo pantallas aisladas de software.",
-    "platformsTapHint": "Toca una plataforma arriba para ver cómo la soportamos.",
-    "outcomesTitle": "Qué obtienes",
-    "sidebarTitle": "¿Necesitas un partner de soporte más sólido?",
-    "sidebarText": "Haznos entrar después de la entrega, después del go-live o cuando tu proveedor actual ya no esté dando la talla.",
+    "platformsTapHint": "Toque una plataforma arriba para ver cómo la soportamos.",
+    "outcomesTitle": "Qué obtiene",
+    "sidebarTitle": "¿Necesita un partner de soporte más sólido?",
+    "sidebarText": "Háganos entrar después de la entrega, después del go-live o cuando su proveedor actual ya no esté dando la talla.",
     "relatedSolutions": "Soluciones relacionadas"
   },
   "insightPage": {
     "minRead": "min de lectura",
     "relatedSolutions": "Soluciones relacionadas",
-    "keepReading": "Seguir leyendo",
-    "sources": "Fuentes"
+    "keepReading": "Siga leyendo",
+    "sources": "Fuentes",
+    "allInsights": "Todos los artículos",
+    "authorTitle": "Dueño",
+    "published": "Publicado el"
   },
   "common": {
     "loading": "Cargando...",
@@ -625,7 +624,6 @@
       "share": "Compartir este resultado",
       "copied": "Enlace copiado",
       "ask": "Preguntar al asistente sobre este resultado",
-      "book": "Reservar una llamada de descubrimiento de 30 minutos",
       "assistantLabel": "Asistente",
       "close": "Cerrar",
       "askPlaceholder": "Pregunte sobre este resultado",
@@ -795,7 +793,7 @@
     },
     "closing": {
       "title": "¿Quiere ayuda para actuar con este resultado?",
-      "text": "Reserve una llamada de descubrimiento gratuita de 30 minutos con Ray Rasouli. Se lleva un siguiente paso claro, trabajemos juntos o no."
+      "text": "Solicite una llamada gratuita de 30 minutos con Ray Rasouli. Él le responde en 1 día hábil con horarios, y usted se lleva un siguiente paso claro, trabajemos juntos o no."
     },
     "assistant": {
       "calc": "Su resultado es el costo anual en sueldos de su propio equipo para este trabajo, con datos salariales oficiales. No puedo cotizar lo que cobraría Awesoon. ¿Qué le gustaría saber?",
@@ -806,8 +804,8 @@
     }
   },
   "problemSolutions": {
-    "title": "¿Reconoces alguno de estos?",
-    "subtitle": "Si tus operaciones se parecen a esto, tenemos el manual para solucionarlo.",
+    "title": "¿Reconoce alguno de estos?",
+    "subtitle": "Si sus operaciones se parecen a esto, tenemos el manual para solucionarlo.",
     "items": [
       {
         "problem": "\"Tenemos 4 sistemas y ninguno se comunica con los demás.\"",
@@ -1130,7 +1128,7 @@
       "after": "Campañas repetibles, medidas solo con consentimiento.",
       "menuName": "Publicidad"
     },
-    "title": "Cinco servicios. Un objetivo: sistemas que funcionan solos.",
+    "title": "Cada servicio tiene un solo objetivo: sistemas que funcionan solos.",
     "before": "Antes",
     "after": "Después",
     "ask": "Preguntar al asistente sobre {service}",
@@ -1150,8 +1148,8 @@
   },
   "assistant": {
     "title": "¿Qué debería dejar de hacer a mano su empresa?",
-    "subtitle": "Cuéntenos cómo funciona hoy un proceso. Reciba una primera lectura en un minuto: qué falla, cuánto cuesta y qué estandarizar y automatizar primero.",
-    "greeting": "Hola, soy el asistente de Awesoon. Describa un proceso que le quita tiempo a su equipo, o elija un ejemplo abajo. Le doy una primera lectura y luego un resumen para guardar.",
+    "subtitle": "Cuéntenos cómo funciona hoy un proceso. Reciba una primera lectura en un minuto: qué es probable que falle y qué estandarizar y automatizar primero.",
+    "greeting": "Hola, soy el asistente de Awesoon, una guía con respuestas preparadas. Describa un proceso que le quita tiempo a su equipo, o elija un ejemplo abajo. Le doy una primera lectura general para ese tipo de problema.",
     "starters": {
       "orders": "Volvemos a escribir pedidos entre el correo y dos sistemas",
       "spreadsheets": "Nuestros horarios dependen de hojas de cálculo",
@@ -1166,19 +1164,12 @@
     "openSpreadsheets": "Cuando una hoja de cálculo sostiene un proceso clave, una sola fórmula rota puede detener el negocio.",
     "openGovernment": "En programas públicos estandarizamos el proceso, lo automatizamos y entregamos la documentación completa.",
     "followUp": "Dos preguntas rápidas para ajustar el resumen: ¿cuántas personas tocan este trabajo cada semana y cuántos sistemas intervienen?",
-    "briefIntro": "Gracias. Aquí tiene su primera lectura. Se basa en lo que me contó; no es una cotización ni un alcance.",
-    "handOff": "Buena pregunta. Ray puede responderla bien en una llamada, con su resumen delante. ¿Quiere elegir un horario?",
-    "briefLabel": "Su resumen, para guardar",
-    "brief1Title": "Un responsable por cada dato",
-    "brief1Text": "Decida qué sistema manda para pedidos, clientes y artículos.",
-    "brief2Title": "Escribir los pasos estándar",
-    "brief2Text": "Una forma acordada, por escrito, antes de automatizar nada.",
-    "brief3Title": "Automatizar el traspaso con más volumen",
-    "brief3Text": "Conecte primero los dos sistemas que mueven más volumen.",
+    "briefIntro": "Gracias. Aquí tiene una primera lectura general para este tipo de problema. Es un punto de partida, no una cotización ni un alcance; Ray la revisa con su caso en una llamada.",
+    "handOff": "Buena pregunta. Ray la responde personalmente. Solicite una llamada y le responde en 1 día hábil con horarios.",
+    "briefLabel": "Una primera lectura, para guardar",
     "talkToRay": "Hablarlo con Ray",
-    "bookLabel": "30 minutos con Ray",
-    "bookText": "Elija un horario en la página siguiente. Ray lee su resumen antes de la llamada.",
-    "bookCta": "Reservar una llamada de descubrimiento de 30 minutos",
+    "bookLabel": "Una llamada con Ray",
+    "bookText": "Solicite una llamada en la página siguiente. Ray le responde en 1 día hábil con horarios que le convengan.",
     "keywordsOrders": "pedido,escrib,correo,email",
     "keywordsSpreadsheets": "hoja,excel,cálculo",
     "keywordsGovernment": "gobierno,público,licitación,compra",
@@ -1187,19 +1178,76 @@
     "ghost2": "Llevamos el inventario en tres hojas de cálculo",
     "ghost3": "Las facturas se aprueban reenviando correos",
     "more": "Más",
-    "orBook": "O reserve una llamada de descubrimiento de 30 minutos",
+    "orBook": "O solicite una llamada",
     "trust1": "Independientes, sin comisiones",
     "trust2": "Entrega a cargo del fundador",
     "trust3": "Sin seguimiento antes de que acepte",
     "trust4": "Responde una persona real",
     "mapLabel": "Pasos manuales que se unen en sistemas conectados",
     "fitLine": "Para equipos de operaciones en fabricación, distribución, servicios industriales y sector público.",
-    "fitLineShort": "Para equipos de fabricación, distribución y sector público."
+    "fitLineShort": "Para equipos de fabricación, distribución y sector público.",
+    "brief": {
+      "orders": {
+        "1": {
+          "title": "Elegir un responsable para cada dato",
+          "text": "Decida qué sistema es la fuente de pedidos, clientes y artículos."
+        },
+        "2": {
+          "title": "Escribir los pasos del pedido",
+          "text": "Una sola forma acordada de tomar un pedido, por escrito, antes de automatizar nada."
+        },
+        "3": {
+          "title": "Eliminar primero la doble captura",
+          "text": "Conecte la entrada por correo con el sistema de pedidos para que cada pedido se escriba una sola vez."
+        }
+      },
+      "spreadsheets": {
+        "1": {
+          "title": "Listar qué hace cada hoja",
+          "text": "Nombre cada hoja de cálculo de la que depende la programación, quién la edita y qué falla si está mal."
+        },
+        "2": {
+          "title": "Acordar las reglas de programación",
+          "text": "Escriba cómo se toman hoy las decisiones de programación y luego acuerden una sola forma."
+        },
+        "3": {
+          "title": "Reemplazar primero la hoja más riesgosa",
+          "text": "Migre la hoja que detendría el trabajo si una fórmula fallara, y mantenga las demás hasta que funcione."
+        }
+      },
+      "government": {
+        "1": {
+          "title": "Escribir el flujo del programa",
+          "text": "Una sola forma acordada de llevar el proceso, con quién aprueba qué."
+        },
+        "2": {
+          "title": "Revisar lo que exige el contrato",
+          "text": "Las reglas de registros, accesibilidad, privacidad e informes van antes de elegir cualquier herramienta."
+        },
+        "3": {
+          "title": "Automatizar el paso más repetido",
+          "text": "Luego entregar la documentación que necesitan su personal y sus auditores."
+        }
+      },
+      "generic": {
+        "1": {
+          "title": "Mapear los traspasos",
+          "text": "Anote cada punto donde el trabajo pasa entre una persona y una herramienta, y con qué frecuencia."
+        },
+        "2": {
+          "title": "Elegir un responsable para cada dato",
+          "text": "Decida qué sistema tiene la razón cuando dos no coinciden."
+        },
+        "3": {
+          "title": "Conectar primero el par con más volumen",
+          "text": "Conecte los dos sistemas que mueven más volumen y mida antes de seguir."
+        }
+      }
+    }
   },
   "placeholder": {
     "title": "Esta página llega pronto",
-    "text": "Estamos rehaciendo esta parte del sitio. Mientras tanto, Ray se la puede explicar en una llamada corta.",
-    "cta": "Reservar una llamada",
+    "text": "Estamos rehaciendo esta parte del sitio. Mientras tanto, Ray puede explicársela en una llamada.",
     "back": "Volver al inicio"
   },
   "platformsStrip": {
@@ -1229,7 +1277,8 @@
   "closing": {
     "title": "¿Listo para dejar de hacerlo a mano?",
     "text": "Háblelo con Ray. Sale con un primer paso claro, trabajemos juntos o no.",
-    "cta": "Reservar una llamada de descubrimiento de 30 minutos"
+    "cta": "Solicitar una llamada",
+    "note": "Ray le responde en 1 día hábil con horarios que le convengan."
   },
   "sampleBrief": {
     "title": "Lo que se lleva",
@@ -1283,10 +1332,10 @@
   },
   "founder": {
     "name": "Ray Rasouli",
-    "role": "Fundador, ingeniero de software y responsable de sistemas. Vancouver, BC.",
+    "role": "Dueño, Awesoon Technologies Inc. Vancouver, BC.",
     "linkedin": "Ray en LinkedIn",
     "photoAlt": "Ray Rasouli",
-    "bio": "Desarrollador full-stack que ha construido y reemplazado plataformas enteras desde cero.",
+    "bio": "Desarrollo de software y soluciones empresariales, junto con consultoría. Ray dirige personalmente cada proyecto y se queda después del lanzamiento.",
     "principleLabel": "Con quién trabaja",
     "principle": "Sin reventa. Sin comisiones. Solo sus operaciones."
   },
@@ -1312,7 +1361,6 @@
       "eyebrow": "Diseño",
       "title": "Diseño que su equipo sigue usando.",
       "subtitle": "Sistemas de marca, interfaces web y móviles, sistemas de diseño y gráficos de marketing. Cada uno se construye con tokens, componentes y plantillas, así cada pieza nueva cuesta menos y su equipo entrega más.",
-      "cta": "Reservar una llamada de descubrimiento de 30 minutos",
       "trust1": "Dirigido por Ray Rasouli",
       "trust2": "Todos los archivos son suyos",
       "trust3": "Respuesta en un día hábil",
@@ -1515,7 +1563,7 @@
       "steps": [
         {
           "title": "Llamada de descubrimiento",
-          "text": "30 minutos con Ray. Muestra lo que existe y dónde el diseño lo frena."
+          "text": "30 minutos con Ray. Usted nos muestra lo que existe y dónde el diseño lo frena."
         },
         {
           "title": "Brief de diseño",
@@ -1594,10 +1642,9 @@
       "subtitle": "Estandarizamos y automatizamos procesos, desarrollamos software a medida y entregamos diseño y publicidad como sistemas repetibles. Cada proyecto termina con documentación que es de su equipo.",
       "ctaPdf": "Descargar declaración de capacidades",
       "ctaPdfMeta": "PDF, 1 página",
-      "ctaCall": "Reservar una llamada de 30 minutos",
       "fact1": "Vancouver, BC",
       "fact2": "Canadá, EE. UU., Reino Unido y Australia",
-      "fact3": "{count} categorías de portal"
+      "fact3": "{count} categorías de servicios"
     },
     "assistant": {
       "label": "Asistente de compras públicas",
@@ -1623,15 +1670,14 @@
       },
       "matchIntro": "Eso corresponde a estas categorías en las que licitamos:",
       "noMatch": "Todavía no encontré una categoría para eso. La mayoría de los compradores empieza por servicios de expertos en TI. Ray puede confirmar el encaje en una llamada corta.",
-      "schemes": "Los portales de {country} clasifican estos avisos con {schemes}. Códigos de categoría a solicitud.",
+      "schemes": "Los portales de {country} clasifican estos avisos con {schemes}. Buscamos los códigos exactos de su portal a solicitud.",
       "statementCta": "Obtener una declaración de capacidades adaptada",
-      "callCta": "Reservar una llamada de 30 minutos",
       "reset": "Empezar de nuevo",
       "privacy": "Funciona en su navegador. Nada de lo que escribe se envía ni se guarda."
     },
     "categories": {
       "title": "Categorías en las que licitamos",
-      "subtitle": "Los nombres de categoría de los portales, para que nos relacione con su aviso. TI y ERP primero.",
+      "subtitle": "Las categorías en las que licitamos, con los nombres que los sitios de licitación suelen usar para este trabajo. TI y ERP primero.",
       "searchLabel": "Buscar una categoría",
       "searchPlaceholder": "Buscar, por ejemplo ERP",
       "groupLabel": "Tipo",
@@ -1642,10 +1688,10 @@
         "staffing": "Personal"
       },
       "countryLabel": "Ver sistemas de códigos de",
-      "colCategory": "Categoría del portal",
+      "colCategory": "Categoría",
       "colService": "Lo que entregamos",
       "colCodes": "Códigos",
-      "codesOnRequest": "Códigos de categoría a solicitud",
+      "codesOnRequest": "Códigos buscados para su portal a solicitud",
       "count": "{shown} de {total} categorías",
       "empty": "Ninguna categoría coincide. Ray puede decirle si su aviso encaja.",
       "lead": "Principal",
@@ -1721,9 +1767,9 @@
       "title": "Declaración de capacidades",
       "text": "Una página con nuestras categorías, servicios, datos de la empresa y contacto. Hecha con los datos de esta página.",
       "item1": "Capacidades principales, TI y ERP primero",
-      "item2": "Todas las categorías de portal en las que licitamos",
+      "item2": "Todas las categorías en las que licitamos",
       "item3": "Datos de la empresa y forma de trabajo",
-      "item4": "Códigos, registros y seguros a solicitud",
+      "item4": "Datos claros sobre registro y seguro",
       "download": "Descargar declaración de capacidades",
       "tailored": "Adaptarla a su categoría",
       "print": "Imprimir o guardar como PDF",
@@ -1739,7 +1785,7 @@
       "company": "Datos de la empresa",
       "how": "Forma de trabajo",
       "contact": "Contacto",
-      "footnote": "Los códigos de categoría, registros de proveedor, seguros y referencias se comparten a solicitud."
+      "footnote": "Aún no registrados en un portal de proveedores y sin póliza de seguro por ahora. Los códigos de categoría se buscan para su portal a solicitud."
     },
     "facts": {
       "title": "Datos de la empresa",
@@ -1752,11 +1798,13 @@
       "languagesValue": "Inglés, francés y español",
       "owner": "Dueño",
       "ownerValue": "Ray Rasouli",
-      "registrations": "Registros de proveedor",
+      "registrations": "Registro en portal de proveedores",
       "insurance": "Seguros",
       "references": "Referencias",
-      "onRequest": "Se comparte a solicitud",
-      "referencesValue": "Se comparten a solicitud cuando el comprador acepta ser nombrado"
+      "referencesValue": "Ninguna publicada por ahora. Pregunte a Ray por trabajos similares al suyo.",
+      "registrationsValue": "Aún no registrados en un portal de proveedores. Nos registramos en el portal que use su aviso.",
+      "insuranceValue": "Aún no tenemos póliza. Indíquenos la cobertura que exige su contrato y le respondemos por escrito.",
+      "address": "Dirección"
     },
     "how": {
       "title": "Cómo trabajamos con compradores",
@@ -1771,11 +1819,11 @@
     "faq": {
       "title": "Preguntas de los responsables de compras",
       "q1": "¿En qué categorías licitan?",
-      "a1": "{count} categorías de portal, encabezadas por servicios de expertos en TI, programación de aplicaciones ERP o de bases de datos, y software CRM. La lista completa está en la tabla de arriba.",
+      "a1": "{count} categorías, encabezadas por servicios de expertos en TI, programación de aplicaciones ERP o de bases de datos y software CRM. La lista completa está en la tabla de arriba.",
       "q2": "¿Puedo obtener sus códigos de categoría?",
-      "a2": "Sí. Los códigos se confirman por portal y se envían a solicitud con la declaración de capacidades, normalmente en 1 día hábil.",
+      "a2": "Todavía no para todos los portales. Indíquenos el portal: Ray busca los códigos correspondientes y le responde en 1 día hábil.",
       "q3": "¿Están registrados en nuestro portal?",
-      "a3": "Los registros de proveedor se comparten a solicitud. Díganos el portal y confirmamos el estado del registro por escrito.",
+      "a3": "Todavía no. Nos registramos en el portal de un aviso cuando licitamos en él y se lo confirmamos por escrito cuando está hecho.",
       "q4": "¿Trabajan como subcontratistas?",
       "a4": "Sí. Subcontratar con un contratista principal registrado es nuestra vía preferida, y también licitamos contratos pequeños directamente.",
       "q5": "¿Dónde entregan?",
@@ -1795,8 +1843,7 @@
     },
     "closing": {
       "title": "¿Tiene un aviso abierto ahora?",
-      "text": "Reserve 30 minutos. Sabrá si encajamos en su categoría y qué enviaríamos con una oferta.",
-      "cta": "Reservar una llamada de 30 minutos"
+      "text": "Envíe el aviso. Sabrá si encajamos en su categoría y qué enviaríamos con una oferta."
     }
   },
   "advertisingPage": {
@@ -1857,8 +1904,8 @@
         "generic": "Una breve llamada de descubrimiento para elegir el primer sistema."
       },
       "talkToRay": "Hablarlo con Ray",
-      "consentLabel": "Enviar este brief a Ray con mi reserva. Solo se usa para preparar la llamada.",
-      "bookLabel": "30 minutos con Ray Rasouli",
+      "consentLabel": "Enviar este brief a Ray con mi solicitud. Solo se usa para preparar la llamada.",
+      "bookLabel": "Una llamada con Ray Rasouli",
       "placeholder": "Escriba su respuesta",
       "send": "Enviar",
       "typing": "El asistente está escribiendo",
@@ -2092,8 +2139,8 @@
         "whenLabel": "Plazo",
         "pageLabel": "Página a leer",
         "talkToRay": "Enviar a Ray",
-        "bookLabel": "Elija un horario para una llamada de 30 minutos con Ray.",
-        "consentLabel": "Enviar esta conversación a Ray con mi reserva. Se guarda hasta 3 años y nunca se vende.",
+        "bookLabel": "Solicite una llamada con Ray. Le responde en 1 día hábil con horarios.",
+        "consentLabel": "Enviar esta conversación a Ray con mi solicitud. Se guarda hasta 3 años y nunca se vende.",
         "chips": [
           "Los datos se escriben dos veces",
           "Estamos eligiendo software nuevo",
@@ -2150,7 +2197,7 @@
       },
       "index": {
         "title": "Servicios",
-        "metaTitle": "Servicios: todas las formas en que Awesoon ayuda",
+        "metaTitle": "Servicios: todas las formas en que ayudamos",
         "metaDescription": "Todos los servicios de Awesoon, agrupados en centros: automatización, desarrollo de software, ERP y CRM, consultoría, diseño, publicidad, soporte, juegos y sector público.",
         "intro": "Elija el área que corresponde a su problema. Cada centro lo explica con palabras sencillas y enlaza una página por servicio.",
         "open": "Abrir el centro",
@@ -2383,19 +2430,18 @@
     "badge": "Glosario",
     "badgeTerm": "Término del glosario",
     "title": "Glosario de operaciones y sistemas, en palabras simples.",
-    "lede": "Definiciones breves de los términos que aparecen cuando gestionas pedidos, inventario, finanzas y los sistemas detrás. Cada una dice qué significa, por qué importa y dónde falla en la práctica.",
-    "cta": "Reserva una llamada de descubrimiento de 30 minutos",
+    "lede": "Definiciones breves de los términos que aparecen cuando gestiona pedidos, inventario, finanzas y los sistemas detrás. Cada una dice qué significa, por qué importa y dónde falla en la práctica.",
     "ctaNote": "Con Ray Rasouli. Sin compromiso.",
-    "askHero": "Pregunta al asistente",
+    "askHero": "Pregunte al asistente",
     "searchLabel": "Buscar en el glosario",
-    "searchPlaceholder": "Busca un término, por ejemplo conciliación de tres vías",
+    "searchPlaceholder": "Busque un término, por ejemplo conciliación de tres vías",
     "lettersLabel": "Ir a una letra",
     "categoriesLabel": "Filtrar por área",
     "all": "Todos",
     "count": "{count} términos",
     "empty": "Ningún término coincide todavía. El asistente puede explicarlo de todos modos.",
     "clear": "Borrar",
-    "askApply": "Pregunta cómo aplica en tu caso",
+    "askApply": "Pregunte cómo aplica en su caso",
     "categories": {
       "operations": "Operaciones",
       "finance": "Finanzas",
@@ -2414,7 +2460,7 @@
     "about": [
       {
         "q": "¿Quién escribe estas definiciones?",
-        "a": "Ray Rasouli y el equipo de Awesoon escriben y revisan cada entrada a mano. Cada una se contrasta con el uso del término en proyectos reales."
+        "a": "Ray Rasouli escribe y revisa cada entrada a mano. Cada una se contrasta con el uso del término en proyectos reales."
       },
       {
         "q": "¿Por qué cada término dice dónde falla?",
@@ -2441,7 +2487,7 @@
       "explainTitle": "En palabras simples",
       "breaksEyebrow": "En la práctica",
       "breaksTitle": "Por qué falla en la práctica",
-      "askBreaks": "Pregunta por qué falla en tu caso",
+      "askBreaks": "Pregunte por qué falla en su caso",
       "relatedTitle": "Términos relacionados",
       "faqTitle": "Preguntas frecuentes",
       "pagesTitle": "Páginas relacionadas",
@@ -2449,9 +2495,9 @@
       "compareKind": "Comparación",
       "glossaryKind": "Glosario",
       "backToGlossary": "Todos los términos del glosario",
-      "sideTitle": "¿{term} te frena?",
-      "sideBody": "Ray puede revisar cómo lo maneja tu equipo hoy y qué arreglar primero.",
-      "closeTitle": "Haz que {term} funcione sin perseguir a nadie.",
+      "sideTitle": "¿{term} le frena?",
+      "sideBody": "Ray puede revisar cómo lo maneja su equipo hoy y qué arreglar primero.",
+      "closeTitle": "Haga que {term} funcione sin perseguir a nadie.",
       "closeBody": "Una llamada de descubrimiento de 30 minutos con Ray y luego una lista clara de qué arreglar primero. Sin compromiso.",
       "tocWhat": "Definición",
       "tocHow": "Cómo funciona",
@@ -2481,7 +2527,6 @@
     "badge": "Comparación neutral",
     "title": "Comparaciones de software sin ningún proveedor en la sala.",
     "lede": "Cada comparación empieza por qué opción suele encajar en cada situación. Los datos vienen solo de las páginas públicas de los proveedores, con enlace y fecha de revisión.",
-    "cta": "Reserva una llamada de descubrimiento de 30 minutos",
     "ctaNote": "Con Ray Rasouli. Sin compromiso.",
     "askHero": "Comparar para mi caso",
     "read": "Leer la comparación",
@@ -2493,8 +2538,8 @@
       "Revisado por Ray Rasouli"
     ],
     "verdictEyebrow": "Veredicto por situación",
-    "verdictTitle": "Cuál encaja depende de cómo trabajas",
-    "verdictNote": "Elige la línea más parecida a tu empresa. No hay un único ganador.",
+    "verdictTitle": "Cuál encaja depende de cómo trabaja",
+    "verdictNote": "Elija la línea más parecida a su empresa. No hay un único ganador.",
     "inSituation": "En esta situación",
     "situationsLabel": "Situaciones",
     "sideTitle": "Lado a lado",
@@ -2507,9 +2552,9 @@
     "relatedTitle": "Relacionado",
     "allCompare": "Todas las comparaciones",
     "asideTitle": "¿Estás eligiendo ahora?",
-    "asideBody": "Ray puede revisar ambas opciones con tu flujo real de pedidos, sin ningún proveedor en la sala.",
-    "closeTitle": "Elige por encaje, no por un discurso de venta.",
-    "closeBody": "Una llamada de descubrimiento de 30 minutos con Ray y luego una lista corta y neutral para tu caso. Sin compromiso.",
+    "asideBody": "Ray puede revisar ambas opciones con su flujo real de pedidos, sin ningún proveedor en la sala.",
+    "closeTitle": "Elija por encaje, no por un discurso de venta.",
+    "closeBody": "Una llamada de descubrimiento de 30 minutos con Ray y luego una lista corta y neutral para su caso. Sin compromiso.",
     "onPage": "En esta página",
     "tocVerdict": "Veredicto",
     "tocTable": "Lado a lado",
@@ -2517,25 +2562,24 @@
     "tocFaq": "Preguntas"
   },
   "glossaryAssistant": {
-    "label": "Pregunta al asistente",
+    "label": "Pregunte al asistente",
     "informs": "Solo informa",
-    "termLabel": "Pregunta sobre {term}",
-    "termSub": "Respuestas simples, pensadas para tu caso.",
-    "indexLabel": "Pregunta sobre cualquier término",
-    "indexSub": "Respuestas simples, pensadas para tu situación.",
+    "termLabel": "Pregunte sobre {term}",
+    "termSub": "Respuestas simples, pensadas para su caso.",
+    "indexLabel": "Pregunte sobre cualquier término",
+    "indexSub": "Respuestas simples, pensadas para su situación.",
     "compareLabel": "Comparar para mi caso",
     "compareSub": "Respuestas neutrales de fuentes públicas.",
-    "greetTerm": "Pregunta lo que quieras sobre {term}. Por ejemplo, cómo funciona en tus herramientas actuales.",
-    "greetIndex": "Pregunta por cualquier término de operaciones o sistemas, o describe qué sigue fallando.",
-    "greetCompare": "Cuéntame tu situación y te diré qué pesar entre {a} y {b}.",
+    "greetTerm": "Pregunte lo que quiera sobre {term}. Por ejemplo, cómo funciona en sus herramientas actuales.",
+    "greetIndex": "Pregunte por cualquier término de operaciones o sistemas, o describa qué sigue fallando.",
+    "greetCompare": "Cuénteme su situación y le diré qué pesar entre {a} y {b}.",
     "q1": "Gracias. ¿Qué sistemas usan hoy para esto?",
     "q2": "Y cuando falla, ¿quién lo arregla y cuánto tarda?",
-    "brief": "Aquí tienes una nota breve para guardar o enviar a Ray antes de una llamada.",
-    "briefHeading": "Tu nota",
+    "brief": "Aquí tiene una nota breve para guardar o enviar a Ray antes de una llamada.",
+    "briefHeading": "Su nota",
     "briefTopic": "Tema",
-    "briefSaid": "Lo que me contaste",
-    "book": "Reserva una llamada de descubrimiento de 30 minutos",
-    "placeholder": "Escribe tu pregunta",
+    "briefSaid": "Lo que me contó",
+    "placeholder": "Escriba su pregunta",
     "send": "Enviar",
     "reset": "Empezar de nuevo",
     "typing": "El asistente está escribiendo",
@@ -2548,15 +2592,14 @@
       "compare1": "Tenemos un almacén y 15 usuarios",
       "compare2": "Tenemos tres entidades y dos monedas"
     },
-    "disclaimer": "Por ahora es una guía con guion. No guarda lo que escribes.",
-    "greetCompareAny": "Cuéntame tu situación: usuarios, almacenes, entidades y las herramientas que usas hoy. Te diré qué pesar."
+    "disclaimer": "Por ahora es una guía con guion. No guarda lo que usted escribe.",
+    "greetCompareAny": "Cuénteme su situación: usuarios, almacenes, entidades y las herramientas que usa hoy. Le diré qué pesar."
   },
   "costPlatform": {
     "common": {
       "home": "Inicio",
       "soonTitle": "Datos disponibles pronto",
-      "soonText": "Esta página lee datos públicos que se actualizan todos los días. El almacén de datos se está conectando ahora mismo, así que las cifras todavía no están aquí. Vuelva pronto, o hable con Ray Rasouli sobre sus propias cifras.",
-      "bookCall": "Reservar una llamada de descubrimiento de 30 minutos",
+      "soonText": "Esta página lee datos públicos. El almacén de datos se está conectando ahora mismo, así que las cifras todavía no están aquí. Vuelva pronto, o hable con Ray Rasouli sobre sus propias cifras.",
       "source": "Fuente",
       "licence": "Licencia",
       "lastUpdated": "Última actualización",
@@ -2736,11 +2779,11 @@
       "title": "Calendario de cambios de API",
       "intro": "Las plataformas cambian sus API y tienen caídas según su propio calendario. Cuando llega un cambio, las integraciones hechas sobre el comportamiento anterior pueden dejar de funcionar. Este calendario enumera cambios recientes y próximos tomados de los registros de cambios y los canales de estado de los proveedores, cada uno con su fecha, un resumen y un enlace al aviso del propio proveedor.",
       "framing1": "Las entradas del registro de cambios le dicen qué lanzó, dejó de recomendar o planea retirar un proveedor. Las entradas de estado le dicen cuándo un servicio tuvo un incidente, lo que ayuda a explicar una sincronización que falló en un día concreto. Citamos el título de cada proveedor y enlazamos al original, para que pueda leer el aviso completo antes de actuar. Nada aquí se reescribe ni se califica.",
-      "framing2": "La lista se actualiza todos los días desde canales públicos. Algunas plataformas no publican ningún canal que podamos leer, y se dejan fuera en lugar de llenarlas a mano. Si un cambio de esta lista toca un sistema del que usted depende y no está seguro de qué significa para usted, Ray Rasouli puede revisarlo con usted en una llamada corta.",
+      "framing2": "La lista se reconstruye a partir de canales públicos, y la fecha de arriba muestra su última actualización. Algunas plataformas no publican ningún canal que podamos leer, y se dejan fuera en lugar de llenarlas a mano. Si un cambio de esta lista toca un sistema del que usted depende y no está seguro de qué significa para usted, Ray Rasouli puede revisarlo con usted en una llamada corta.",
       "filter": "Filtrar por plataforma",
       "all": "Todas las plataformas",
       "upcoming": "Próximos",
-      "upcomingNone": "No hay cambios próximos con fecha en los canales por ahora. Los retiros aparecen aquí en cuanto un proveedor publica uno con fecha.",
+      "upcomingNone": "No hay cambios próximos con fecha en los canales a la fecha de la última actualización. Los retiros aparecen aquí cuando un proveedor publica uno con fecha.",
       "recent": "Últimos {days} días",
       "kind": {
         "status": "Estado",
@@ -2811,7 +2854,7 @@
       },
       {
         "title": "Privado por diseño",
-        "text": "Tus notas se quedan en tu teléfono. TapBody nunca las recibe. Sin anuncios y sin rastreo."
+        "text": "Tus notas se quedan en tu teléfono. TapBody nunca las recibe. La app no tiene anuncios ni rastreo."
       }
     ],
     "neverTitle": "Registra. Nunca interpreta.",
