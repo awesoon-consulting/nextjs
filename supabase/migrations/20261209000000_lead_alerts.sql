@@ -3,6 +3,9 @@ begin;
 alter table public.leads drop constraint if exists leads_status_check;
 alter table public.leads add constraint leads_status_check check (status in ('new', 'called', 'booked', 'not_fit'));
 
+-- The assistant chat a visitor chose to send with the form.
+alter table public.leads add column if not exists brief jsonb;
+
 revoke all on table public.leads from public, anon, authenticated;
 revoke all on sequence public.leads_id_seq from public, anon, authenticated;
 

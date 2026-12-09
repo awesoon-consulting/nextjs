@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { LEAD_DAILY_CAP } from '../../src/lib/leads/quota'
-import { handleSubmit } from '../../src/lib/leads/submit'
+import { handleSubmit, hashIp } from '../../src/lib/leads/submit'
 import { verifyToken } from '../../src/lib/leads/token'
 import { goodLead, makeDeps, postLead, SECRET } from './leads-fakes'
 
@@ -173,4 +173,19 @@ test('QUOTA: past the daily alert cap a lead is saved and held for the grouped a
   assert.equal(store.leads.length, 1)
   assert.equal(store.leads[0].follow.alertHeld, true)
   assert.ok(store.events.some((e) => e.kind === 'lead_held'))
+})
+
+test('H5: without a long secret salt the IP is never hashed or stored, so it cannot be brute-forced back', () => {
+  assert.equal(hashIp('1.2.3.4', ''), null)
+  assert.equal(hashIp('1.2.3.4', 'short'), null)
+  assert.match(hashIp('1.2.3.4', 'a-long-enough-salt-value')!, /^[0-9a-f]{64}$/)
+})
+
+test('C1: the assistant chat the visitor chose to send is saved with the lead and shown in the alert', async () => {
+  const { deps, store, sent } = makeDeps(NOON)
+  const brief = { page: 'erp', need: 'Orders typed twice', when: 'This quarter', junk: { nested: true }, 'bad key': 'x', long: 'y'.repeat(900) }
+  await handleSubmit(postLead({ ...goodLead, brief }), deps)
+  assert.deepEqual(Object.keys(store.leads[0].brief!), ['page', 'need', 'when', 'long'])
+  assert.equal(store.leads[0].brief!.long.length, 600)
+  assert.match(sent[0].text, /Assistant chat: page: erp\nneed: Orders typed twice/)
 })

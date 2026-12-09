@@ -62,6 +62,7 @@ function leadRows(lead: Lead, receivedAt: Date | null, now: Date): [string, stri
     ['Campaign', [lead.utm_source, lead.utm_medium, lead.utm_campaign, lead.utm_term, lead.utm_content].filter(Boolean).join(' / ') || undefined],
     ['Landing page', lead.landing_page],
     ['Referrer', lead.referrer],
+    ['Assistant chat', lead.brief ? Object.entries(lead.brief).map(([k, v]) => `${k}: ${v}`).join('\n') : undefined],
     ['Received', receivedAt ? `${formatVancouver(receivedAt)} Vancouver (${age(receivedAt, now)} ago)` : undefined],
   ]
   return rows.filter((r): r is [string, string] => Boolean(r[1]))

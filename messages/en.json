@@ -294,7 +294,8 @@
     }
   },
   "contact": {
-    "title": "Let's Talk",
+    "title": "Let's talk",
+    "metaTitle": "Contact Ray about your operations",
     "subtitle": "Tell us what’s breaking, growing, or getting stuck. We’ll help you find the right next move.",
     "steps": {
       "1": "Your Business",
@@ -380,10 +381,10 @@
     },
     "success": {
       "title": "We've received your request!",
-      "message": "Thank you for reaching out. Ray Rasouli, our Software Engineer and Solution Developer, will be in touch within 1 business day to schedule your free systems health check.",
+      "message": "Thank you for reaching out. Ray Rasouli will be in touch within 1 business day to set up your free systems health check.",
       "unsaved": "Your request reached Ray by email, but our system had trouble saving it. He will still reply within 1 business day. If you do not hear back, email ray.rasouli@awesoontechnologies.com.",
       "responderName": "Ray Rasouli",
-      "responderTitle": "Software Engineer and Solution Developer, Awesoon"
+      "responderTitle": "Owner, Awesoon"
     },
     "error": {
       "generic": "Something went wrong. Please try again or email us directly at ray.rasouli@awesoontechnologies.com.",

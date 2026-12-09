@@ -1,7 +1,8 @@
 import type { LeadFormData } from '@/src/lib/sheets'
 import { BUDGETS, COMPANY_SIZES, HONEYPOT_FIELD, INDUSTRIES, LEAD_LOCALES, MAX_LENGTH, PROBLEMS, TIMELINES, type LeadLocale } from './options'
 
-export type Lead = LeadFormData & { locale: LeadLocale }
+export type Brief = Record<string, string>
+export type Lead = LeadFormData & { locale: LeadLocale; brief?: Brief }
 export type ParsedLead = { kind: 'ok'; lead: Lead } | { kind: 'invalid'; errors: string[] } | { kind: 'bot' }
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
@@ -21,6 +22,19 @@ const ALLOWED = {
 
 function text(value: unknown): string {
   return typeof value === 'string' ? value.replace(CONTROL, '').trim() : ''
+}
+
+const BRIEF_KEY = /^[A-Za-z]{1,24}$/
+
+// The assistant chat the visitor chose to send: a few short answers, kept as plain text.
+function parseBrief(value: unknown): Brief | undefined {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return undefined
+  const entries = Object.entries(value as Record<string, unknown>)
+    .filter(([k, v]) => BRIEF_KEY.test(k) && typeof v === 'string')
+    .map(([k, v]) => [k, text(v).slice(0, MAX_LENGTH.briefValue)] as const)
+    .filter(([, v]) => v !== '')
+    .slice(0, 12)
+  return entries.length ? Object.fromEntries(entries) : undefined
 }
 
 export function parseLead(body: unknown, now = new Date()): ParsedLead {
@@ -79,6 +93,8 @@ export function parseLead(body: unknown, now = new Date()): ParsedLead {
     locale,
     submittedAt: submittedAt.toISOString(),
   }
+  const brief = parseBrief(b.brief)
+  if (brief) lead.brief = brief
   for (const key of TRACKING) {
     const v = text(b[key]).slice(0, MAX_LENGTH.tracking)
     if (v) lead[key] = v

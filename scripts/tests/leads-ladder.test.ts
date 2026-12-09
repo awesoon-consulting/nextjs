@@ -232,10 +232,27 @@ test('DIGEST: newest leads and any lead without an alert always make the digest,
   assert.doesNotMatch(digest.text, /Inventory counts never match/, 'the digest repeats contact details only')
 })
 
-test('H2: a Resend 409 on a retry means the first attempt went out, so the lead is marked sent', async () => {
+test('H2: a Resend 409 while the first request is still in progress stays unalerted and the sweep retries', async () => {
+  let reply = () => Response.json({ name: 'concurrent_idempotent_requests' }, { status: 409 })
+  const { deps, store, setNow } = makeDeps(at('2026-12-09', 10))
+  deps.fetch = (async () => reply()) as unknown as typeof fetch
+  seed(store, at('2026-12-09', 10))
+  setNow(at('2026-12-09', 10, 15))
+  let report = await runTick(deps)
+  assert.equal(report.alerts.failed, 1)
+  assert.equal(store.leads[0].follow.alertSentAt, null)
+  assert.match(store.events.find((e) => e.kind === 'alert')!.detail!, /concurrent_idempotent_requests/)
+  reply = () => Response.json({ id: 'email_1' })
+  setNow(at('2026-12-09', 10, 30))
+  report = await runTick(deps)
+  assert.equal(report.alerts.sent, 1)
+  assert.ok(store.leads[0].follow.alertSentAt)
+})
+
+test('H2: a Resend 409 for a key whose earlier request completed means the alert went out, so the lead is marked sent', async () => {
   let status = 500
   const { deps, store, setNow } = makeDeps(at('2026-12-09', 10))
-  deps.fetch = (async () => new Response('{}', { status })) as unknown as typeof fetch
+  deps.fetch = (async () => (status === 409 ? Response.json({ name: 'invalid_idempotent_request' }, { status }) : new Response('{}', { status }))) as unknown as typeof fetch
   seed(store, at('2026-12-09', 10))
   setNow(at('2026-12-09', 10, 15))
   await runTick(deps)

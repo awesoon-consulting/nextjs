@@ -296,6 +296,7 @@
   },
   "contact": {
     "title": "Parlons-en",
+    "metaTitle": "Contacter Ray au sujet de vos opérations",
     "subtitle": "Dites-nous ce qui se casse, ce qui grandit ou ce qui bloque. Nous vous aiderons à trouver la bonne prochaine étape.",
     "steps": {
       "1": "Votre entreprise",
@@ -381,10 +382,10 @@
     },
     "success": {
       "title": "Nous avons reçu votre demande!",
-      "message": "Merci de nous avoir contactés. Ray Rasouli, notre ingénieur logiciel et développeur de solutions, vous contactera dans un délai d'un jour ouvrable pour planifier votre bilan gratuit.",
+      "message": "Merci de nous avoir contactés. Ray Rasouli vous contactera dans un délai d'un jour ouvrable pour planifier votre bilan gratuit.",
       "unsaved": "Votre demande est parvenue à Ray par courriel, mais notre système n'a pas pu l'enregistrer. Il vous répondra quand même dans un délai d'un jour ouvrable. Sans nouvelles de sa part, écrivez à ray.rasouli@awesoontechnologies.com.",
       "responderName": "Ray Rasouli",
-      "responderTitle": "Ingénieur logiciel & Développeur de solutions, Awesoon"
+      "responderTitle": "Propriétaire, Awesoon"
     },
     "error": {
       "generic": "Une erreur s'est produite. Veuillez réessayer ou nous écrire directement à ray.rasouli@awesoontechnologies.com.",

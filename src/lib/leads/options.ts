@@ -48,6 +48,7 @@ export const MAX_LENGTH = {
   otherProblem: 2000,
   message: 2000,
   tracking: 300,
+  briefValue: 600,
 } as const
 
 export const HONEYPOT_FIELD = 'website'

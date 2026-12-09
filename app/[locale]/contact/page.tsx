@@ -3,6 +3,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server'
 import AwayLine from '@/src/components/forms/AwayLine'
 import MultiStepForm from '@/src/components/forms/MultiStepForm'
 import AnimateIn from '@/src/components/ui/AnimateIn'
+import { pageMetadata } from '@/src/lib/seo'
 
 export async function generateMetadata({
   params,
@@ -11,11 +12,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params
   const t = await getTranslations({ locale, namespace: 'contact' })
-
-  return {
-    title: t('title'),
-    description: t('subtitle'),
-  }
+  return pageMetadata(locale, '/contact', t('metaTitle'), t('subtitle'))
 }
 
 export default async function ContactPage({

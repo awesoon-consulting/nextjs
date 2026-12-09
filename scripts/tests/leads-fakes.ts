@@ -5,6 +5,8 @@ import type { LeadDeps } from '../../src/lib/leads/submit'
 import { local } from '../../src/lib/leads/time'
 import type { Lead } from '../../src/lib/leads/validate'
 
+process.env.LEAD_IP_SALT = 'test-salt-for-ip-hashes'
+
 export const SECRET = 's'.repeat(40)
 
 export const env: LeadEnv = {

@@ -27,8 +27,14 @@ export async function sendEmail(apiKey: string, email: Email, fetchImpl: typeof 
       }),
       signal: AbortSignal.timeout(8000),
     })
-    // 409 means this idempotency key was already used, so the email went out on an earlier attempt.
-    if (res.ok || res.status === 409) return { ok: true }
+    if (res.ok) return { ok: true }
+    if (res.status === 409) {
+      const name = ((await res.json().catch(() => ({}))) as { name?: unknown }).name
+      // invalid_idempotent_request: an earlier request with this key completed, so the email went out then.
+      // concurrent_idempotent_requests and anything else: the outcome is not known yet.
+      if (name === 'invalid_idempotent_request') return { ok: true }
+      return { ok: false, error: `resend 409 ${typeof name === 'string' ? name : 'unknown'}`, definite: false }
+    }
     return { ok: false, error: `resend ${res.status}`, definite: res.status >= 400 && res.status < 500 }
   } catch (err) {
     return { ok: false, error: err instanceof Error ? err.name : 'send failed', definite: false }

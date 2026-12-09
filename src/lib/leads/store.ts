@@ -49,7 +49,7 @@ export type DigestData = {
 
 export interface LeadStore {
   rateHit(key: string, limit: number): Promise<boolean>
-  saveLead(lead: Lead, meta: { ipHash: string; userAgent: string | null }): Promise<number | null>
+  saveLead(lead: Lead, meta: { ipHash: string | null; userAgent: string | null }): Promise<number | null>
   getLead(id: number): Promise<StoredLead | null>
   mailsToday(kinds: readonly string[]): Promise<number>
   lastEventAt(kind: string): Promise<Date | null>
@@ -108,6 +108,7 @@ function toLead(r: Row): StoredLead {
     utm_content: opt(r.utm_content),
     landing_page: opt(r.landing_page),
     referrer: opt(r.referrer),
+    ...(r.brief ? { brief: r.brief as Record<string, string> } : {}),
     follow: {
       alertSentAt: date(r.alert_sent_at),
       alertAttempts: Number(r.alert_attempts ?? 0),
@@ -126,7 +127,7 @@ function toLead(r: Row): StoredLead {
 
 const LEAD_COLUMNS = `l.id, l.created_at, l.submitted_at, l.name, l.company, l.email, l.phone, l.industry, l.company_size, l.problems,
   l.other_problem, l.timeline, l.budget, l.message, l.locale, l.source_url, l.utm_source, l.utm_medium, l.utm_campaign, l.utm_term,
-  l.utm_content, l.landing_page, l.referrer, l.status, f.alert_sent_at, f.alert_attempts, f.alert_held, f.grouped_at, f.reminder_sent_at,
+  l.utm_content, l.landing_page, l.referrer, l.brief, l.status, f.alert_sent_at, f.alert_attempts, f.alert_held, f.grouped_at, f.reminder_sent_at,
   f.due_today_sent_at, f.snoozed_until, f.snooze_count, f.holding_note_sent_at, f.tried_note_sent_at, f.status_changed_at`
 
 let client: postgres.Sql | null = null
@@ -176,11 +177,12 @@ export function createLeadStore(sql: postgres.Sql | null = connection()): LeadSt
       return tx(async (t) => {
         const [row] = await t`
           insert into public.leads (submitted_at, name, company, email, phone, industry, company_size, problems, other_problem, timeline, budget,
-            message, locale, source_url, utm_source, utm_medium, utm_campaign, utm_term, utm_content, landing_page, referrer, ip_hash, user_agent)
+            message, locale, source_url, utm_source, utm_medium, utm_campaign, utm_term, utm_content, landing_page, referrer, brief, ip_hash, user_agent)
           values (${lead.submittedAt}, ${lead.name}, ${lead.company}, ${lead.email}, ${lead.phone ?? null}, ${lead.industry}, ${lead.companySize},
             ${t.json(lead.problems)}, ${lead.otherProblem ?? null}, ${lead.timeline}, ${lead.budget}, ${lead.message ?? null}, ${lead.locale},
             ${lead.sourceUrl ?? null}, ${lead.utm_source ?? null}, ${lead.utm_medium ?? null}, ${lead.utm_campaign ?? null}, ${lead.utm_term ?? null},
-            ${lead.utm_content ?? null}, ${lead.landing_page ?? null}, ${lead.referrer ?? null}, ${meta.ipHash}, ${meta.userAgent})
+            ${lead.utm_content ?? null}, ${lead.landing_page ?? null}, ${lead.referrer ?? null},
+            ${lead.brief ? t.json(lead.brief) : null}, ${meta.ipHash}, ${meta.userAgent})
           on conflict (email, submitted_at) do nothing
           returning id`
         if (!row) return null

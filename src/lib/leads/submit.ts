@@ -14,8 +14,9 @@ export type LeadDeps = {
   mirror?: (lead: Lead) => Promise<void>
 }
 
-export function hashIp(ip: string): string {
-  const salt = process.env.LEAD_IP_SALT ?? process.env.CRON_SECRET ?? ''
+// Without a secret salt an IPv4 hash can be reversed by brute force, so nothing is stored or keyed on it.
+export function hashIp(ip: string, salt = process.env.LEAD_IP_SALT || process.env.CRON_SECRET || ''): string | null {
+  if (salt.length < 16) return null
   return createHash('sha256').update(`${salt}:${ip}`).digest('hex')
 }
 
@@ -76,7 +77,8 @@ export async function handleSubmit(request: Request, deps: LeadDeps): Promise<Re
   const { env, store } = deps
   const ipHash = hashIp(clientIp(request))
   let limited = false
-  if (store) {
+  if (!ipHash) console.error('lead rate limit is off: set LEAD_IP_SALT')
+  else if (store) {
     try {
       limited = await store.rateHit(`lead:${ipHash}`, LEAD_RATE_LIMIT)
     } catch (err) {
@@ -84,7 +86,7 @@ export async function handleSubmit(request: Request, deps: LeadDeps): Promise<Re
     }
   }
   if (limited) {
-    await quietly(() => store!.logEvent({ kind: 'rate_limited', ok: false, ref: ipHash.slice(0, 12) }))
+    await quietly(() => store!.logEvent({ kind: 'rate_limited', ok: false, ref: ipHash!.slice(0, 12) }))
     return Response.json({ error: 'Too many requests.' }, { status: 429 })
   }
 

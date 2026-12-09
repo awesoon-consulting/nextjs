@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import { useTranslations, useLocale } from 'next-intl'
 import { usePathname } from 'next/navigation'
 import Image from 'next/image'
@@ -82,6 +82,17 @@ const SOLUTION_CHALLENGE_MAP: Record<string, string[]> = {
   'ai-operations': ['outgrown', 'manual'],
 }
 
+// The assistant on hub and advertising pages saves the chat here when the visitor ticks "send this chat to Ray".
+function savedBrief(): unknown {
+  for (const store of [sessionStorage, localStorage]) {
+    try {
+      const raw = store.getItem('awesoon:brief')
+      if (raw) return JSON.parse(raw)
+    } catch {}
+  }
+  return undefined
+}
+
 function getPreSelectedChallenges(): string[] {
   if (typeof window === 'undefined') return []
   const referrer = document.referrer
@@ -101,21 +112,14 @@ export default function MultiStepForm() {
   const pathname = usePathname()
 
   const [step, setStep] = useState(1)
-  const [data, setData] = useState<FormData>(initialData)
+  // Step 2 is not rendered on the server, so reading the referrer here cannot cause a hydration mismatch.
+  const [data, setData] = useState<FormData>(() => ({ ...initialData, problems: getPreSelectedChallenges() }))
   const [errors, setErrors] = useState<FormErrors>({})
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [isSuccess, setIsSuccess] = useState(false)
   const [savedOnly, setSavedOnly] = useState(false)
   const [honeypot, setHoneypot] = useState('')
   const [submitError, setSubmitError] = useState<string | null>(null)
-
-  // Pre-select challenges based on referring solution page
-  useEffect(() => {
-    const preSelected = getPreSelectedChallenges()
-    if (preSelected.length > 0) {
-      setData((prev) => ({ ...prev, problems: preSelected }))
-    }
-  }, [])
 
   const progress = ((step - 1) / TOTAL_STEPS) * 100
   // ─── Field helpers ──────────────────────────────────────────────────────────
@@ -182,6 +186,7 @@ export default function MultiStepForm() {
         body: JSON.stringify({
           ...data,
           [HONEYPOT_FIELD]: honeypot,
+          brief: savedBrief(),
           locale,
           submittedAt: new Date().toISOString(),
           sourceUrl: pathname,
