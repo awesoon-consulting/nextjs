@@ -210,3 +210,42 @@ test('confirmation links follow the signup language', async () => {
   assert.match(confirm.body.text, /tapbody\.test\/fr\/tapbody\/confirm/)
   assert.match(confirm.body.text, /tapbody\.test\/fr\/tapbody\/unsubscribe/)
 })
+
+function fakeGuard(allowed = true) {
+  const records: [string, boolean, string][] = []
+  return { records, guard: { allow: async () => allowed, record: async (kind: string, ok: boolean, ref: string) => void records.push([kind, ok, ref]) } }
+}
+
+test('QUOTA: past the daily waitlist email cap nothing is sent, the signup is kept, and the digest hears of it', async () => {
+  const { impl, calls } = fakeFetch(signupRow(true, true))
+  const { records, guard } = fakeGuard(false)
+  const res = await handleSignup(post(good), { ...deps(impl), guard })
+  assert.equal(res.status, 200)
+  assert.equal(calls.filter((c) => c.url === 'https://api.resend.com/emails').length, 0)
+  assert.equal(calls.filter((c) => c.url.includes('/rpc/')).length, 1)
+  assert.deepEqual(records, [['waitlist_capped', false, 'w1']])
+})
+
+test('M4: a failed confirmation send is recorded for the daily digest, without the address', async () => {
+  const { impl } = fakeFetch(signupRow(true, true), false)
+  const { records, guard } = fakeGuard()
+  const res = await handleSignup(post(good), { ...deps(impl), guard })
+  assert.equal(res.status, 200)
+  assert.deepEqual(records, [
+    ['waitlist_confirm', false, 'w1'],
+    ['waitlist_notice', false, 'w1'],
+  ])
+  assert.ok(!JSON.stringify(records).includes('@'))
+})
+
+test('M5: with no notify address set, the notice is skipped and recorded, and the confirmation still goes', async () => {
+  const { impl, calls } = fakeFetch(signupRow(true, true))
+  const { records, guard } = fakeGuard()
+  await handleSignup(post(good), { env: { ...env, notifyTo: null }, fetch: impl, limited: () => false, guard })
+  const emails = calls.filter((c) => c.url === 'https://api.resend.com/emails')
+  assert.equal(emails.length, 1)
+  assert.deepEqual(records, [
+    ['waitlist_confirm', true, 'w1'],
+    ['waitlist_notice', false, 'w1'],
+  ])
+})
