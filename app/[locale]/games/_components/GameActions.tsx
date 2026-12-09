@@ -10,8 +10,9 @@ export default async function GameActions({ game, locale }: { game: GameData; lo
   const t = await getTranslations({ locale, namespace: 'games' })
 
   const stores = [
-    { key: 'appStore', href: appStoreUrl(game), label: t('appStoreSoon'), live: t('appStoreLive') },
-    { key: 'googlePlay', href: googlePlayUrl(game), label: t('googlePlaySoon'), live: t('googlePlayLive') },
+    { key: 'appStore', href: appStoreUrl(game), isLive: storeLinksLive, label: t('appStoreSoon'), live: t('appStoreLive') },
+    // Every game with an Android package is live on Google Play; the App Store waits on review.
+    { key: 'googlePlay', href: googlePlayUrl(game), isLive: true, label: t('googlePlaySoon'), live: t('googlePlayLive') },
   ]
 
   return (
@@ -23,7 +24,7 @@ export default async function GameActions({ game, locale }: { game: GameData; lo
         {t('playInBrowser')}
       </a>
       {stores.map((s) =>
-        storeLinksLive && s.href ? (
+        s.isLive && s.href ? (
           <a
             key={s.key}
             href={s.href}

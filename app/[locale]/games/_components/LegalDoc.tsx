@@ -2,16 +2,20 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { setRequestLocale } from 'next-intl/server'
 import { siteConfig } from '@/src/config/site'
-import type { LegalDoc } from '../_legal/docs'
+import { gamesLegal, type GamesLegalKind } from '../_legal'
 
 const linkClass = 'text-[#7D9CCB] underline underline-offset-4 hover:text-[#FAFAFA]'
 
-export function legalMetadata(doc: LegalDoc): Metadata {
+export async function legalMetadata(params: Promise<{ locale: string }>, kind: GamesLegalKind): Promise<Metadata> {
+  const { locale } = await params
+  const doc = gamesLegal(locale)[kind]
   return { title: doc.title, description: doc.lead }
 }
 
-export function LegalDocPage({ locale, doc }: { locale: string; doc: LegalDoc }) {
+export function LegalDocPage({ locale, kind }: { locale: string; kind: GamesLegalKind }) {
   setRequestLocale(locale)
+  const set = gamesLegal(locale)
+  const doc = set[kind]
   return (
     <div className="min-h-screen bg-surface pt-16">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
@@ -80,14 +84,14 @@ export function LegalDocPage({ locale, doc }: { locale: string; doc: LegalDoc })
 
           <section aria-labelledby="legal-contact">
             <h2 id="legal-contact" className="font-heading font-bold text-2xl text-text-primary mb-4">
-              Contact
+              {set.contact.h}
             </h2>
             <p>
-              Awesoon Technologies Inc., {siteConfig.contact.address}. Email{' '}
+              Awesoon Technologies Inc., {siteConfig.contact.address}. {set.contact.email}{' '}
               <a href={`mailto:${siteConfig.contact.gamesEmail}`} className={linkClass}>
                 {siteConfig.contact.gamesEmail}
               </a>
-              . Our Privacy officer reads every privacy request sent to this address.
+              . {set.contact.officer}
             </p>
             <p className="mt-3">
               {doc.links.map((l, i) => (
