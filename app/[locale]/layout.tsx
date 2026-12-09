@@ -10,6 +10,7 @@ import FloatingCTA from '@/src/components/layout/FloatingCTA'
 import UtmCapture from '@/src/components/layout/UtmCapture'
 import ScrollRevealRoot from '@/src/components/ui/ScrollRevealRoot'
 import { siteConfig } from '@/src/config/site'
+import { OG_IMAGE, ORG_NAME, baseUrl } from '@/src/lib/seo'
 import '@/app/globals.css'
 
 /**
@@ -44,65 +45,32 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>
 }): Promise<Metadata> {
   const { locale } = await params
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL ?? siteConfig.url
+  const t = await getTranslations({ locale })
+  const title = `${siteConfig.name}: ${t('hero.headline')}`
+  const description = t('assistant.subtitle')
 
   return {
     title: {
-      default: `${siteConfig.name},  ${siteConfig.tagline}`,
+      default: title,
       template: `%s | ${siteConfig.name}`,
     },
-    description:
-      'Independent operations consulting for growing manufacturing, distribution, and industrial companies. ERP, CRM, system integration, warehouse automation, and post-launch support.',
-    keywords: [
-      'operations consulting',
-      'ERP implementation',
-      'ERP support',
-      'CRM implementation',
-      'CRM support',
-      'system integration',
-      'warehouse automation',
-      'custom API development',
-      'ecommerce development',
-      'post-launch support',
-      'manufacturing consulting',
-      'distribution operations',
-      'Vancouver operations consulting',
-    ],
-    authors: [{ name: siteConfig.name }],
-    creator: siteConfig.name,
-    metadataBase: new URL(baseUrl),
-    alternates: {
-      canonical: `/${locale}`,
-      languages: {
-        en: '/en',
-        fr: '/fr',
-        es: '/es',
-        'x-default': '/en',
-      },
-    },
+    description,
+    authors: [{ name: 'Ray Rasouli' }],
+    creator: ORG_NAME,
+    metadataBase: new URL(baseUrl()),
     openGraph: {
       type: 'website',
       siteName: siteConfig.name,
-      title: `${siteConfig.name},  ${siteConfig.tagline}`,
-      description:
-        'Independent operations consulting for growing manufacturing, distribution, and industrial companies.',
-      locale: locale,
-      alternateLocale: siteConfig.locales.filter((l) => l !== locale),
-      images: [
-        {
-          url: '/images/og-image.png',
-          width: 1200,
-          height: 630,
-          alt: `${siteConfig.name}, ${siteConfig.tagline}`,
-        },
-      ],
+      title,
+      description,
+      locale,
+      images: [{ ...OG_IMAGE, alt: title }],
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${siteConfig.name},  ${siteConfig.tagline}`,
-      description:
-        'Independent operations consulting for growing manufacturing, distribution, and industrial companies.',
-      images: ['/images/og-image.png'],
+      title,
+      description,
+      images: [OG_IMAGE.url],
     },
     robots: {
       index: true,

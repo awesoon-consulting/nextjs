@@ -2,24 +2,15 @@ import Link from 'next/link'
 import { getTranslations } from 'next-intl/server'
 import type { Metadata } from 'next'
 import ClosingBand from '@/src/components/sections/ClosingBand'
-import { siteConfig } from '@/src/config/site'
 import { TOOL_CSS } from './styles'
+import { baseUrl, pageMetadata, provider } from '@/src/lib/seo'
 
-export const baseUrl = process.env.NEXT_PUBLIC_SITE_URL ?? siteConfig.url
+export { baseUrl }
+
 
 export async function toolMetadata(locale: string, path: string, ns: string): Promise<Metadata> {
   const t = await getTranslations({ locale, namespace: ns })
-  const url = `${baseUrl}/${locale}${path}`
-  return {
-    title: t('title'),
-    description: t('description'),
-    alternates: {
-      canonical: url,
-      languages: { ...Object.fromEntries(siteConfig.locales.map((l) => [l, `${baseUrl}/${l}${path}`])), 'x-default': `${baseUrl}/en${path}` },
-    },
-    openGraph: { type: 'website', url, siteName: siteConfig.name, title: t('title'), description: t('description'), locale, images: [{ url: '/images/og-image.png', width: 1200, height: 630, alt: t('title') }] },
-    twitter: { card: 'summary_large_image', title: t('title'), description: t('description'), images: ['/images/og-image.png'] },
-  }
+  return pageMetadata(locale, path, t('title'), t('description'))
 }
 
 export function JsonLd({ data }: { data: object }) {
@@ -40,13 +31,13 @@ export function appLd(locale: string, path: string, name: string, description: s
     '@type': 'WebApplication',
     name,
     description,
-    url: `${baseUrl}/${locale}${path}`,
+    url: `${baseUrl()}/${locale}${path}`,
     inLanguage: locale,
     applicationCategory: 'BusinessApplication',
     operatingSystem: 'Any',
     isAccessibleForFree: true,
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'CAD' },
-    publisher: { '@type': 'Organization', name: siteConfig.name, url: baseUrl, founder: { '@type': 'Person', name: 'Ray Rasouli' } },
+    publisher: provider(),
   }
 }
 

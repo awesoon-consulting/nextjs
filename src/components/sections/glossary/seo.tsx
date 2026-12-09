@@ -1,19 +1,10 @@
 import type { Metadata } from 'next'
-import { siteConfig } from '@/src/config/site'
+import { pageMetadata } from '@/src/lib/seo'
 
-export const baseUrl = () => process.env.NEXT_PUBLIC_SITE_URL ?? siteConfig.url
+export { baseUrl } from '@/src/lib/seo'
 
 export function pageMeta(locale: string, path: string, title: string, description: string, type: 'website' | 'article' = 'website'): Metadata {
-  return {
-    title,
-    description,
-    alternates: {
-      canonical: `/${locale}${path}`,
-      languages: { en: `/en${path}`, fr: `/fr${path}`, es: `/es${path}`, 'x-default': `/en${path}` },
-    },
-    openGraph: { type, title, description, url: `/${locale}${path}`, siteName: siteConfig.name, locale },
-    twitter: { card: 'summary_large_image', title, description },
-  }
+  return pageMetadata(locale, path, title, description, { type })
 }
 
 export function JsonLd({ data }: { data: object }) {
