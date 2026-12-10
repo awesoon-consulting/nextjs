@@ -12,7 +12,7 @@ export const siteConfig = {
   contact: {
     email: 'ray.rasouli@awesoontechnologies.com',
     privacyEmail: 'privacy@awesoontechnologies.com',
-    gamesEmail: 'games@awesoontechnologies.com',
+    gamesEmail: 'support@awesoontechnologies.com',
     address: '4609-1480 Howe Street, Vancouver, BC, Canada',
   },
 
