@@ -9,6 +9,16 @@ const intlMiddleware = createMiddleware({
   alternateLinks: false,
 })
 
+// Store listings (App Store Marketing/Support URL, Play Console website,
+// AdMob's app-ads.txt domain check) point at these exact bare paths. Google's
+// and Apple's crawlers for those checks do not follow redirects, so these
+// paths must answer 200 at the literal URL on file, never a 307 to /en/...
+const STORE_LISTING_PATHS = new Set(
+  ['support', 'privacy', 'terms', 'amber-drawers', 'livery-lanes', 'chasework', 'ringline', 'corbel'].map(
+    (slug) => `/games/${slug}`
+  )
+)
+
 export default function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl
 
@@ -21,6 +31,16 @@ export default function proxy(request: NextRequest) {
     const res = NextResponse.redirect(url, 308)
     res.headers.set('Cache-Control', 'public, max-age=31536000, immutable')
     return res
+  }
+
+  if (STORE_LISTING_PATHS.has(pathname)) {
+    const url = request.nextUrl.clone()
+    url.pathname = `/${siteConfig.defaultLocale}${pathname}`
+    const response = NextResponse.rewrite(url)
+    if (!pathname.startsWith('/api')) {
+      response.headers.set('CDN-Cache-Control', 'public, s-maxage=3600, stale-while-revalidate=86400')
+    }
+    return response
   }
 
   const response = intlMiddleware(request)
