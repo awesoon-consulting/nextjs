@@ -78,43 +78,43 @@ export const games: GameData[] = [
     ageRating: '4+',
     players: 'One player',
     price: 'Free',
-    sessionLength: 'No timer, as long as you like',
-    tagline: 'A sorting puzzle in a cabinet',
+    sessionLength: 'One endless run against the clock',
+    tagline: 'An endless sorting puzzle',
     heroBlurb:
-      'Pour tinctures between glass vessels in an apothecary cabinet until every colour sits in one vessel. Then the shelf slides into a drawer that closes with a knock. There is no timer and no lives.',
+      'Pour tinctures between glass vessels in an apothecary shop until every colour sits in one glass. Each sorted shelf jumbles into a harder one, and each solve buys time for the next, so quick, tidy pours keep the run going.',
     howToPlay: [
       {
         title: 'Drag or tap to pour',
-        body: 'Drag a vessel over another, or tap one and then the other. The run of matching colour on top pours across, as far as the space allows.',
+        body: 'Drag a glass over another, or tap one and then the other. The run of matching colour on top pours across, as far as the space allows.',
       },
       {
-        title: 'Sort the shelf',
-        body: 'Fill each vessel with a single colour and the shelf slides into a drawer.',
+        title: 'Beat the clock',
+        body: 'Sort a shelf and it jumbles into a harder one on the same screen. The time you have left carries over, and each solve adds more.',
       },
       {
         title: 'Meet new rules',
-        body: 'Clouded layers, tall flasks, decanters that only pour out and funnel jars that only take in arrive one at a time, then they combine.',
+        body: 'Clouded layers, glasses of different heights, decanters that only pour out and funnel jars that only take in arrive as the run goes on.',
       },
     ],
     features: [
-      'Every drawer is built backwards from a finished shelf, so every one can be solved',
-      'Unlimited free undo, and a hint that tells you its cost first',
-      'A cabinet that keeps every drawer you have filled, with stars, plus a daily puzzle',
-      'Symbols mode marks every tincture with its own mark for colour-blind play',
+      'Every shelf is built backwards from a finished one, so every one can be solved, and a pour that would corner you is poured back',
+      'Your score climbs with every shelf, and your best is kept to beat',
+      'A daily drawer each day, with a private calendar of the days you played',
+      'Unlimited undo, a hint when you want one, and Symbols mode for colour-blind play',
     ],
     whoFor: [
-      'People who like to sort things out without a clock',
-      'Players who want to undo freely and take their time',
+      'Players who like a puzzle with a clock on it',
+      'Anyone who wants to beat their own best score',
       'Colour-blind players, with a symbols mode built in',
     ],
     faq: [
       {
         q: 'Is there a timer?',
-        a: 'No. There is no timer and no lives, and undo is free and unlimited.',
+        a: 'Yes. Play is one endless run against the clock. Each shelf you sort buys time for the next, and the time you have left carries over.',
       },
       {
-        q: 'Can every drawer be solved?',
-        a: 'Yes. Each one is built backwards from a finished shelf.',
+        q: 'Can every shelf be solved?',
+        a: 'Yes. Each one is built backwards from a finished shelf, and a pour that would corner you is poured back.',
       },
       {
         q: 'Does it work offline?',
@@ -122,49 +122,74 @@ export const games: GameData[] = [
       },
     ],
     seoSummary:
-      'Amber Drawers is a free sorting puzzle set in an apothecary cabinet. Pour tinctures between glass vessels and fill the drawers, with no timer and no lives. Offline, no account.',
-    keywords: ['sorting puzzle', 'color sort', 'potion puzzle', 'no timer', 'offline game'],
-    screenshots: [],
+      'Amber Drawers is a free sorting puzzle set in an apothecary shop. Pour tinctures between glasses, sort shelf after shelf against the clock and beat your best score. Offline, no account.',
+    keywords: ['sorting puzzle', 'color sort', 'potion puzzle', 'timed puzzle', 'offline game'],
+    screenshots: [
+      {
+        src: '/images/games/amber-drawers/01.webp',
+        alt: 'Home screen with a tall vessel of stacked colours and the Play button',
+      },
+      {
+        src: '/images/games/amber-drawers/02.webp',
+        alt: 'A shelf of glass vessels mid-sort, with the clock and score at the top',
+      },
+      {
+        src: '/images/games/amber-drawers/03.webp',
+        alt: 'One vessel pouring cream tincture into another',
+      },
+      {
+        src: '/images/games/amber-drawers/04.webp',
+        alt: 'A harder shelf with glasses of different heights and clouded layers',
+      },
+      {
+        src: '/images/games/amber-drawers/05.webp',
+        alt: 'The end of a run: out of time, with the score, best, shelves cleared and moves',
+      },
+      {
+        src: '/images/games/amber-drawers/06.webp',
+        alt: 'The daily puzzle with a calendar of the days played',
+      },
+    ],
     translations: {
       fr: {
-        tagline: 'Un puzzle de tri dans une armoire',
         category: 'Puzzle de tri',
-        sessionLength: 'Sans minuteur, à votre rythme',
+        sessionLength: 'Une partie sans fin, contre la montre',
+        tagline: 'Un puzzle de tri sans fin',
         heroBlurb:
-          "Versez des teintures entre des flacons de verre dans une armoire d'apothicaire, jusqu'à ce que chaque couleur soit dans un seul flacon. L'étagère glisse alors dans un tiroir qui se ferme d'un petit coup sec. Pas de minuteur, pas de vies.",
+          "Versez des teintures entre des flacons de verre dans une boutique d'apothicaire, jusqu'à ce que chaque couleur soit dans un seul flacon. Chaque étagère triée se mélange en une plus difficile, et chaque réussite vous donne du temps pour la suivante : des versements rapides et propres font durer la partie.",
         howToPlay: [
           {
             title: 'Glissez ou touchez pour verser',
             body: "Glissez un flacon sur un autre, ou touchez l'un puis l'autre. La série de la même couleur, au-dessus, se verse aussi loin que la place le permet.",
           },
           {
-            title: "Triez l'étagère",
-            body: "Remplissez chaque flacon d'une seule couleur et l'étagère glisse dans un tiroir.",
+            title: 'Battez la montre',
+            body: 'Triez une étagère et elle se mélange en une plus difficile, sur le même écran. Le temps qui reste est conservé, et chaque réussite en ajoute.',
           },
           {
             title: 'Découvrez de nouvelles règles',
-            body: "Couches troubles, flacons hauts, carafes qui ne font que verser et entonnoirs qui ne font que recevoir arrivent une à une, puis se combinent.",
+            body: 'Couches troubles, flacons de hauteurs différentes, carafes qui ne font que verser et entonnoirs qui ne font que recevoir arrivent au fil de la partie.',
           },
         ],
         features: [
-          "Chaque tiroir est construit à rebours à partir d'une étagère terminée, donc chacun a une solution",
-          "Annulation illimitée et gratuite, et un indice qui annonce son coût d'abord",
-          "Une armoire qui garde chaque tiroir rempli, avec ses étoiles, et un puzzle quotidien",
-          "Un mode symboles marque chaque teinture d'un signe propre, pour les joueurs daltoniens",
+          "Chaque étagère est construite à rebours à partir d'une étagère terminée, donc chacune a une solution, et un versement qui vous bloquerait est annulé",
+          'Votre score monte à chaque étagère, et votre record est gardé pour être battu',
+          'Un tiroir du jour chaque jour, avec un calendrier privé des jours joués',
+          'Annulation illimitée, un indice quand vous le voulez, et un mode symboles pour les joueurs daltoniens',
         ],
         whoFor: [
-          'Ceux qui aiment mettre de l\'ordre sans chronomètre',
-          'Les joueurs qui veulent annuler librement et prendre leur temps',
+          'Ceux qui aiment un puzzle avec un chrono',
+          'Ceux qui veulent battre leur propre record',
           'Les joueurs daltoniens, avec un mode symboles intégré',
         ],
         faq: [
           {
             q: 'Y a-t-il un minuteur ?',
-            a: "Non. Ni minuteur ni vies, et l'annulation est gratuite et illimitée.",
+            a: 'Oui. Le jeu est une partie sans fin contre la montre. Chaque étagère triée donne du temps pour la suivante, et le temps qui reste est conservé.',
           },
           {
-            q: 'Chaque tiroir a-t-il une solution ?',
-            a: "Oui. Chacun est construit à rebours à partir d'une étagère terminée.",
+            q: 'Chaque étagère a-t-elle une solution ?',
+            a: "Oui. Chacune est construite à rebours à partir d'une étagère terminée, et un versement qui vous bloquerait est annulé.",
           },
           {
             q: 'Le jeu fonctionne-t-il hors ligne ?',
@@ -172,48 +197,73 @@ export const games: GameData[] = [
           },
         ],
         seoSummary:
-          "Amber Drawers est un puzzle de tri gratuit dans une armoire d'apothicaire. Versez les teintures entre des flacons de verre et remplissez les tiroirs, sans minuteur ni vies. Hors ligne, sans compte.",
-        screenshots: [],
+          "Amber Drawers est un puzzle de tri gratuit dans une boutique d'apothicaire. Versez les teintures entre des flacons, triez étagère après étagère contre la montre et battez votre record. Hors ligne, sans compte.",
+        screenshots: [
+          {
+            src: '/images/games/amber-drawers/01.webp',
+            alt: "Écran d'accueil avec un grand flacon de couleurs empilées et le bouton Jouer",
+          },
+          {
+            src: '/images/games/amber-drawers/02.webp',
+            alt: 'Une étagère de flacons en cours de tri, avec le chrono et le score en haut',
+          },
+          {
+            src: '/images/games/amber-drawers/03.webp',
+            alt: 'Un flacon qui verse une teinture crème dans un autre',
+          },
+          {
+            src: '/images/games/amber-drawers/04.webp',
+            alt: 'Une étagère plus difficile, avec des flacons de hauteurs différentes et des couches troubles',
+          },
+          {
+            src: '/images/games/amber-drawers/05.webp',
+            alt: "La fin d'une partie : temps écoulé, avec le score, le record, les étagères terminées et les coups",
+          },
+          {
+            src: '/images/games/amber-drawers/06.webp',
+            alt: 'Le puzzle du jour avec un calendrier des jours joués',
+          },
+        ],
       },
       es: {
-        tagline: 'Un puzle de clasificar en un armario',
         category: 'Puzle de clasificar',
-        sessionLength: 'Sin temporizador, a tu ritmo',
+        sessionLength: 'Una partida sin fin contra el reloj',
+        tagline: 'Un puzle de clasificar sin fin',
         heroBlurb:
-          'Vierte tinturas entre frascos de vidrio en un armario de boticario hasta que cada color quede en un solo frasco. Entonces la balda se desliza hasta un cajón que se cierra con un golpe seco. No hay temporizador ni vidas.',
+          'Vierte tinturas entre frascos de vidrio en una botica hasta que cada color quede en un solo frasco. Cada balda ordenada se mezcla en una más difícil, y cada acierto te da tiempo para la siguiente, así que verter rápido y limpio mantiene viva la partida.',
         howToPlay: [
           {
             title: 'Arrastra o toca para verter',
             body: 'Arrastra un frasco sobre otro, o toca uno y luego el otro. La tanda de color igual de arriba se vierte hasta donde haya sitio.',
           },
           {
-            title: 'Ordena la balda',
-            body: 'Llena cada frasco con un solo color y la balda se desliza hasta un cajón.',
+            title: 'Gana al reloj',
+            body: 'Ordena una balda y se mezcla en una más difícil en la misma pantalla. El tiempo que te queda se conserva, y cada acierto suma más.',
           },
           {
             title: 'Descubre reglas nuevas',
-            body: 'Capas turbias, frascos altos, garrafas que solo vierten y embudos que solo reciben llegan de una en una, y luego se combinan.',
+            body: 'Capas turbias, frascos de distintas alturas, garrafas que solo vierten y embudos que solo reciben llegan a medida que avanza la partida.',
           },
         ],
         features: [
-          'Cada cajón se construye hacia atrás desde una balda terminada, así que todos tienen solución',
-          'Deshacer sin límite y gratis, y una pista que te dice primero lo que cuesta',
-          'Un armario que guarda cada cajón que llenas, con estrellas, y un puzle diario',
-          'Un modo de símbolos marca cada tintura con su propia señal para jugadores daltónicos',
+          'Cada balda se construye hacia atrás desde una terminada, así que todas tienen solución, y un vertido que te dejaría sin salida se deshace',
+          'Tu puntuación sube con cada balda, y tu récord se guarda para batirlo',
+          'Un cajón diario cada día, con un calendario privado de los días jugados',
+          'Deshacer sin límite, una pista cuando la quieras y un modo de símbolos para jugadores daltónicos',
         ],
         whoFor: [
-          'Quien disfruta ordenando sin reloj',
-          'Jugadores que quieren deshacer con libertad y tomarse su tiempo',
+          'Quien disfruta de un puzle con reloj',
+          'Quien quiere batir su propio récord',
           'Jugadores daltónicos, con un modo de símbolos incluido',
         ],
         faq: [
           {
             q: '¿Hay temporizador?',
-            a: 'No. No hay temporizador ni vidas, y deshacer es gratis y sin límite.',
+            a: 'Sí. El juego es una partida sin fin contra el reloj. Cada balda ordenada da tiempo para la siguiente, y el tiempo que te queda se conserva.',
           },
           {
-            q: '¿Todos los cajones tienen solución?',
-            a: 'Sí. Cada uno se construye hacia atrás desde una balda terminada.',
+            q: '¿Todas las baldas tienen solución?',
+            a: 'Sí. Cada una se construye hacia atrás desde una terminada, y un vertido que te dejaría sin salida se deshace.',
           },
           {
             q: '¿Funciona sin conexión?',
@@ -221,8 +271,33 @@ export const games: GameData[] = [
           },
         ],
         seoSummary:
-          'Amber Drawers es un puzle gratuito de clasificar en un armario de boticario. Vierte tinturas entre frascos de vidrio y llena los cajones, sin temporizador ni vidas. Sin conexión y sin cuenta.',
-        screenshots: [],
+          'Amber Drawers es un puzle gratuito de clasificar en una botica. Vierte tinturas entre frascos, ordena balda tras balda contra el reloj y bate tu récord. Sin conexión y sin cuenta.',
+        screenshots: [
+          {
+            src: '/images/games/amber-drawers/01.webp',
+            alt: 'Pantalla de inicio con un frasco alto de colores apilados y el botón Jugar',
+          },
+          {
+            src: '/images/games/amber-drawers/02.webp',
+            alt: 'Una balda de frascos a medio ordenar, con el reloj y la puntuación arriba',
+          },
+          {
+            src: '/images/games/amber-drawers/03.webp',
+            alt: 'Un frasco vierte tintura crema en otro',
+          },
+          {
+            src: '/images/games/amber-drawers/04.webp',
+            alt: 'Una balda más difícil con frascos de distintas alturas y capas turbias',
+          },
+          {
+            src: '/images/games/amber-drawers/05.webp',
+            alt: 'El final de una partida: sin tiempo, con la puntuación, el récord, las baldas completadas y los movimientos',
+          },
+          {
+            src: '/images/games/amber-drawers/06.webp',
+            alt: 'El puzle diario con un calendario de los días jugados',
+          },
+        ],
       },
     },
   },
@@ -284,7 +359,32 @@ export const games: GameData[] = [
     seoSummary:
       'Livery Lanes is a free arcade driving game. Swipe to change lane, thread the gaps, chain close calls and collect coins for new liveries. A new road every day. Offline, no account.',
     keywords: ['driving game', 'lane game', 'arcade racer', 'daily road', 'offline game'],
-    screenshots: [],
+    screenshots: [
+      {
+        src: '/images/games/livery-lanes/01.webp',
+        alt: 'Title screen with the car on the road and the Go button',
+      },
+      {
+        src: '/images/games/livery-lanes/02.webp',
+        alt: 'The car between lanes with coins on the road ahead',
+      },
+      {
+        src: '/images/games/livery-lanes/03.webp',
+        alt: 'Coins lined up along the lane',
+      },
+      {
+        src: '/images/games/livery-lanes/04.webp',
+        alt: 'A new best distance at the end of a run',
+      },
+      {
+        src: '/images/games/livery-lanes/05.webp',
+        alt: 'The garage with liveries and their coin prices',
+      },
+      {
+        src: '/images/games/livery-lanes/06.webp',
+        alt: 'The daily road, the same for everyone, with a calendar',
+      },
+    ],
     translations: {
       fr: {
         tagline: 'Passez la brèche, battez votre record',
@@ -332,7 +432,32 @@ export const games: GameData[] = [
         ],
         seoSummary:
           "Livery Lanes est un jeu d'arcade de conduite gratuit. Glissez pour changer de voie, passez les brèches, enchaînez les frôlements et gagnez des pièces pour de nouvelles livrées. Une nouvelle route chaque jour. Hors ligne, sans compte.",
-        screenshots: [],
+        screenshots: [
+          {
+            src: '/images/games/livery-lanes/01.webp',
+            alt: 'Écran titre avec la voiture sur la route et le bouton Go',
+          },
+          {
+            src: '/images/games/livery-lanes/02.webp',
+            alt: 'La voiture entre les voies, avec des pièces sur la route devant',
+          },
+          {
+            src: '/images/games/livery-lanes/03.webp',
+            alt: 'Des pièces alignées le long de la voie',
+          },
+          {
+            src: '/images/games/livery-lanes/04.webp',
+            alt: "Un nouveau record de distance à la fin d'une course",
+          },
+          {
+            src: '/images/games/livery-lanes/05.webp',
+            alt: 'Le garage, avec les livrées et leur prix en pièces',
+          },
+          {
+            src: '/images/games/livery-lanes/06.webp',
+            alt: 'La route du jour, la même pour tous, avec un calendrier',
+          },
+        ],
       },
       es: {
         tagline: 'Cuélate por el hueco, supera tu marca',
@@ -380,7 +505,32 @@ export const games: GameData[] = [
         ],
         seoSummary:
           'Livery Lanes es un juego arcade de conducción gratuito. Desliza para cambiar de carril, pasa por los huecos, encadena rozones y gana monedas para nuevas decoraciones. Una carretera nueva cada día. Sin conexión y sin cuenta.',
-        screenshots: [],
+        screenshots: [
+          {
+            src: '/images/games/livery-lanes/01.webp',
+            alt: 'Pantalla de título con el coche en la carretera y el botón Go',
+          },
+          {
+            src: '/images/games/livery-lanes/02.webp',
+            alt: 'El coche entre carriles con monedas en la carretera',
+          },
+          {
+            src: '/images/games/livery-lanes/03.webp',
+            alt: 'Monedas en fila a lo largo del carril',
+          },
+          {
+            src: '/images/games/livery-lanes/04.webp',
+            alt: 'Una nueva mejor distancia al final de una carrera',
+          },
+          {
+            src: '/images/games/livery-lanes/05.webp',
+            alt: 'El garaje con las decoraciones y su precio en monedas',
+          },
+          {
+            src: '/images/games/livery-lanes/06.webp',
+            alt: 'La carretera del día, la misma para todos, con un calendario',
+          },
+        ],
       },
     },
   },
@@ -442,7 +592,32 @@ export const games: GameData[] = [
     seoSummary:
       'Chasework is a free daily word chain set in a letterpress print shop. Tap wooden type to spell six linked words, one-handed. Offline, no account.',
     keywords: ['word game', 'word chain', 'daily word', 'letterpress', 'offline game'],
-    screenshots: [],
+    screenshots: [
+      {
+        src: '/images/games/chasework/01.webp',
+        alt: "Home screen with the best score, the next goal and today's first letter",
+      },
+      {
+        src: '/images/games/chasework/02.webp',
+        alt: 'A chain in progress, five of six words spelled in wooden type',
+      },
+      {
+        src: '/images/games/chasework/03.webp',
+        alt: 'A finished run with the score and the chain of words',
+      },
+      {
+        src: '/images/games/chasework/04.webp',
+        alt: 'Timed mode with the clock running',
+      },
+      {
+        src: '/images/games/chasework/05.webp',
+        alt: 'The progress screen with a calendar of the days played',
+      },
+      {
+        src: '/images/games/chasework/06.webp',
+        alt: 'The rule: the last letter of one word starts the next',
+      },
+    ],
     translations: {
       fr: {
         tagline: 'Une chaîne de mots quotidienne, à toucher',
@@ -490,7 +665,32 @@ export const games: GameData[] = [
         ],
         seoSummary:
           "Chasework est une chaîne de mots quotidienne gratuite dans une imprimerie typographique. Touchez des caractères en bois pour épeler six mots liés, d'une seule main. Hors ligne, sans compte.",
-        screenshots: [],
+        screenshots: [
+          {
+            src: '/images/games/chasework/01.webp',
+            alt: "Écran d'accueil avec le meilleur score, le prochain objectif et la première lettre du jour",
+          },
+          {
+            src: '/images/games/chasework/02.webp',
+            alt: 'Une chaîne en cours, cinq mots sur six composés en caractères de bois',
+          },
+          {
+            src: '/images/games/chasework/03.webp',
+            alt: 'Une partie terminée, avec le score et la chaîne de mots',
+          },
+          {
+            src: '/images/games/chasework/04.webp',
+            alt: 'Le mode chrono, avec le temps qui défile',
+          },
+          {
+            src: '/images/games/chasework/05.webp',
+            alt: "L'écran de progression avec un calendrier des jours joués",
+          },
+          {
+            src: '/images/games/chasework/06.webp',
+            alt: "La règle : la dernière lettre d'un mot commence le suivant",
+          },
+        ],
       },
       es: {
         tagline: 'Una cadena de palabras diaria, a toques',
@@ -538,7 +738,32 @@ export const games: GameData[] = [
         ],
         seoSummary:
           'Chasework es una cadena de palabras diaria y gratuita en una imprenta tipográfica. Toca tipos de madera para deletrear seis palabras enlazadas, con una sola mano. Sin conexión y sin cuenta.',
-        screenshots: [],
+        screenshots: [
+          {
+            src: '/images/games/chasework/01.webp',
+            alt: 'Pantalla de inicio con la mejor puntuación, la próxima meta y la primera letra del día',
+          },
+          {
+            src: '/images/games/chasework/02.webp',
+            alt: 'Una cadena en curso, cinco de seis palabras compuestas con tipos de madera',
+          },
+          {
+            src: '/images/games/chasework/03.webp',
+            alt: 'Una partida terminada con la puntuación y la cadena de palabras',
+          },
+          {
+            src: '/images/games/chasework/04.webp',
+            alt: 'El modo contrarreloj con el reloj en marcha',
+          },
+          {
+            src: '/images/games/chasework/05.webp',
+            alt: 'La pantalla de progreso con un calendario de los días jugados',
+          },
+          {
+            src: '/images/games/chasework/06.webp',
+            alt: 'La regla: la última letra de una palabra empieza la siguiente',
+          },
+        ],
       },
     },
   },
@@ -600,7 +825,28 @@ export const games: GameData[] = [
     seoSummary:
       'Ringline is a free line puzzle laid in glazed tiles. Join every pair of stations, fill the board and close the ring, with no timer and no way to lose. Offline, no account.',
     keywords: ['line puzzle', 'path puzzle', 'connect puzzle', 'no timer', 'offline game'],
-    screenshots: [],
+    screenshots: [
+      {
+        src: '/images/games/ringline/01.webp',
+        alt: 'Home screen with the ring of boards and the Play button',
+      },
+      {
+        src: '/images/games/ringline/02.webp',
+        alt: 'A board of glazed tiles with pairs of stations to join',
+      },
+      {
+        src: '/images/games/ringline/03.webp',
+        alt: 'A solved board with three stars and the tickets earned',
+      },
+      {
+        src: '/images/games/ringline/04.webp',
+        alt: 'The ring map, stop by stop',
+      },
+      {
+        src: '/images/games/ringline/05.webp',
+        alt: 'The depot, where tickets buy new looks for stations and walls',
+      },
+    ],
     translations: {
       fr: {
         tagline: 'Reliez les stations, remplissez le plateau',
@@ -648,7 +894,28 @@ export const games: GameData[] = [
         ],
         seoSummary:
           "Ringline est un puzzle de lignes gratuit posé sur des carreaux émaillés. Reliez chaque paire de stations, remplissez le plateau et fermez la boucle, sans minuteur ni moyen de perdre. Hors ligne, sans compte.",
-        screenshots: [],
+        screenshots: [
+          {
+            src: '/images/games/ringline/01.webp',
+            alt: "Écran d'accueil avec l'anneau des plateaux et le bouton Jouer",
+          },
+          {
+            src: '/images/games/ringline/02.webp',
+            alt: 'Un plateau de carreaux vernissés avec des paires de stations à relier',
+          },
+          {
+            src: '/images/games/ringline/03.webp',
+            alt: 'Un plateau résolu avec trois étoiles et les tickets gagnés',
+          },
+          {
+            src: '/images/games/ringline/04.webp',
+            alt: "La carte de l'anneau, arrêt par arrêt",
+          },
+          {
+            src: '/images/games/ringline/05.webp',
+            alt: 'Le dépôt, où les tickets achètent de nouveaux styles pour les stations et les murs',
+          },
+        ],
       },
       es: {
         tagline: 'Une estaciones, llena el tablero',
@@ -696,7 +963,28 @@ export const games: GameData[] = [
         ],
         seoSummary:
           'Ringline es un puzle de líneas gratuito sobre azulejos vidriados. Une cada pareja de estaciones, llena el tablero y cierra el anillo, sin temporizador ni forma de perder. Sin conexión y sin cuenta.',
-        screenshots: [],
+        screenshots: [
+          {
+            src: '/images/games/ringline/01.webp',
+            alt: 'Pantalla de inicio con el anillo de tableros y el botón Jugar',
+          },
+          {
+            src: '/images/games/ringline/02.webp',
+            alt: 'Un tablero de azulejos esmaltados con pares de estaciones que unir',
+          },
+          {
+            src: '/images/games/ringline/03.webp',
+            alt: 'Un tablero resuelto con tres estrellas y los tickets ganados',
+          },
+          {
+            src: '/images/games/ringline/04.webp',
+            alt: 'El mapa del anillo, parada a parada',
+          },
+          {
+            src: '/images/games/ringline/05.webp',
+            alt: 'El depósito, donde los tickets compran nuevos estilos para estaciones y muros',
+          },
+        ],
       },
     },
   },
@@ -758,7 +1046,28 @@ export const games: GameData[] = [
     seoSummary:
       'Corbel is a free one-tap stacker drawn on a drafting sheet. Drop slabs, cut the overhang and climb to a new height every day. Offline, no account.',
     keywords: ['stacking game', 'one tap game', 'tower stacker', 'daily challenge', 'offline game'],
-    screenshots: [],
+    screenshots: [
+      {
+        src: '/images/games/corbel/01.webp',
+        alt: 'Home screen with Play, the daily tower and a short goal',
+      },
+      {
+        src: '/images/games/corbel/02.webp',
+        alt: 'A slab sliding across the sheet above the tower',
+      },
+      {
+        src: '/images/games/corbel/03.webp',
+        alt: 'The overhang cut away after a drop',
+      },
+      {
+        src: '/images/games/corbel/04.webp',
+        alt: 'The end of a run with the tower height and a new best',
+      },
+      {
+        src: '/images/games/corbel/05.webp',
+        alt: 'The sheets screen: Vellum, Trace, Blueprint and Mylar',
+      },
+    ],
     translations: {
       fr: {
         tagline: 'Déposez les dalles. Coupez le débord.',
@@ -806,7 +1115,28 @@ export const games: GameData[] = [
         ],
         seoSummary:
           "Corbel est un jeu d'empilement gratuit à une touche, dessiné sur une planche d'architecte. Déposez les dalles, coupez le débord et grimpez à une nouvelle hauteur chaque jour. Hors ligne, sans compte.",
-        screenshots: [],
+        screenshots: [
+          {
+            src: '/images/games/corbel/01.webp',
+            alt: "Écran d'accueil avec Jouer, la tour du jour et un petit objectif",
+          },
+          {
+            src: '/images/games/corbel/02.webp',
+            alt: 'Une dalle qui glisse sur la feuille au-dessus de la tour',
+          },
+          {
+            src: '/images/games/corbel/03.webp',
+            alt: 'Le débord découpé après une chute',
+          },
+          {
+            src: '/images/games/corbel/04.webp',
+            alt: "La fin d'une partie, avec la hauteur de la tour et un nouveau record",
+          },
+          {
+            src: '/images/games/corbel/05.webp',
+            alt: "L'écran des feuilles : Vellum, Trace, Blueprint et Mylar",
+          },
+        ],
       },
       es: {
         tagline: 'Suelta losas. Corta el saliente.',
@@ -854,7 +1184,28 @@ export const games: GameData[] = [
         ],
         seoSummary:
           'Corbel es un juego gratuito de apilar de un toque dibujado en una hoja de arquitecto. Suelta losas, corta el saliente y sube a una altura nueva cada día. Sin conexión y sin cuenta.',
-        screenshots: [],
+        screenshots: [
+          {
+            src: '/images/games/corbel/01.webp',
+            alt: 'Pantalla de inicio con Jugar, la torre del día y una meta corta',
+          },
+          {
+            src: '/images/games/corbel/02.webp',
+            alt: 'Una losa se desliza por la hoja sobre la torre',
+          },
+          {
+            src: '/images/games/corbel/03.webp',
+            alt: 'El voladizo cortado tras soltar una losa',
+          },
+          {
+            src: '/images/games/corbel/04.webp',
+            alt: 'El final de una partida con la altura de la torre y un nuevo récord',
+          },
+          {
+            src: '/images/games/corbel/05.webp',
+            alt: 'La pantalla de hojas: Vellum, Trace, Blueprint y Mylar',
+          },
+        ],
       },
     },
   },
@@ -1703,7 +2054,7 @@ export const games: GameData[] = [
   },
 ]
 
-export const storeLinksLive = false
+export const storeLinksLive = true
 
 export function appStoreUrl(game: GameData): string | null {
   return game.appleId ? `https://apps.apple.com/app/id${game.appleId}` : null
