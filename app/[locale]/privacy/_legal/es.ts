@@ -41,7 +41,7 @@ export const es: SiteLegalSet = {
         id: 'use',
         h: "3. Cómo lo usamos",
         list: [
-          "Para responder a tu consulta. Ray Rasouli lee cada consulta, y nos enviamos un aviso por correo cuando llega una para responderla rápido.",
+          "Para responder a tu consulta. Nuestro equipo lee cada consulta, y nos enviamos un aviso por correo cuando llega una para responderla rápido.",
           "Para enviar los correos de la lista de espera, solo después de que confirmes tu dirección de correo. Cada correo de la lista de espera tiene un enlace para darte de baja.",
           "Para entender, en conjunto, qué tipos de empresas nos contactan y qué necesitan.",
           "Para ver cómo se usa el sitio y mejorarlo, con tu consentimiento de analítica.",
@@ -117,7 +117,7 @@ export const es: SiteLegalSet = {
         id: 'contact',
         h: "9. Contacto y responsable de privacidad",
         p: [
-          "Nuestro responsable de privacidad es Ray Rasouli. Escribe a {privacyEmail}, o por correo postal a Awesoon Technologies Inc., a la atención del responsable de privacidad, {address}.",
+          "Tenemos un responsable de privacidad designado. Escribe a {privacyEmail}, o por correo postal a Awesoon Technologies Inc., a la atención del responsable de privacidad, {address}.",
         ],
       },
       {
@@ -146,7 +146,7 @@ export const es: SiteLegalSet = {
         id: 'site',
         h: "2. Para qué sirve el sitio",
         p: [
-          "Awesoon es una firma dirigida por su dueño. En este sitio describimos nuestros servicios (consultoría de operaciones, desarrollo de software, automatización e integración, ERP y CRM, diseño, publicidad y soporte continuo), publicamos guías, herramientas y datos públicos gratuitos, mostramos nuestros juegos y recibimos consultas, solicitudes de diagnóstico de sistemas e inscripciones a las listas de espera de Ownvane y TapBody.",
+          "Awesoon es una firma de sistemas. En este sitio describimos nuestros servicios (consultoría de operaciones, desarrollo de software, automatización e integración, ERP y CRM, diseño, publicidad y soporte continuo), publicamos guías, herramientas y datos públicos gratuitos, mostramos nuestros juegos y recibimos consultas, solicitudes de diagnóstico de sistemas e inscripciones a las listas de espera de Ownvane y TapBody.",
           "El sitio sirve para informar y para ponerse en contacto. Nada en él es una oferta de trabajo. El trabajo empieza solo cuando ambas partes firmamos un acuerdo.",
         ],
       },

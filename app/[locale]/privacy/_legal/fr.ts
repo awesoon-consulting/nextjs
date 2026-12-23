@@ -41,7 +41,7 @@ export const fr: SiteLegalSet = {
         id: 'use',
         h: "3. Comment nous les utilisons",
         list: [
-          "Pour répondre à votre demande. Ray Rasouli lit chaque demande, et nous nous envoyons un avis par courriel à l'arrivée de chacune afin d'y répondre rapidement.",
+          "Pour répondre à votre demande. Notre équipe lit chaque demande, et nous nous envoyons un avis par courriel à l'arrivée de chacune afin d'y répondre rapidement.",
           "Pour envoyer les courriels de la liste d'attente, seulement après que vous avez confirmé votre adresse courriel. Chaque courriel de la liste d'attente contient un lien de désabonnement.",
           "Pour comprendre, de façon globale, quels types d'entreprises communiquent avec nous et ce dont elles ont besoin.",
           "Pour voir comment le site est utilisé et l'améliorer, avec votre consentement à l'analyse.",
@@ -117,7 +117,7 @@ export const fr: SiteLegalSet = {
         id: 'contact',
         h: "9. Contact et responsable de la protection des renseignements personnels",
         p: [
-          "Notre responsable de la protection des renseignements personnels est Ray Rasouli. Écrivez à {privacyEmail}, ou par la poste à Awesoon Technologies Inc., à l'attention du responsable de la protection des renseignements personnels, {address}.",
+          "Nous avons désigné un responsable de la protection des renseignements personnels. Écrivez à {privacyEmail}, ou par la poste à Awesoon Technologies Inc., à l'attention du responsable de la protection des renseignements personnels, {address}.",
         ],
       },
       {
@@ -146,7 +146,7 @@ export const fr: SiteLegalSet = {
         id: 'site',
         h: "2. À quoi sert le site",
         p: [
-          "Awesoon est une firme dirigée par son propriétaire. Sur ce site, nous décrivons nos services (conseil en opérations, développement de logiciels, automatisation et intégration, ERP et CRM, design, publicité et soutien continu), publions des guides, des outils et des données publiques gratuits, présentons nos jeux, et recevons les demandes, les demandes de bilan des systèmes et les inscriptions aux listes d'attente d'Ownvane et de TapBody.",
+          "Awesoon est une firme de systèmes. Sur ce site, nous décrivons nos services (conseil en opérations, développement de logiciels, automatisation et intégration, ERP et CRM, design, publicité et soutien continu), publions des guides, des outils et des données publiques gratuits, présentons nos jeux, et recevons les demandes, les demandes de bilan des systèmes et les inscriptions aux listes d'attente d'Ownvane et de TapBody.",
           "Le site sert à informer et à entrer en contact. Rien sur le site ne constitue une offre de réaliser un travail. Le travail commence seulement lorsque nous signons tous les deux une entente.",
         ],
       },
