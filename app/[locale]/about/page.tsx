@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
-import TeamGrid from '@/src/components/sections/TeamGrid'
 import ClosingBand from '@/src/components/sections/ClosingBand'
 import { siteConfig } from '@/src/config/site'
 import { pageMetadata } from '@/src/lib/seo'
@@ -89,8 +88,6 @@ export default async function AboutPage({
           </div>
         </div>
       </section>
-
-      <TeamGrid />
 
       <section className="py-20 bg-surface" aria-labelledby="facts-heading">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">

@@ -48,7 +48,7 @@ export default async function InsightPage({ params }: InsightPageProps) {
     datePublished: post.publishedAt,
     dateModified: post.updatedAt,
     url: `${baseUrl()}/${locale}/insights/${post.slug}`,
-    author: { '@type': 'Person', name: post.author, url: siteConfig.social.linkedin },
+    author: { '@type': 'Organization', name: 'Awesoon Technologies Inc.' },
     publisher: provider(),
     keywords: post.tags.join(', '),
     ...(post.sourceLinks?.length ? { citation: post.sourceLinks.map((s) => s.url) } : {}),
@@ -89,7 +89,7 @@ export default async function InsightPage({ params }: InsightPageProps) {
               </div>
               <div>
                 <p className="text-sm font-medium text-text-primary dark:text-neutral-300">
-                  {post.author}, {t('insightPage.authorTitle')}
+                  {post.author}
                 </p>
                 <p className="text-xs text-text-muted dark:text-neutral-400">
                   {t('insightPage.published')} <time dateTime={post.publishedAt}>{day(post.publishedAt)}</time>

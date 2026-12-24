@@ -42,7 +42,6 @@ Composable page sections. Each handles its own translations via `useTranslations
 | `ProcessSteps` | Home |
 | `SolutionGrid` | Home, Solutions |
 | `InsightGrid` | Home, Insights |
-| `TeamGrid` | About |
 | `CTABlock` | All pages (configurable via props) |
 
 ## `/forms`,  Form Components

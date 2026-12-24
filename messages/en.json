@@ -30,7 +30,7 @@
     "free": "Free",
     "notSure": "Not sure where to start?",
     "notSureLink": "Begin with the free systems health check.",
-    "vendorNeutral": "Vendor-neutral. Owner-led delivery.",
+    "vendorNeutral": "Vendor-neutral. Hands-on delivery.",
     "mainNav": "Main navigation",
     "mobileNav": "Mobile navigation",
     "language": "Language",
@@ -68,7 +68,7 @@
   },
   "differentiators": {
     "title": "Why us",
-    "subtitle": "Not a big consulting firm. One owner who maps how you work and builds the fix himself.",
+    "subtitle": "Not a big consulting firm. A small team that maps how you work and builds the fix itself.",
     "items": [
       {
         "title": "Work with the person who builds it",
@@ -83,8 +83,8 @@
         "description": "Your team shouldn't have to become system experts just to keep things running. We handle the heavy lifting so they can stay focused on the business."
       },
       {
-        "title": "Owner-led, start to finish",
-        "description": "You work directly with the owner from start to finish; no handoffs. We keep our client list small, so you get focused attention, faster decisions, and real accountability."
+        "title": "One team, start to finish",
+        "description": "You work with the same team from start to finish; no handoffs. We keep our client list small, so you get focused attention, faster decisions, and real accountability."
       }
     ]
   },
@@ -220,7 +220,7 @@
   },
   "insights": {
     "title": "Operational insights",
-    "subtitle": "Practical guides by Ray Rasouli on ERP, integration, spreadsheets and AI in operations.",
+    "subtitle": "Practical guides from Awesoon on ERP, integration, spreadsheets and AI in operations.",
     "readMore": "Read more",
     "allPosts": "All posts",
     "categories": {
@@ -234,48 +234,37 @@
     "updated": "Updated"
   },
   "about": {
-    "title": "About Ray Rasouli",
+    "title": "About Awesoon",
     "hero": {
-      "headline": "I run Awesoon, and I do the work myself.",
-      "subtext": "I am Ray Rasouli, the owner of Awesoon Technologies Inc. in Vancouver, BC. My background is enterprise software and solution development, together with consulting. I have built and replaced whole platforms, from ecommerce migrations and ERP integrations to data pipelines and internal automation tools. I started Awesoon so growing companies get one senior person who maps how the work runs, fixes the systems behind it and stays after launch."
+      "headline": "We run Awesoon, and we do the work ourselves.",
+      "subtext": "Awesoon Technologies Inc. is a systems firm in Vancouver, BC. Our background is enterprise software and solution development, together with consulting. We have built and replaced whole platforms, from ecommerce migrations and ERP integrations to data pipelines and internal automation tools. Growing companies come to us for a senior team that maps how the work runs, fixes the systems behind it and stays after launch."
     },
     "mission": {
-      "title": "How I work",
-      "text": "I lead every project from the first call to handover and stay accountable for it. When a project needs a specialist, I bring one in and still lead the work. I keep my client list small, I take no software commissions, and I reply to every inquiry myself within 1 business day."
+      "title": "How we work",
+      "text": "We lead every project from the first call to handover and stay accountable for it. When a project needs a specialist, we bring one in and still lead the work. We keep our client list small, we take no software commissions, and we reply to every inquiry within 1 business day."
     },
     "values": {
-      "title": "What I hold to",
+      "title": "What we hold to",
       "items": [
         {
           "title": "Honesty over polish",
-          "description": "I tell you what I think, not what sounds good in a slide deck."
+          "description": "We tell you what we think, not what sounds good in a slide deck."
         },
         {
           "title": "Building over advice",
-          "description": "A recommendation is worth nothing if it is never built. I build it with you."
+          "description": "A recommendation is worth nothing if it is never built. We build it with you."
         },
         {
           "title": "Right fit over the biggest name",
-          "description": "The best system for you is the one your team will use. I choose for adoption, not for feature lists."
+          "description": "The best system for you is the one your team will use. We choose for adoption, not for feature lists."
         },
         {
           "title": "Long term over quick wins",
-          "description": "I design for where your business is going, not only where it is today."
+          "description": "We design for where your business is going, not only where it is today."
         }
       ]
     },
-    "team": {
-      "title": "Who you work with",
-      "subtitle": "One owner, from the first call to handover.",
-      "photoAlt": "Ray Rasouli",
-      "members": {
-        "ray": {
-          "title": "Owner",
-          "bio": "Enterprise software and solution development, together with consulting. I work from database design to cloud infrastructure, with one aim: remove manual work so operations teams get systems they can rely on."
-        }
-      }
-    },
-    "description": "Ray Rasouli owns Awesoon Technologies Inc. in Vancouver, BC, and leads every project himself. Enterprise software and solution development, together with consulting.",
+    "description": "Awesoon Technologies Inc. is a systems firm in Vancouver, BC that leads every project from first call to handover. Enterprise software and solution development, together with consulting.",
     "facts": {
       "title": "The company",
       "legalName": "Legal name",
@@ -285,7 +274,7 @@
       "serves": "Serves",
       "servesValue": "Canada, the United States, the United Kingdom and Australia",
       "reply": "Replies",
-      "replyValue": "Ray replies to every inquiry within 1 business day",
+      "replyValue": "We reply to every inquiry within 1 business day",
       "start": "First step",
       "startValue": "A free systems health check: a 30-minute call, then a short written list of what to fix first within 2 business days",
       "independent": "Independent",
@@ -294,7 +283,7 @@
   },
   "contact": {
     "title": "Let's talk",
-    "metaTitle": "Contact Ray about your operations",
+    "metaTitle": "Contact Awesoon about your operations",
     "subtitle": "Tell us what’s breaking, growing, or getting stuck. We’ll help you find the right next move.",
     "steps": {
       "1": "Your Business",
@@ -380,22 +369,20 @@
     },
     "success": {
       "title": "We've received your request!",
-      "message": "Thank you for reaching out. Ray Rasouli will be in touch within 1 business day to set up your free systems health check.",
-      "unsaved": "Your request reached Ray by email, but our system had trouble saving it. He will still reply within 1 business day. If you do not hear back, email ray.rasouli@awesoontechnologies.com.",
-      "responderName": "Ray Rasouli",
-      "responderTitle": "Owner, Awesoon"
+      "message": "Thank you for reaching out. We will be in touch within 1 business day to set up your free systems health check.",
+      "unsaved": "Your request reached us by email, but our system had trouble saving it. We will still reply within 1 business day. If you do not hear back, email support@awesoontechnologies.com."
     },
     "error": {
-      "generic": "Something went wrong. Please try again or email us directly at ray.rasouli@awesoontechnologies.com.",
-      "rateLimit": "Too many requests from this connection. Please wait a few minutes, or email Ray at ray.rasouli@awesoontechnologies.com."
+      "generic": "Something went wrong. Please try again or email us directly at support@awesoontechnologies.com.",
+      "rateLimit": "Too many requests from this connection. Please wait a few minutes, or email us at support@awesoontechnologies.com."
     },
     "submitNote": {
-      "next": "Ray reads every request himself and replies within 1 business day to set up a 30-minute call.",
+      "next": "We read every request and reply within 1 business day to set up a 30-minute call.",
       "privacy": "We use your details to reply to your request, and we never sell them. <link>Privacy policy</link>"
     },
     "away": {
-      "withDate": "Ray is away until {date}, so replies may take a little longer than usual. He still reads every request himself.",
-      "noDate": "Ray is away right now, so replies may take a little longer than usual. He still reads every request himself."
+      "withDate": "Our team is away until {date}, so replies may take a little longer than usual. We still read every request.",
+      "noDate": "Our team is away right now, so replies may take a little longer than usual. We still read every request."
     },
     "expect": {
       "discoveryTitle": "Discovery call",
@@ -422,7 +409,6 @@
     "copyright": "© {year} Awesoon Technologies Inc.",
     "noTracking": "No tracking before you agree.",
     "madeWith": "Built with care in Vancouver.",
-    "linkedin": "Ray on LinkedIn",
     "language": "Language",
     "services": "Services"
   },
@@ -516,7 +502,6 @@
     "keepReading": "Keep reading",
     "sources": "Sources",
     "allInsights": "All insights",
-    "authorTitle": "Owner",
     "published": "Published"
   },
   "common": {
@@ -534,7 +519,6 @@
     "trustFree": "Completely free",
     "trustNamedContact": "Named point of contact",
     "minRead": "{time} min read",
-    "connectLinkedIn": "Connect on LinkedIn",
     "trustRealPerson": "A real person replies"
   },
   "sitemap": {
@@ -563,7 +547,7 @@
       "live": "Live",
       "soon": "Coming next",
       "open": "Open the tool",
-      "soonNote": "In the works. Ask Ray if you need it sooner.",
+      "soonNote": "In the works. Ask us if you need it sooner.",
       "previewLabel": "Real example from the data",
       "calcPreview": "{hours} hours a week of data entry in {region} costs about {cost} a year in wages.",
       "finderPreview": "Graphic design is {code} in UNSPSC.",
@@ -610,11 +594,11 @@
         }
       },
       "helpTitle": "Not sure which tool fits?",
-      "helpText": "Pick what you are trying to work out. If no tool fits yet, a 30-minute call with Ray Rasouli will.",
+      "helpText": "Pick what you are trying to work out. If no tool fits yet, a 30-minute call with us will.",
       "helpCost": "What our manual work costs",
       "helpCodes": "Which codes we bid under",
       "helpOther": "Something else",
-      "helpOtherReply": "That tool is not live yet. Ray can work through it with you on a free 30-minute call.",
+      "helpOtherReply": "That tool is not live yet. We can work through it with you on a free 30-minute call.",
       "faqTitle": "Questions about the free tools",
       "faq": [
         {
@@ -805,13 +789,13 @@
     },
     "closing": {
       "title": "Want help acting on this result?",
-      "text": "Request a free 30-minute call with Ray Rasouli. He replies within 1 business day with times, and you leave the call with a clear next step, whether or not we work together."
+      "text": "Request a free 30-minute call with Awesoon. We reply within 1 business day with times, and you leave the call with a clear next step, whether or not we work together."
     },
     "assistant": {
       "calc": "Your result is your team's own yearly wage cost for this work, from official wage data. I cannot quote what Awesoon would charge. What would you like to know?",
       "finder": "These codes come from the official lists. Use the scheme your buyer uses, and list a few close codes. What would you like to know?",
-      "reply": "Good question. The quickest way to an answer for your team is a free 30-minute call with Ray Rasouli, who reads your result before the call.",
-      "price": "I cannot quote prices. Pricing only comes after a call about your scope. Ray can walk you through it on a free 30-minute call.",
+      "reply": "Good question. The quickest way to an answer for your team is a free 30-minute call with Awesoon. We read your result before the call.",
+      "price": "I cannot quote prices. Pricing only comes after a call about your scope. We can walk you through it on a free 30-minute call.",
       "priceWords": "price,cost you,charge,quote,how much do you"
     }
   },
@@ -1176,12 +1160,12 @@
     "openSpreadsheets": "When spreadsheets run a key process, one broken formula can stop the business.",
     "openGovernment": "For public programs we standardize the workflow, automate it and hand over full documentation.",
     "followUp": "Two quick questions so the brief fits: roughly how many people touch this each week, and how many systems are involved?",
-    "briefIntro": "Thanks. Here is a general first read for this kind of problem. It is a starting point, not a quote or a scope; Ray checks it against your setup on a call.",
-    "handOff": "Good question. Ray answers that himself. Request a call and he replies within 1 business day with times.",
+    "briefIntro": "Thanks. Here is a general first read for this kind of problem. It is a starting point, not a quote or a scope; we check it against your setup on a call.",
+    "handOff": "Good question. Our team answers that directly. Request a call and we reply within 1 business day with times.",
     "briefLabel": "A first read, yours to keep",
-    "talkToRay": "Talk it through with Ray",
-    "bookLabel": "A call with Ray",
-    "bookText": "Request a call on the next page. Ray replies within 1 business day with times that suit you.",
+    "talkToRay": "Talk it through with us",
+    "bookLabel": "A call with Awesoon",
+    "bookText": "Request a call on the next page. We reply within 1 business day with times that suit you.",
     "keywordsOrders": "order,key,email",
     "keywordsSpreadsheets": "spreadsheet,sheet,excel",
     "keywordsGovernment": "government,rfp,procure,public",
@@ -1192,7 +1176,7 @@
     "more": "More",
     "orBook": "Or request a call",
     "trust1": "Vendor-neutral, no commissions",
-    "trust2": "Owner-led delivery",
+    "trust2": "Hands-on delivery",
     "trust3": "No tracking before you agree",
     "trust4": "A real person replies",
     "mapLabel": "Manual steps joining into connected systems",
@@ -1259,7 +1243,7 @@
   },
   "placeholder": {
     "title": "This page is on its way",
-    "text": "We are rebuilding this part of the site. In the meantime, Ray can walk you through it on a call.",
+    "text": "We are rebuilding this part of the site. In the meantime, we can walk you through it on a call.",
     "back": "Back to home"
   },
   "platformsStrip": {
@@ -1288,9 +1272,9 @@
   },
   "closing": {
     "title": "Ready to stop doing it by hand?",
-    "text": "Talk it through with Ray. You leave with a clear first step, whether or not we work together.",
+    "text": "Talk it through with us. You leave with a clear first step, whether or not we work together.",
     "cta": "Request a call",
-    "note": "Ray replies within 1 business day with times that suit you."
+    "note": "We reply within 1 business day with times that suit you."
   },
   "sampleBrief": {
     "title": "What you leave with",
@@ -1304,7 +1288,7 @@
     "manualLabel": "What stays with people",
     "manual": "Approving unusual orders and talking to customers. Judgment stays human.",
     "nextLabel": "Next step",
-    "next": "A 30-minute call with Ray to check the brief against how the work really runs."
+    "next": "A 30-minute call with us to check the brief against how the work really runs."
   },
   "platforms": {
     "title": "The platforms we actually know",
@@ -1343,11 +1327,7 @@
     }
   },
   "founder": {
-    "name": "Ray Rasouli",
-    "role": "Owner, Awesoon Technologies Inc. Vancouver, BC.",
-    "linkedin": "Ray on LinkedIn",
-    "photoAlt": "Ray Rasouli",
-    "bio": "Enterprise software and solution development, together with consulting. Ray leads every project himself and stays after launch.",
+    "bio": "Enterprise software and solution development, together with consulting. We lead every project ourselves and stay after launch.",
     "principleLabel": "Who you work with",
     "principle": "No resale. No commissions. Just your operations."
   },
@@ -1367,13 +1347,13 @@
   "designPage": {
     "meta": {
       "title": "Design services: brand, interface and design systems",
-      "description": "Brand systems, app and web interfaces, design systems and marketing graphics, delivered as tokens, components and templates your team keeps using. Led by Ray Rasouli."
+      "description": "Brand systems, app and web interfaces, design systems and marketing graphics, delivered as tokens, components and templates your team keeps using. Led by Awesoon."
     },
     "hero": {
       "eyebrow": "Design",
       "title": "Design your team keeps using.",
       "subtitle": "Brand systems, app and web interfaces, design systems and marketing graphics. Each one is built as tokens, components and templates, so every new piece costs less and your team ships more.",
-      "trust1": "Led by Ray Rasouli",
+      "trust1": "Led by Awesoon",
       "trust2": "You own every file",
       "trust3": "Reply within one business day",
       "artLabel": "One colour token flowing into a button, a card and an app screen"
@@ -1411,7 +1391,7 @@
         "public": "The public or government users"
       },
       "briefIntro": "Here is your design brief. It is yours to keep.",
-      "noPrice": "I do not give prices or quotes. Ray scopes that with you on a call, once he has seen what you have.",
+      "noPrice": "I do not give prices or quotes. Our team scopes that with you on a call, once we have seen what you have.",
       "briefLabel": "Your design brief",
       "need": "What you need",
       "today": "What exists today",
@@ -1427,8 +1407,8 @@
       "keepText": "Source files, tokens, components and written guidelines. No lock-in.",
       "copy": "Copy brief",
       "copied": "Copied",
-      "consent": "Send this brief to Ray by email. Kept up to 3 years, never sold.",
-      "talk": "Talk it through with Ray",
+      "consent": "Send this brief to Awesoon by email. Kept up to 3 years, never sold.",
+      "talk": "Talk it through with us",
       "restart": "Start over",
       "typing": "Assistant is typing",
       "send": "Send",
@@ -1575,7 +1555,7 @@
       "steps": [
         {
           "title": "Discovery call",
-          "text": "30 minutes with Ray. You show what exists and where design slows you down."
+          "text": "30 minutes with our team. You show what exists and where design slows you down."
         },
         {
           "title": "Design brief",
@@ -1622,7 +1602,7 @@
         },
         {
           "q": "Who does the work?",
-          "a": "Ray Rasouli leads every project and is your contact from the discovery call to handover."
+          "a": "Awesoon leads every project and stays your contact from the discovery call to handover."
         },
         {
           "q": "Do we need developers to use what you deliver?",
@@ -1681,7 +1661,7 @@
         "creative": "Advertising campaign"
       },
       "matchIntro": "That maps to these categories we bid under:",
-      "noMatch": "I could not match that to a category yet. Most buyers start with IT expert services. Ray can confirm the fit on a short call.",
+      "noMatch": "I could not match that to a category yet. Most buyers start with IT expert services. We can confirm the fit on a short call.",
       "schemes": "Portals in {country} list these under {schemes}. We look up the exact codes for your portal on request.",
       "statementCta": "Get a tailored capability statement",
       "reset": "Start over",
@@ -1705,7 +1685,7 @@
       "colCodes": "Codes",
       "codesOnRequest": "Codes looked up for your portal on request",
       "count": "{shown} of {total} categories",
-      "empty": "No category matches that search. Ray can tell you if your notice fits.",
+      "empty": "No category matches that search. We can tell you if your notice fits.",
       "lead": "Lead",
       "items": {
         "it-expert-services": {
@@ -1750,7 +1730,7 @@
         },
         "permanent-it-developers": {
           "name": "Permanent IT developers (through a vetted staffing partner)",
-          "service": "Vetted developers, with Ray accountable for the match",
+          "service": "Vetted developers, with Awesoon accountable for the match",
           "keywords": "staff,staffing,developer,resource,placement,permanent,hire,augmentation"
         },
         "advertising-campaign-production": {
@@ -1788,7 +1768,7 @@
       "back": "Back to public sector",
       "matched": "Matched to your request",
       "who": "Who we are",
-      "whoText": "Awesoon Technologies Inc. is an owner-led systems firm in Vancouver, BC. We standardize and automate workflows, build custom software, and deliver design and advertising as repeatable systems. Every engagement ends with documentation the buyer's team owns.",
+      "whoText": "Awesoon Technologies Inc. is a systems firm in Vancouver, BC. We standardize and automate workflows, build custom software, and deliver design and advertising as repeatable systems. Every engagement ends with documentation the buyer's team owns.",
       "core": "Core capabilities",
       "core1": "ERP and CRM implementation, configuration and support",
       "core2": "Custom applications, APIs and integrations",
@@ -1808,12 +1788,12 @@
       "servesValue": "Canada, the United States, the United Kingdom and Australia",
       "languages": "Languages",
       "languagesValue": "English, French and Spanish",
-      "owner": "Owner",
-      "ownerValue": "Ray Rasouli",
+      "owner": "Contact",
+      "ownerValue": "support@awesoontechnologies.com",
       "registrations": "Supplier portal registration",
       "insurance": "Insurance",
       "references": "References",
-      "referencesValue": "None published yet. Ask Ray about work like yours.",
+      "referencesValue": "None published yet. Ask us about work like yours.",
       "registrationsValue": "Not registered on a supplier portal yet. We register on the portal your notice uses.",
       "insuranceValue": "No policy held yet. Tell us the cover your contract requires and we answer in writing.",
       "address": "Address"
@@ -1824,7 +1804,7 @@
       "item1Title": "Subcontract to your prime",
       "item1Text": "We join a registered prime's team for the IT, ERP or creative scope, under their contract and reporting.",
       "item2Title": "Direct small bids",
-      "item2Text": "For a contained IT expert services or ERP and CRM scope, we bid directly and the owner runs the work.",
+      "item2Text": "For a contained IT expert services or ERP and CRM scope, we bid directly and run the work ourselves.",
       "item3Title": "Documentation your team owns",
       "item3Text": "Process maps, configuration notes and runbooks are delivered with the work, so your staff can run it after we leave."
     },
@@ -1833,7 +1813,7 @@
       "q1": "Which categories do you bid under?",
       "a1": "{count} categories, led by IT expert services, ERP or database applications programming, and CRM software. The full list is in the table above.",
       "q2": "Can I get your category codes?",
-      "a2": "Not for every portal yet. Tell us the portal and Ray looks up the matching codes and replies within 1 business day.",
+      "a2": "Not for every portal yet. Tell us the portal and we look up the matching codes and reply within 1 business day.",
       "q3": "Are you registered on our portal?",
       "a3": "Not yet. We register on the portal a notice uses when we bid on it, and tell you in writing once it is done.",
       "q4": "Do you work as a subcontractor?",
@@ -1841,17 +1821,17 @@
       "q5": "Where do you deliver?",
       "a5": "We are based in Vancouver, BC and serve buyers in Canada, the United States, the United Kingdom and Australia. Most work is remote, with on-site visits as the contract needs.",
       "q6": "How do you provide permanent IT developers?",
-      "a6": "Through a vetted staffing partner. Ray reviews each candidate and stays accountable for the match.",
+      "a6": "Through a vetted staffing partner. We review each candidate and stay accountable for the match.",
       "q7": "Who will we work with?",
-      "a7": "Ray Rasouli, the owner, leads every engagement. There is no hand-off to a sales team."
+      "a7": "Awesoon leads every engagement directly. There is no hand-off to a sales team."
     },
     "contact": {
       "title": "Talk to the person who does the work",
       "text": "Send your notice, RFP or category. You get a straight answer on fit and a capability statement for your file.",
       "reply": "A real person replies within 1 business day",
-      "name": "Ray Rasouli",
-      "role": "Owner, Awesoon Technologies Inc.",
-      "emailLabel": "Email Ray"
+      "name": "Awesoon Technologies Inc.",
+      "role": "Vancouver, BC, Canada",
+      "emailLabel": "Email us"
     },
     "closing": {
       "title": "Have a notice open right now?",
@@ -1902,7 +1882,7 @@
         "some": "A few ads, by hand",
         "agency": "An agency or freelancer"
       },
-      "briefIntro": "Here is a first campaign brief. Ray reads it before your call.",
+      "briefIntro": "Here is a first campaign brief. We read it before your call.",
       "briefLabel": "Your campaign brief",
       "goalLabel": "Goal",
       "audienceLabel": "Who it is for",
@@ -1915,9 +1895,9 @@
         "government": "Plain, accessible creative, a template set and a reach report.",
         "generic": "A short discovery call to pick the first system to set up."
       },
-      "talkToRay": "Talk it through with Ray",
-      "consentLabel": "Send this brief to Ray with my request. It is used only to prepare the call.",
-      "bookLabel": "A call with Ray Rasouli",
+      "talkToRay": "Talk it through with us",
+      "consentLabel": "Send this brief to Awesoon with my request. It is used only to prepare the call.",
+      "bookLabel": "A call with Awesoon",
       "placeholder": "Type your answer",
       "send": "Send",
       "typing": "The assistant is typing",
@@ -2034,7 +2014,7 @@
       "steps": [
         {
           "title": "Brief",
-          "text": "A 30-minute call with Ray. We agree the goal, the audience and what success looks like."
+          "text": "A 30-minute call with our team. We agree the goal, the audience and what success looks like."
         },
         {
           "title": "Build the system",
@@ -2107,7 +2087,7 @@
     },
     "closing": {
       "title": "Make your next campaign the easy one.",
-      "text": "Talk it through with Ray. You leave with a clear first step, whether or not we work together."
+      "text": "Talk it through with us. You leave with a clear first step, whether or not we work together."
     }
   },
   "hubs": {
@@ -2115,7 +2095,7 @@
       "home": "Home",
       "services": "Services",
       "eyebrowSuffix": "hub",
-      "trust": "Vendor neutral · No commissions · Owner-led by Ray Rasouli",
+      "trust": "Vendor neutral · No commissions · Hands-on delivery",
       "askHero": "Ask the assistant",
       "spokesKicker": "Ways in",
       "spokesTitle": "What {hub} covers",
@@ -2130,8 +2110,8 @@
       "faqTitle": "Common questions",
       "onThisPage": "On this page",
       "sideTitle": "Not sure which page fits?",
-      "sideText": "Tell Ray how work moves today. He sends back what to do first.",
-      "sideNote": "With Ray Rasouli. No obligation.",
+      "sideText": "Tell us how work moves today. We send back what to do first.",
+      "sideNote": "With Awesoon. No obligation.",
       "chat": {
         "label": "Ask about {hub}",
         "note": "Answers from this hub and our method. Informs only",
@@ -2144,15 +2124,15 @@
         "openGeneric": "Thanks, that helps.",
         "q1": "Which systems or tools are involved today?",
         "q2": "When would you like this fixed?",
-        "briefIntro": "Here is a short brief. You can send it to Ray before your call.",
+        "briefIntro": "Here is a short brief. You can send it to us before your call.",
         "briefLabel": "Your brief",
         "needLabel": "What you need",
         "setupLabel": "Systems today",
         "whenLabel": "Timing",
         "pageLabel": "Page to read",
-        "talkToRay": "Send this to Ray",
-        "bookLabel": "Request a call with Ray. He replies within 1 business day with times.",
-        "consentLabel": "Send this chat to Ray with my request. Kept up to 3 years, never sold.",
+        "talkToRay": "Send this to Awesoon",
+        "bookLabel": "Request a call with Awesoon. We reply within 1 business day with times.",
+        "consentLabel": "Send this chat to Awesoon with my request. Kept up to 3 years, never sold.",
         "chips": [
           "Data gets typed twice",
           "We are choosing new software",
@@ -2179,10 +2159,10 @@
         "platformsTitle": "Platforms we work with",
         "platformsSubtitle": "We are platform neutral. Tap any logo to see where it fits best.",
         "platformsTapHint": "Tap a platform above to learn when it is the right fit.",
-        "closingTitle": "Talk it through with Ray",
+        "closingTitle": "Talk it through with us",
         "closingText": "A 30-minute discovery call. You leave with a clear first step, whether or not we work together.",
         "sharedHow": [
-          "A 30-minute discovery call with Ray about how the work runs today",
+          "A 30-minute discovery call with us about how the work runs today",
           "A short written plan of what we will change first and why",
           "The work, in steps you review, then a handover your team can run"
         ],
@@ -2194,7 +2174,7 @@
         "sharedFaq": [
           {
             "q": "Who does the work?",
-            "a": "Ray Rasouli leads every engagement himself. When a specialist is needed, we tell you who and why before they start."
+            "a": "Awesoon leads every engagement directly. When a specialist is needed, we tell you who and why before they start."
           },
           {
             "q": "Do you take commissions from software vendors?",
@@ -2241,7 +2221,7 @@
       "automation": {
         "name": "Automation and integration",
         "metaTitle": "Business automation and system integration services",
-        "metaDescription": "Business automation connects your store, ERP, CRM and accounting so data is entered once and flows on its own. Vendor neutral, owner-led, documented.",
+        "metaDescription": "Business automation connects your store, ERP, CRM and accounting so data is entered once and flows on its own. Vendor neutral, hands-on, documented.",
         "title": "Automation and integration: your systems hand work to each other.",
         "answer": "Business automation connects your store, ERP, CRM and accounting so data is entered once and flows on its own. People step in only where a judgment call is needed, and every flow is documented so your team owns it.",
         "choose": [
@@ -2285,7 +2265,7 @@
           }
         ],
         "closingTitle": "Start with the flow your team re-keys most.",
-        "closingText": "A 30-minute discovery call with Ray, then a clear list of what to connect first and why. No obligation."
+        "closingText": "A 30-minute discovery call with us, then a clear list of what to connect first and why. No obligation."
       },
       "software-development": {
         "name": "Software development",
@@ -2334,12 +2314,12 @@
           }
         ],
         "closingTitle": "Describe the tool you wish you had.",
-        "closingText": "A 30-minute discovery call with Ray, then a plain answer on whether to build, buy or connect. No obligation."
+        "closingText": "A 30-minute discovery call with us, then a plain answer on whether to build, buy or connect. No obligation."
       },
       "erp-crm": {
         "name": "ERP and CRM",
         "metaTitle": "ERP and CRM implementation and setup services",
-        "metaDescription": "ERP and CRM implementation, setup and custom programming for growing businesses. Vendor neutral, no commissions, owner-led by Ray Rasouli.",
+        "metaDescription": "ERP and CRM implementation, setup and custom programming for growing businesses. Vendor neutral, no commissions, hands-on delivery by Awesoon.",
         "title": "ERP and CRM: systems that match how you actually work.",
         "answer": "ERP and CRM services choose, set up and extend the systems that run your orders, inventory, finance and sales. Awesoon is vendor neutral and takes no commissions, so the system fits your operations instead of the other way around.",
         "choose": [
@@ -2379,7 +2359,7 @@
           }
         ],
         "closingTitle": "Get the system to fit the business.",
-        "closingText": "A 30-minute discovery call with Ray about your ERP or CRM, then a clear first step. No obligation."
+        "closingText": "A 30-minute discovery call with us about your ERP or CRM, then a clear first step. No obligation."
       },
       "consulting": {
         "name": "Consulting and IT experts",
@@ -2428,7 +2408,7 @@
           }
         ],
         "closingTitle": "Get a clear first step before you spend.",
-        "closingText": "A 30-minute discovery call with Ray. You leave knowing what to fix first. No obligation."
+        "closingText": "A 30-minute discovery call with us. You leave knowing what to fix first. No obligation."
       }
     }
   },
@@ -2443,7 +2423,7 @@
     "badgeTerm": "Glossary term",
     "title": "Operations and systems glossary, in plain words.",
     "lede": "Short definitions of the terms that come up when you run orders, inventory, finance and the systems behind them. Each one says what it means, why it matters and where it breaks in practice.",
-    "ctaNote": "With Ray Rasouli. No obligation.",
+    "ctaNote": "With Awesoon. No obligation.",
     "askHero": "Ask the assistant",
     "searchLabel": "Search the glossary",
     "searchPlaceholder": "Search terms, for example three-way match",
@@ -2472,7 +2452,7 @@
     "about": [
       {
         "q": "Who writes these definitions?",
-        "a": "Ray Rasouli writes and reviews every entry by hand. Each one is checked against how the term is used in real projects."
+        "a": "Our team writes and reviews every entry by hand. Each one is checked against how the term is used in real projects."
       },
       {
         "q": "Why does each term say where it breaks?",
@@ -2484,16 +2464,16 @@
       }
     ],
     "sideTitle": "A term keeps causing trouble?",
-    "sideBody": "If it shows up in every month-end argument, Ray can look at the process behind it.",
+    "sideBody": "If it shows up in every month-end argument, we can look at the process behind it.",
     "closeTitle": "When the words are clear, fix the process behind them.",
-    "closeBody": "A 30-minute discovery call with Ray. No obligation.",
+    "closeBody": "A 30-minute discovery call with us. No obligation.",
     "onPage": "On this page",
     "tocTerms": "All terms",
     "tocAbout": "About this glossary",
     "term": {
       "metaTitle": "What is {term}?",
       "h1": "What is {term}?",
-      "reviewed": "Reviewed by Ray Rasouli",
+      "reviewed": "Reviewed by Awesoon",
       "howTitle": "How it works",
       "howNote": "The usual flow, step by step.",
       "explainTitle": "In plain words",
@@ -2508,9 +2488,9 @@
       "glossaryKind": "Glossary",
       "backToGlossary": "All glossary terms",
       "sideTitle": "{term} keeps slowing you down?",
-      "sideBody": "Ray can look at how your team handles it today and what to fix first.",
+      "sideBody": "We can look at how your team handles it today and what to fix first.",
       "closeTitle": "Make {term} work without the manual chasing.",
-      "closeBody": "A 30-minute discovery call with Ray, then a clear list of what to fix first. No obligation.",
+      "closeBody": "A 30-minute discovery call with us, then a clear list of what to fix first. No obligation.",
       "tocWhat": "Definition",
       "tocHow": "How it works",
       "tocBreaks": "Why it breaks",
@@ -2539,7 +2519,7 @@
     "badge": "Vendor-neutral comparison",
     "title": "Software comparisons with no vendor in the room.",
     "lede": "Each comparison starts with which option tends to fit which situation. Facts come only from the vendors' own public pages, with a link and the date we checked.",
-    "ctaNote": "With Ray Rasouli. No obligation.",
+    "ctaNote": "With Awesoon. No obligation.",
     "askHero": "Compare for my setup",
     "read": "Read the comparison",
     "noCommission": "We earn no commissions.",
@@ -2547,7 +2527,7 @@
     "trust": [
       "No commissions",
       "Public sources only",
-      "Reviewed by Ray Rasouli"
+      "Reviewed by Awesoon"
     ],
     "verdictEyebrow": "Verdict by situation",
     "verdictTitle": "Which fits depends on how you work",
@@ -2564,9 +2544,9 @@
     "relatedTitle": "Related",
     "allCompare": "All comparisons",
     "asideTitle": "Choosing right now?",
-    "asideBody": "Ray can walk through both against your real order flow, with no vendor in the room.",
+    "asideBody": "We can walk through both against your real order flow, with no vendor in the room.",
     "closeTitle": "Choose on fit, not on a sales pitch.",
-    "closeBody": "A 30-minute discovery call with Ray, then a neutral short list for your setup. No obligation.",
+    "closeBody": "A 30-minute discovery call with us, then a neutral short list for your setup. No obligation.",
     "onPage": "On this page",
     "tocVerdict": "Verdict",
     "tocTable": "Side by side",
@@ -2587,7 +2567,7 @@
     "greetCompare": "Tell me about your setup and I will say what to weigh between {a} and {b}.",
     "q1": "Thanks. Which systems do you use for this today?",
     "q2": "And what happens when it goes wrong: who fixes it, and how long does it take?",
-    "brief": "Here is a short note you can keep or send to Ray before a call.",
+    "brief": "Here is a short note you can keep or send to us before a call.",
     "briefHeading": "Your note",
     "briefTopic": "Topic",
     "briefSaid": "What you told me",
@@ -2611,14 +2591,14 @@
     "common": {
       "home": "Home",
       "soonTitle": "Data loading soon",
-      "soonText": "This page reads public data. The data store is being connected right now, so the figures are not here yet. Check back shortly, or talk to Ray Rasouli about your own numbers.",
+      "soonText": "This page reads public data. The data store is being connected right now, so the figures are not here yet. Check back shortly, or talk to us about your own numbers.",
       "source": "Source",
       "licence": "Licence",
       "lastUpdated": "Last updated",
       "period": "Reference period",
       "notYet": "not yet recorded",
       "fromSpec": "From public spec",
-      "founderLine": "Ray Rasouli, founder of Awesoon, reads every message himself."
+      "founderLine": "Our team reads every message."
     },
     "costIndex": {
       "metaTitle": "The real cost of manual work, by region",
@@ -2677,7 +2657,7 @@
       "compareNone": "No neighbouring region has wage data for this job yet.",
       "otherRegions": "More regions",
       "ctaTitle": "Want the hours back?",
-      "ctaText": "Ray Rasouli looks at how orders reach your system today on a 30-minute call, and tells you plainly whether automating it is worth it.",
+      "ctaText": "We look at how orders reach your system today on a 30-minute call, and tell you plainly whether automating it is worth it.",
       "chartTitle": "Yearly cost of your inputs, by region",
       "chartNote": "Same team, same hours, each region’s published wage for the selected job."
     },
@@ -2708,7 +2688,7 @@
       "title": "Platform integrations, side by side",
       "intro": "Pick two tools you want talking to each other. Each page puts both public API specs next to each other, lists what usually breaks between tools of that kind, and sketches a clean flow.",
       "framing1": "We only build a page when both platforms have a public OpenAPI spec in the APIs.guru directory that is genuinely that product, and when the platform is one we already work with. That rule keeps the facts honest: every auth method and webhook line on a pair page is read from the spec itself, and is labelled that way. Where a spec says nothing, the page says so instead of guessing.",
-      "framing2": "We earn no commissions from any platform and rank no tools. The pages exist to help you plan a sync before you build it, or understand why one you already have keeps failing. When you want a second opinion, Ray Rasouli will look at your setup on a short call.",
+      "framing2": "We earn no commissions from any platform and rank no tools. The pages exist to help you plan a sync before you build it, or understand why one you already have keeps failing. When you want a second opinion, we will look at your setup on a short call.",
       "qualify": "{pairs, plural, one {# pair qualifies} other {# pairs qualify}} from {platforms, plural, one {# platform} other {# platforms}} with a matching public spec, out of {specs} specs checked.",
       "facts": "Facts for both sides"
     },
@@ -2774,13 +2754,13 @@
         ]
       },
       "promptTitle": "Ask your assistant about your setup",
-      "promptHint": "Copy this into the AI assistant you already use. It never quotes a price; Ray does scope himself.",
+      "promptHint": "Copy this into the AI assistant you already use. It never quotes a price; our team does scope directly.",
       "prompt": "I want to connect {a} to {b}. {a} is a {catA} and {b} is a {catB}. Per their public API specs, {a} supports {authA} and {b} supports {authB}. Ask me which records need to move, in which direction, how often, and who fixes a failed record. Then list the fields I need to map, where duplicates could appear, and what I should log so failures are easy to find.",
       "copy": "Copy prompt",
       "copied": "Copied",
       "relatedTitle": "Related pairs",
       "ctaTitle": "Have this sync already, and it breaks?",
-      "ctaText": "Ray Rasouli looks at your current setup on a 30-minute call and tells you where it fails.",
+      "ctaText": "We look at your current setup on a 30-minute call and tell you where it fails.",
       "introSame": "Below are both APIs’ public facts side by side, what usually breaks between two {catA}s, and how a clean flow looks. Facts come from each vendor’s published OpenAPI spec through the APIs.guru directory and are checked on every refresh. We earn no commissions from either platform and rank no tools."
     },
     "calendar": {
@@ -2791,7 +2771,7 @@
       "title": "API change calendar",
       "intro": "Platforms change their APIs and have outages on their own schedule. When a change lands, integrations built on the old behaviour can stop. This calendar lists recent and upcoming changes from vendor changelogs and status feeds, each with its date, a summary and a link to the vendor’s own notice.",
       "framing1": "Changelog entries tell you what a vendor shipped, deprecated or plans to retire. Status entries tell you when a service had an incident, which helps explain a sync that failed on a given day. We quote each vendor’s own title and link to the original, so you can read the full notice before you act. Nothing here is rewritten or scored.",
-      "framing2": "The list is rebuilt from public feeds, and the date at the top shows when it last refreshed. Some platforms publish no feed we can read, and they are left out rather than filled in by hand. If a change on this list touches a system you rely on and you are not sure what it means for you, Ray Rasouli can look at it with you on a short call.",
+      "framing2": "The list is rebuilt from public feeds, and the date at the top shows when it last refreshed. Some platforms publish no feed we can read, and they are left out rather than filled in by hand. If a change on this list touches a system you rely on and you are not sure what it means for you, we can look at it with you on a short call.",
       "filter": "Filter by platform",
       "all": "All platforms",
       "upcoming": "Upcoming",
@@ -2804,7 +2784,7 @@
       "read": "Read the notice",
       "count": "{count, plural, one {# change} other {# changes}}",
       "subTitle": "Get change alerts",
-      "subText": "A short email when a platform you pick posts a change. Until our signup store is live, this opens an email to Ray with your request.",
+      "subText": "A short email when a platform you pick posts a change. Until our signup store is live, this opens an email to us with your request.",
       "subConsent": "Yes, email me API change alerts. I can unsubscribe any time. See the",
       "privacy": "privacy notice",
       "subButton": "Request alerts by email",
@@ -3235,15 +3215,15 @@
     "notes": {
       "holding": {
         "subject": "Your request to Awesoon",
-        "body": "Hi {firstName},\n\nThank you for your request. I'm Ray, and I read every one myself.\n\nI have yours, and I'll reach out within 1 business day to set up a 30-minute call about your operations. If a certain time suits you best, just reply to this email and tell me.",
-        "away": "I'm away until {date}, so my reply may take a little longer than usual, but I will get back to you."
+        "body": "Hi {firstName},\n\nThank you for your request. We read every one ourselves.\n\nWe have yours, and we'll reach out within 1 business day to set up a 30-minute call about your operations. If a certain time suits you best, just reply to this email and tell us.",
+        "away": "Our team is away until {date}, so our reply may take a little longer than usual, but we will get back to you."
       },
       "tried": {
-        "subject": "I tried to reach you",
-        "body": "Hi {firstName},\n\nI tried to reach you today about your request to Awesoon, and I missed you.\n\nReply with a good time and the best number to call, and I'll call you then."
+        "subject": "We tried to reach you",
+        "body": "Hi {firstName},\n\nWe tried to reach you today about your request to Awesoon, and we missed you.\n\nReply with a good time and the best number to call, and we'll call you then."
       },
-      "signature": "Ray Rasouli\nAwesoon Technologies Inc.\n{address}\n{email}",
-      "stop": "If you would rather not hear from me again, reply \"stop\" and I won't email you again."
+      "signature": "Awesoon Technologies Inc.\n{address}\n{email}",
+      "stop": "If you would rather not hear from us again, reply \"stop\" and we won't email you again."
     }
   }
 }

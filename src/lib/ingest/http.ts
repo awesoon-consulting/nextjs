@@ -1,5 +1,5 @@
 export const USER_AGENT =
-  'Awesoon-data/1.0 (+https://awesoon.com; ray.rasouli@awesoontechnologies.com)'
+  'Awesoon-data/1.0 (+https://awesoon.com; support@awesoontechnologies.com)'
 
 const lastHit = new Map<string, number>()
 

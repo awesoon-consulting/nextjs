@@ -41,7 +41,7 @@ export const en: SiteLegalSet = {
         id: 'use',
         h: '3. How we use it',
         list: [
-          'To answer your inquiry. Ray Rasouli reads every inquiry, and we email ourselves a notice when one arrives so it is answered quickly.',
+          'To answer your inquiry. Our team reads every inquiry, and we email ourselves a notice when one arrives so it is answered quickly.',
           'To send waitlist emails, only after you confirm your email address. Every waitlist email has an unsubscribe link.',
           'To understand, in totals, what kinds of businesses contact us and what they need.',
           'To see how the site is used and improve it, with your analytics consent.',
@@ -117,7 +117,7 @@ export const en: SiteLegalSet = {
         id: 'contact',
         h: '9. Contact and privacy officer',
         p: [
-          'Our privacy officer is Ray Rasouli. Write to {privacyEmail}, or by mail to Awesoon Technologies Inc., attention privacy officer, {address}.',
+          'To reach our privacy officer, write to {privacyEmail}, or by mail to Awesoon Technologies Inc., attention privacy officer, {address}.',
         ],
       },
       {
@@ -146,7 +146,7 @@ export const en: SiteLegalSet = {
         id: 'site',
         h: '2. What the site is for',
         p: [
-          'Awesoon is an owner-led firm. On this site we describe our services (operations consulting, software development, automation and integration, ERP and CRM, design, advertising and ongoing support), publish free guides, tools and public data, show our games, and take inquiries, health check requests and waitlist sign-ups for Ownvane and TapBody.',
+          'Awesoon is a systems firm. On this site we describe our services (operations consulting, software development, automation and integration, ERP and CRM, design, advertising and ongoing support), publish free guides, tools and public data, show our games, and take inquiries, health check requests and waitlist sign-ups for Ownvane and TapBody.',
           'The site is for information and for getting in touch. Nothing on it is an offer to do work. Work starts only when we both sign an agreement.',
         ],
       },

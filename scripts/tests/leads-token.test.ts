@@ -112,7 +112,7 @@ test('TOK: snooze pushes reminders to 7:30 the next morning in Vancouver', async
   assert.equal(store.leads[0].follow.snoozeCount, 1)
 })
 
-test('NOTE: the holding note goes only on the confirm tap, in the lead language, from Ray with reply-to, sender details and a stop line', async () => {
+test('NOTE: the holding note goes only on the confirm tap, in the lead language, from Awesoon with reply-to, sender details and a stop line', async () => {
   const { deps, store, sent } = setup('fr')
   const t = signToken(SECRET, 1, 'note_holding', NOON)
   const preview = await handleActionPage(get(t), deps)
@@ -123,11 +123,11 @@ test('NOTE: the holding note goes only on the confirm tap, in the lead language,
   assert.equal(sent.length, 1)
   const mail = sent[0]
   assert.deepEqual(mail.to, ['jane@acme.test'])
-  assert.equal(mail.from, 'Ray Rasouli <ray@site.test>')
+  assert.equal(mail.from, 'Awesoon <ray@site.test>')
   assert.equal(mail.reply_to, 'ray@site.test')
   assert.equal(mail.subject, fr.leadActions.notes.holding.subject)
   assert.match(mail.text, /^Bonjour Jane,/)
-  for (const part of ['Ray Rasouli', 'Awesoon Technologies Inc.', '1 Test St, Vancouver, BC, Canada', 'ray@site.test', fr.leadActions.notes.stop]) assert.ok(mail.text.includes(part), part)
+  for (const part of ['Awesoon Technologies Inc.', '1 Test St, Vancouver, BC, Canada', 'ray@site.test', fr.leadActions.notes.stop]) assert.ok(mail.text.includes(part), part)
   assert.equal(mail.html, undefined)
   assert.ok(store.leads[0].follow.holdingNoteSentAt)
 })
@@ -139,7 +139,7 @@ test('NOTE: each note goes at most once per lead, even from a fresh link', async
   assert.equal((await handleActionPage(get(fresh), deps)).status, 409)
   assert.equal((await handleActionSubmit(post(fresh), deps)).status, 409)
   assert.equal(sent.length, 1)
-  assert.match(sent[0].text, /^Hi Jane,\n\nI tried to reach you today/)
+  assert.match(sent[0].text, /^Hi Jane,\n\nWe tried to reach you today/)
 })
 
 test('NOTE: a lead marked not a fit gets no notes', async () => {

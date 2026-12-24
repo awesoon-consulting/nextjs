@@ -56,7 +56,7 @@ export default async function ComparisonPage({ params }: Props) {
         url,
         inLanguage: locale,
         dateModified: c.checked,
-        author: { '@type': 'Person', name: 'Ray Rasouli' },
+        author: { '@type': 'Organization', name: 'Awesoon Technologies Inc.' },
         publisher: provider(),
         about: [{ '@type': 'SoftwareApplication', name: c.a }, { '@type': 'SoftwareApplication', name: c.b }],
       },

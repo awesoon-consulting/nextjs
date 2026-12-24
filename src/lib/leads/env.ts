@@ -17,7 +17,7 @@ export function readLeadEnv(): LeadEnv {
     resendKey: process.env.RESEND_API_KEY || null,
     alertTo: process.env.LEAD_ALERT_TO || null,
     alertFrom: process.env.LEAD_ALERT_FROM || 'Awesoon leads <leads@awesoontechnologies.com>',
-    noteFrom: process.env.LEAD_NOTE_FROM || `Ray Rasouli <${siteConfig.contact.email}>`,
+    noteFrom: process.env.LEAD_NOTE_FROM || `Awesoon <${siteConfig.contact.email}>`,
     replyTo: siteConfig.contact.email,
     secret: secret.length >= 32 ? secret : null,
     siteUrl: (process.env.NEXT_PUBLIC_SITE_URL || siteConfig.url).replace(/\/$/, ''),

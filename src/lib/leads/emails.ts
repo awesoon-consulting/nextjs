@@ -102,7 +102,7 @@ const NO_SECRET = 'Action links are off because LEAD_ACTION_SECRET is not set.'
 
 const SHORT = new Set(['Name', 'Company', 'Email', 'Phone', 'Received'])
 
-// The digest repeats only what Ray needs to call; the full record stays in the first alert.
+// The digest repeats only what we need to call; the full record stays in the first alert.
 function leadBlock(env: LeadEnv, lead: StoredLead, now: Date, short = false) {
   const rows = leadRows(lead, lead.createdAt, now).filter(([k]) => !short || SHORT.has(k))
   const main = buttons(env, lead.id, BUTTONS, now)

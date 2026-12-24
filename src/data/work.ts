@@ -161,16 +161,16 @@ export const caseStudies: CaseStudy[] = [
       { label: { en: 'You describe it', fr: 'Vous décrivez', es: 'Lo describes' }, note: { en: 'In your own words, in any of three languages.', fr: 'Avec vos mots, dans l’une des trois langues.', es: 'Con tus palabras, en cualquiera de tres idiomas.' } },
       { label: { en: 'The assistant answers', fr: 'L’assistant répond', es: 'El asistente responde' }, note: { en: 'A first answer and one follow-up question.', fr: 'Une première réponse et une question de suivi.', es: 'Una primera respuesta y una pregunta de seguimiento.' } },
       { label: { en: 'A brief takes shape', fr: 'Un brief prend forme', es: 'Se arma un brief' }, note: { en: 'The problem, the likely fix, the first step.', fr: 'Le problème, la piste, la première étape.', es: 'El problema, la solución probable, el primer paso.' } },
-      { label: { en: 'Ray takes it from there', fr: 'Ray prend le relais', es: 'Ray sigue desde ahí' }, note: { en: 'A 30-minute call to check it against how the work really runs.', fr: 'Un appel de 30 minutes pour le confronter au terrain.', es: 'Una llamada de 30 minutos para contrastarlo con el trabajo real.' } },
+      { label: { en: 'We take it from there', fr: 'Nous prenons le relais', es: 'Nosotros seguimos desde ahí' }, note: { en: 'A 30-minute call to check it against how the work really runs.', fr: 'Un appel de 30 minutes pour le confronter au terrain.', es: 'Una llamada de 30 minutos para contrastarlo con el trabajo real.' } },
     ],
     sections: [
       {
         id: 'conversation',
         title: { en: 'Conversation first', fr: 'La conversation d’abord', es: 'Primero la conversación' },
         body: {
-          en: 'The home page opens with a question, not a menu. Starter prompts cover the common cases, and the reply ends in a short brief and a way to book Ray. Nothing you type is stored.',
-          fr: 'La page d’accueil s’ouvre sur une question, pas un menu. Des suggestions couvrent les cas courants, et la réponse se termine par un court brief et un moyen de réserver Ray. Rien de ce que vous tapez n’est conservé.',
-          es: 'La portada abre con una pregunta, no con un menú. Las sugerencias cubren los casos comunes y la respuesta termina en un brief corto y una forma de agendar con Ray. Nada de lo que escribes se guarda.',
+          en: 'The home page opens with a question, not a menu. Starter prompts cover the common cases, and the reply ends in a short brief and a way to book a call with us. Nothing you type is stored.',
+          fr: 'La page d’accueil s’ouvre sur une question, pas un menu. Des suggestions couvrent les cas courants, et la réponse se termine par un court brief et un moyen de réserver un appel avec nous. Rien de ce que vous tapez n’est conservé.',
+          es: 'La portada abre con una pregunta, no con un menú. Las sugerencias cubren los casos comunes y la respuesta termina en un brief corto y una forma de agendar una llamada con nosotros. Nada de lo que escribes se guarda.',
         },
       },
       {
@@ -338,9 +338,9 @@ export const workCopy = {
   },
   askTitle: { en: 'Ask about work like yours', fr: 'Demandez un travail comme le vôtre', es: 'Pregunta por un trabajo como el tuyo' },
   askIntro: {
-    en: 'Ask about any project here, or how the same system could build yours. I explain; Ray scopes and prices.',
-    fr: 'Posez une question sur un projet, ou sur la façon dont le même système construirait le vôtre. J’explique ; Ray chiffre.',
-    es: 'Pregunta por cualquier proyecto, o cómo el mismo sistema haría el tuyo. Yo explico; Ray define y cotiza.',
+    en: 'Ask about any project here, or how the same system could build yours. I explain; our team scopes and prices.',
+    fr: 'Posez une question sur un projet, ou sur la façon dont le même système construirait le vôtre. J’explique ; notre équipe chiffre.',
+    es: 'Pregunta por cualquier proyecto, o cómo el mismo sistema haría el tuyo. Yo explico; nuestro equipo define y cotiza.',
   },
   askPlaceholder: { en: 'Describe your project', fr: 'Décrivez votre projet', es: 'Describe tu proyecto' },
   askSend: { en: 'Send', fr: 'Envoyer', es: 'Enviar' },
@@ -371,9 +371,9 @@ export const askTopics: AskTopic[] = [
     chip: { en: 'Could you build a system like this for us?', fr: 'Pourriez-vous construire un système comme celui-ci ?', es: '¿Podrían hacer un sistema así para nosotros?' },
     keywords: { en: 'build,portal,system,app,software,website,site', fr: 'construire,portail,système,application,logiciel,site', es: 'construir,portal,sistema,aplicación,software,sitio,web' },
     reply: {
-      en: 'Yes. We start by writing down the pain and who it hurts, then shape one source of truth and build from shared parts. The first step is a 30-minute call with Ray to check fit.',
-      fr: 'Oui. Nous commençons par écrire ce qui coince et pour qui, puis nous dessinons une source unique et construisons avec des pièces communes. La première étape est un appel de 30 minutes avec Ray.',
-      es: 'Sí. Empezamos por escribir qué duele y a quién, luego definimos una sola fuente de verdad y construimos con piezas comunes. El primer paso es una llamada de 30 minutos con Ray.',
+      en: 'Yes. We start by writing down the pain and who it hurts, then shape one source of truth and build from shared parts. The first step is a 30-minute call with us to check fit.',
+      fr: 'Oui. Nous commençons par écrire ce qui coince et pour qui, puis nous dessinons une source unique et construisons avec des pièces communes. La première étape est un appel de 30 minutes avec nous.',
+      es: 'Sí. Empezamos por escribir qué duele y a quién, luego definimos una sola fuente de verdad y construimos con piezas comunes. El primer paso es una llamada de 30 minutos con nosotros.',
     },
     link: { label: { en: 'Read how this website was built', fr: 'Voir comment ce site a été construit', es: 'Ver cómo se hizo este sitio' }, href: '/work/this-website' },
   },
@@ -393,9 +393,9 @@ export const askTopics: AskTopic[] = [
     chip: { en: 'Can I see client work?', fr: 'Puis-je voir des travaux clients ?', es: '¿Puedo ver trabajo de clientes?' },
     keywords: { en: 'client,case,example,reference,portfolio', fr: 'client,cas,exemple,référence,portfolio', es: 'cliente,caso,ejemplo,referencia,portafolio' },
     reply: {
-      en: 'Client case studies are shared on request, with the client’s permission. Tell Ray what you are working on and he will share the closest example he is allowed to.',
-      fr: 'Les études de cas clients sont partagées sur demande, avec l’accord du client. Dites à Ray sur quoi vous travaillez et il partagera l’exemple le plus proche possible.',
-      es: 'Los casos de clientes se comparten a pedido, con el permiso del cliente. Cuéntale a Ray en qué trabajas y compartirá el ejemplo más cercano que pueda.',
+      en: 'Client case studies are shared on request, with the client’s permission. Tell us what you are working on and we will share the closest example we are allowed to.',
+      fr: 'Les études de cas clients sont partagées sur demande, avec l’accord du client. Dites-nous sur quoi vous travaillez et nous partagerons l’exemple le plus proche possible.',
+      es: 'Los casos de clientes se comparten a pedido, con el permiso del cliente. Cuéntanos en qué trabajas y compartiremos el ejemplo más cercano que podamos.',
     },
   },
   {
@@ -412,7 +412,7 @@ export const askTopics: AskTopic[] = [
 ]
 
 export const askFallback: L = {
-  en: 'Good question for Ray. The assistant explains how we work; Ray scopes, prices and commits on a 30-minute call, with no obligation.',
-  fr: 'Bonne question pour Ray. L’assistant explique notre méthode ; Ray définit, chiffre et s’engage lors d’un appel de 30 minutes, sans obligation.',
-  es: 'Buena pregunta para Ray. El asistente explica cómo trabajamos; Ray define, cotiza y se compromete en una llamada de 30 minutos, sin compromiso.',
+  en: 'Good question for our team. The assistant explains how we work; we scope, price and commit on a 30-minute call, with no obligation.',
+  fr: 'Bonne question pour notre équipe. L’assistant explique notre méthode ; nous définissons, chiffrons et nous engageons lors d’un appel de 30 minutes, sans obligation.',
+  es: 'Buena pregunta para nuestro equipo. El asistente explica cómo trabajamos; nosotros definimos, cotizamos y nos comprometemos en una llamada de 30 minutos, sin compromiso.',
 }

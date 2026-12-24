@@ -75,11 +75,6 @@ export default function Footer() {
                 <TrackedEmailLink email={siteConfig.contact.email} className={`${link} whitespace-nowrap`} />
               </li>
               <li className="text-xs text-text-muted dark:text-neutral-400">{t('footer.humanReplies')}</li>
-              <li>
-                <a href={siteConfig.social.linkedin} target="_blank" rel="noopener noreferrer" className={link}>
-                  {t('footer.linkedin')}
-                </a>
-              </li>
             </ul>
           </div>
 
