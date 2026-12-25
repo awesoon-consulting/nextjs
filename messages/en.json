@@ -35,7 +35,8 @@
     "mobileNav": "Mobile navigation",
     "language": "Language",
     "healthCheckTitle": "Free systems health check",
-    "healthCheckText": "A clear list of what is broken, what it costs and what to fix first."
+    "healthCheckText": "A clear list of what is broken, what it costs and what to fix first.",
+    "games": "Games"
   },
   "hero": {
     "headline": "Your ops outgrew your tools. We fix that.",
@@ -946,7 +947,7 @@
     "platforms": "Platforms",
     "platformsValue": "iPhone and Android",
     "comingSoon": "Coming soon to the App Store and Google Play",
-    "privacyNote": "Your progress stays on your device, and the games collect no data today. When ads arrive in a later version, the privacy policy will explain what changes. This website uses Google Analytics and Google Ads, and its cookie settings let you choose what they may store.",
+    "privacyNote": "Your progress stays on your device. Version 2.0 adds ads from Google AdMob, crash reports and play stats. The privacy policy explains what each one sends and the choices you have in the game. This website uses Google Analytics and Google Ads, and its cookie settings let you choose what they may store.",
     "privacyLink": "Privacy policy",
     "supportLink": "Support",
     "viewGame": "View game",

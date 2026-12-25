@@ -24,7 +24,7 @@ export const privacyPolicy: LegalDoc = {
     'What leaves your phone depends on the game version and the features you use. The table below shows each version. Some versions send nothing at all.',
     'When you use a feature that needs a server, such as a Multiverse ID, backup, friends or the map, we collect and save the data that feature needs.',
     'We share data with companies that run parts of our service for us, with ad and analytics partners in versions that use them, with other players when a feature shows something to them, and when the law requires it.',
-    'We sell data. What we sell for money is data that does not identify you, and towns our game engine makes. Some US state laws also call it a "sale" or "sharing" when an ad partner uses your device to personalise ads. You can opt out of that at any time.',
+    'We never sell data that identifies you by name. What we sell for money is data that does not identify you, and towns our game engine makes. Some US state laws also call it a "sale" or "sharing" when an ad partner uses your device to personalise ads. You can opt out of that at any time.',
     'Players we know are under 18 never get personalised ads, and their personal information is never sold or shared for ads.',
   ],
   note: 'If this short version and the full policy below differ, the full policy governs.',

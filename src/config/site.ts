@@ -118,6 +118,7 @@ export const siteConfig = {
       { labelKey: 'support.cards.ecommerceSupport.title', href: '/support/ecommerce-support-maintenance' },
     ] as const,
     companyLinks: [
+      { labelKey: 'nav.games', href: '/games' },
       { labelKey: 'nav.work', href: '/work' },
       { labelKey: 'nav.publicSector', href: '/public-sector' },
       { labelKey: 'nav.tools', href: '/tools' },

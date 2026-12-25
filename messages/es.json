@@ -36,7 +36,8 @@
     "mobileNav": "Navegación móvil",
     "language": "Idioma",
     "healthCheckTitle": "Revisión gratuita de sus sistemas",
-    "healthCheckText": "Una lista clara de qué falla, cuánto cuesta y qué arreglar primero."
+    "healthCheckText": "Una lista clara de qué falla, cuánto cuesta y qué arreglar primero.",
+    "games": "Juegos"
   },
   "hero": {
     "headline": "Sus operaciones superaron sus herramientas. Nosotros lo arreglamos.",
@@ -947,7 +948,7 @@
     "platforms": "Plataformas",
     "platformsValue": "iPhone y Android",
     "comingSoon": "Próximamente en App Store y Google Play",
-    "privacyNote": "Tu progreso se queda en tu dispositivo, y los juegos no recogen datos hoy. Cuando lleguen anuncios en una versión posterior, la política de privacidad explicará qué cambia. Este sitio usa Google Analytics y Google Ads, y sus ajustes de cookies te permiten elegir qué pueden almacenar.",
+    "privacyNote": "Tu progreso se queda en tu dispositivo. La versión 2.0 añade anuncios de Google AdMob, informes de fallos y estadísticas de juego. La política de privacidad explica qué envía cada uno y las opciones que tienes en el juego. Este sitio usa Google Analytics y Google Ads, y sus ajustes de cookies te permiten elegir qué pueden almacenar.",
     "privacyLink": "Política de privacidad",
     "supportLink": "Soporte",
     "viewGame": "Ver el juego",

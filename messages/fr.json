@@ -36,7 +36,8 @@
     "mobileNav": "Navigation mobile",
     "language": "Langue",
     "healthCheckTitle": "Bilan gratuit de vos systèmes",
-    "healthCheckText": "Une liste claire de ce qui bloque, de ce que cela coûte et de quoi régler en premier."
+    "healthCheckText": "Une liste claire de ce qui bloque, de ce que cela coûte et de quoi régler en premier.",
+    "games": "Jeux"
   },
   "hero": {
     "headline": "Vos opérations ont dépassé vos outils. Nous réglons ça.",
@@ -947,7 +948,7 @@
     "platforms": "Plateformes",
     "platformsValue": "iPhone et Android",
     "comingSoon": "Bientôt sur l'App Store et Google Play",
-    "privacyNote": "Votre progression reste sur votre appareil, et les jeux ne collectent aucune donnée aujourd'hui. Quand des publicités arriveront dans une version ultérieure, la politique de confidentialité expliquera ce qui change. Ce site utilise Google Analytics et Google Ads, et ses réglages de cookies vous laissent choisir ce qu'ils peuvent stocker.",
+    "privacyNote": "Votre progression reste sur votre appareil. La version 2.0 ajoute des publicités de Google AdMob, des rapports de plantage et des statistiques de jeu. La politique de confidentialité explique ce que chacun envoie et les choix que vous avez dans le jeu. Ce site utilise Google Analytics et Google Ads, et ses réglages de cookies vous laissent choisir ce qu'ils peuvent stocker.",
     "privacyLink": "Politique de confidentialité",
     "supportLink": "Assistance",
     "viewGame": "Voir le jeu",

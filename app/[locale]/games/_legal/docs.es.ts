@@ -8,7 +8,7 @@ export const privacyPolicy: LegalDoc = {
     "Lo que sale de tu teléfono depende de la versión del juego y de las funciones que uses. La tabla de abajo muestra cada versión. Algunas versiones no envían nada.",
     "Cuando usas una función que necesita un servidor, como un Multiverse ID, la copia de seguridad, los amigos o el mapa, recogemos y guardamos los datos que esa función necesita.",
     "Compartimos datos con empresas que gestionan partes de nuestro servicio por nosotros, con socios de publicidad y analítica en las versiones que los usan, con otros jugadores cuando una función les muestra algo, y cuando la ley lo exige.",
-    "Vendemos datos. Lo que vendemos por dinero son datos que no te identifican y ciudades que crea nuestro motor de juego. Algunas leyes estatales de Estados Unidos también llaman «venta» o «compartir» a que un socio publicitario use tu dispositivo para personalizar anuncios. Puedes excluirte de eso en cualquier momento.",
+    "Nunca vendemos datos que te identifiquen por tu nombre. Lo que vendemos por dinero son datos que no te identifican y ciudades que crea nuestro motor de juego. Algunas leyes estatales de Estados Unidos también llaman «venta» o «compartir» a que un socio publicitario use tu dispositivo para personalizar anuncios. Puedes excluirte de eso en cualquier momento.",
     "Los jugadores que sabemos que son menores de 18 años nunca reciben anuncios personalizados, y su información personal nunca se vende ni se comparte para publicidad.",
   ],
   note: "Si esta versión breve y la política completa de abajo no coinciden, prevalece la política completa.",
