@@ -11,7 +11,6 @@ export default async function GameActions({ game, locale }: { game: GameData; lo
 
   const stores = [
     { key: 'appStore', href: appStoreUrl(game), isLive: storeLinksLive, label: t('appStoreSoon'), live: t('appStoreLive') },
-    // Every game with an Android package is live on Google Play; the App Store waits on review.
     { key: 'googlePlay', href: googlePlayUrl(game), isLive: true, label: t('googlePlaySoon'), live: t('googlePlayLive') },
   ]
 
