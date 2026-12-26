@@ -121,6 +121,12 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
             __html: `document.documentElement.classList.add('js-ready')`,
           }}
         />
+        {/* Plain tag, not next/script: AdSense rejects the data-nscript attribute next/script adds. */}
+        <script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5950534406266058"
+          crossOrigin="anonymous"
+        />
       </head>
       <body className="font-body bg-surface dark:bg-primary text-text-primary dark:text-white antialiased transition-colors duration-200">
         <NextIntlClientProvider messages={messages} locale={locale}>
