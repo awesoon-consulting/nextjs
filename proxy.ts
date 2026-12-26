@@ -33,7 +33,7 @@ export default function proxy(request: NextRequest) {
     return res
   }
 
-  if (STORE_LISTING_PATHS.has(pathname)) {
+  if (STORE_LISTING_PATHS.has(pathname) || pathname === '/apps') {
     const url = request.nextUrl.clone()
     url.pathname = `/${siteConfig.defaultLocale}${pathname}`
     const response = NextResponse.rewrite(url)
