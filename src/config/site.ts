@@ -10,7 +10,7 @@ export const siteConfig = {
   logoPath: '/images/logo-placeholder.svg',
 
   contact: {
-    email: 'ray.rasouli@awesoontechnologies.com',
+    email: 'support@awesoontechnologies.com',
     privacyEmail: 'privacy@awesoontechnologies.com',
     gamesEmail: 'support@awesoontechnologies.com',
     address: '4609-1480 Howe Street, Vancouver, BC, Canada',
@@ -93,19 +93,6 @@ export const siteConfig = {
     },
   ] as const,
 
-  social: {
-    linkedin: 'https://www.linkedin.com/in/ray-rasouli/',
-  },
-
-  team: {
-    ray: {
-      name: 'Ray Rasouli',
-      linkedin: 'https://www.linkedin.com/in/ray-rasouli/',
-      photo: '/images/about-us/ray-rasouli.jpeg',
-      portrait: '/images/about-us/ray-rasouli-portrait.png',
-      initials: 'RR',
-    },
-  },
 
   footer: {
     solutionLinks: [
@@ -131,6 +118,7 @@ export const siteConfig = {
       { labelKey: 'support.cards.ecommerceSupport.title', href: '/support/ecommerce-support-maintenance' },
     ] as const,
     companyLinks: [
+      { labelKey: 'nav.games', href: '/games' },
       { labelKey: 'nav.work', href: '/work' },
       { labelKey: 'nav.publicSector', href: '/public-sector' },
       { labelKey: 'nav.tools', href: '/tools' },

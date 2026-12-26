@@ -20,8 +20,8 @@
   },
   "soon": {
     "title": "Data loading soon",
-    "text": "The tender and award feeds for this page are being connected. Check back shortly, or ask Ray directly about a notice you are looking at.",
-    "cta": "Email Ray"
+    "text": "The tender and award feeds for this page are being connected. Check back shortly, or ask us directly about a notice you are looking at.",
+    "cta": "Email us"
   },
   "table": {
     "title": "Title",
@@ -58,7 +58,7 @@
     "framing": [
       "Governments in Canada, the United States, the United Kingdom and Australia publish their tenders and contract awards as open data. Each country uses its own portal and its own codes, so the same kind of work, such as database design or brand materials, is listed under different names in each place. This section brings those notices together under 13 plain categories that match the services Awesoon delivers.",
       "Every night the pages read the official feeds: CanadaBuys, USAspending, Contracts Finder and Find a Tender, and AusTender. A notice is matched to a category by its classification codes, never by guessing from the title. Counts, medians and charts are worked out from those records only, and each block names its source, its licence and when it was last updated.",
-      "Use it to see which buyers post your kind of work, what contracts usually cost the buyer, and what is closing soon. Awesoon is a Vancouver firm led by founder Ray Rasouli. If a notice fits what we deliver, we are glad to partner or bid."
+      "Use it to see which buyers post your kind of work, what contracts usually cost the buyer, and what is closing soon. Awesoon is a systems firm in Vancouver, BC. If a notice fits what we deliver, we are glad to partner or bid."
     ]
   },
   "category": {
@@ -123,7 +123,7 @@
       ],
       [
         "Can Awesoon bid on or partner for these tenders?",
-        "Yes, where the work fits what we deliver. Ray Rasouli reviews each notice himself. Request a call or email the notice reference."
+        "Yes, where the work fits what we deliver. We review each notice ourselves. Request a call or email the notice reference."
       ]
     ],
     "framingTitle": "About this page",
@@ -173,14 +173,14 @@
     "consent": "Yes, email me the weekly digest. I can unsubscribe any time.",
     "privacy": "Privacy notice",
     "submit": "Send the request",
-    "mailtoNote": "Signup opens an email to Ray. Nothing is stored on this site until the digest list is live.",
+    "mailtoNote": "Signup opens an email to us. Nothing is stored on this site until the digest list is live.",
     "mailSubject": "Weekly digest signup ({country})",
     "mailBody": "Please add {email} to the weekly {country} digest. I agree to receive it and can unsubscribe any time.",
     "framingTitle": "About the digest",
     "framing": [
       "Each week this page lists the new public tenders and contract awards {countryIn} in the 13 categories Awesoon follows: IT expert services, ERP and CRM work, programming, database design, interface work, game software, staffing, and advertising and design. It covers the last seven days and is rebuilt every night from the official feeds.",
       "It is meant for small suppliers who cannot read every portal every day. Scan the titles, open the official notice for the ones that fit, and check the closing date before you plan a bid. Tenders that close soon are worth reading first. Values are shown in the local currency when the buyer states one.",
-      "The email version will send the same list each Monday to people who ask for it. Consent is always opt-in, the box starts unticked, and you can leave with one click. Until the mailing list is live, signing up simply opens an email to Ray Rasouli, and this site keeps nothing."
+      "The email version will send the same list each Monday to people who ask for it. Consent is always opt-in, the box starts unticked, and you can leave with one click. Until the mailing list is live, signing up simply opens an email to us, and this site keeps nothing."
     ]
   },
   "report": {
@@ -198,7 +198,7 @@
     "framing": [
       "Each quarter this report will sum up how governments in Canada, the United States, the United Kingdom and Australia buy IT, ERP, CRM, database, design and advertising work. It compares the number of awards, typical contract values and the most active buyers across the four countries, using only the official open data each country publishes.",
       "It needs two full quarters before it can show a change rather than a single snapshot, so it stays a placeholder until then. Every figure in it will name its source and licence, and the method will be written out so anyone can check the numbers.",
-      "Journalists, researchers and procurement teams are welcome to cite it with a link. Questions about the method go to founder Ray Rasouli, who reads every message himself. The report does not replace the official notices. It is a way to spot trends, and every notice should still be read on the country's own portal before anyone decides to bid."
+      "Journalists, researchers and procurement teams are welcome to cite it with a link. Questions about the method go to our team, and we read every message. The report does not replace the official notices. It is a way to spot trends, and every notice should still be read on the country's own portal before anyone decides to bid."
     ]
   }
 }

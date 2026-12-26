@@ -13,7 +13,7 @@ export const env: LeadEnv = {
   resendKey: 'resend-test',
   alertTo: 'ray@alerts.test',
   alertFrom: 'Awesoon leads <leads@site.test>',
-  noteFrom: 'Ray Rasouli <ray@site.test>',
+  noteFrom: 'Awesoon <ray@site.test>',
   replyTo: 'ray@site.test',
   secret: SECRET,
   siteUrl: 'https://site.test',

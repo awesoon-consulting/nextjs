@@ -56,7 +56,7 @@ export async function generateMetadata({
       template: `%s | ${siteConfig.name}`,
     },
     description,
-    authors: [{ name: 'Ray Rasouli' }],
+    authors: [{ name: 'Awesoon Technologies Inc.' }],
     creator: ORG_NAME,
     metadataBase: new URL(baseUrl()),
     openGraph: {

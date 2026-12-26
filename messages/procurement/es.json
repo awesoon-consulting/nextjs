@@ -20,8 +20,8 @@
   },
   "soon": {
     "title": "Datos disponibles pronto",
-    "text": "Se están conectando las fuentes de licitaciones y adjudicaciones de esta página. Vuelva en un momento, o escriba directamente a Ray sobre un aviso que esté revisando.",
-    "cta": "Escribir a Ray"
+    "text": "Se están conectando las fuentes de licitaciones y adjudicaciones de esta página. Vuelva en un momento, o escríbanos directamente sobre un aviso que esté revisando.",
+    "cta": "Escríbanos"
   },
   "table": {
     "title": "Título",
@@ -58,7 +58,7 @@
     "framing": [
       "Los gobiernos de Canadá, Estados Unidos, el Reino Unido y Australia publican sus licitaciones y adjudicaciones de contratos como datos abiertos. Cada país usa su propio portal y sus propios códigos, de modo que el mismo tipo de trabajo, como el diseño de bases de datos o los materiales de marca, aparece con nombres distintos en cada lugar. Esta sección reúne esos avisos en 13 categorías sencillas que corresponden a los servicios que ofrece Awesoon.",
       "Cada noche las páginas leen las fuentes oficiales: CanadaBuys, USAspending, Contracts Finder y Find a Tender, y AusTender. Un aviso se asigna a una categoría por sus códigos de clasificación, nunca adivinando a partir del título. Los conteos, las medianas y los gráficos se calculan solo con esos registros, y cada bloque indica su fuente, su licencia y cuándo se actualizó por última vez.",
-      "Úselo para ver qué compradores publican su tipo de trabajo, cuánto suelen costarle los contratos al comprador y qué está por cerrar. Awesoon es una empresa de Vancouver dirigida por su fundador, Ray Rasouli. Si un aviso encaja con lo que entregamos, con gusto nos asociamos o presentamos una oferta."
+      "Úselo para ver qué compradores publican su tipo de trabajo, cuánto suelen costarle los contratos al comprador y qué está por cerrar. Awesoon es una empresa de sistemas de Vancouver. Si un aviso encaja con lo que entregamos, con gusto nos asociamos o presentamos una oferta."
     ]
   },
   "category": {
@@ -123,7 +123,7 @@
       ],
       [
         "¿Puede Awesoon presentar ofertas o asociarse en estas licitaciones?",
-        "Sí, cuando el trabajo encaja con lo que entregamos. Ray Rasouli revisa cada aviso personalmente. Solicite una llamada o envíenos por correo la referencia del aviso."
+        "Sí, cuando el trabajo encaja con lo que entregamos. Revisamos cada aviso nosotros mismos. Solicite una llamada o envíenos por correo la referencia del aviso."
       ]
     ],
     "framingTitle": "Acerca de esta página",
@@ -173,14 +173,14 @@
     "consent": "Sí, envíenme el resumen semanal por correo. Puedo darme de baja en cualquier momento.",
     "privacy": "Aviso de privacidad",
     "submit": "Enviar la solicitud",
-    "mailtoNote": "La suscripción abre un correo dirigido a Ray. No se guarda nada en este sitio hasta que la lista del resumen esté activa.",
+    "mailtoNote": "La suscripción abre un correo dirigido a nosotros. No se guarda nada en este sitio hasta que la lista del resumen esté activa.",
     "mailSubject": "Suscripción al resumen semanal ({country})",
     "mailBody": "Por favor agreguen {email} al resumen semanal de {country}. Acepto recibirlo y puedo darme de baja en cualquier momento.",
     "framingTitle": "Acerca del resumen",
     "framing": [
       "Cada semana esta página enumera las nuevas licitaciones públicas y adjudicaciones de contratos {countryIn} en las 13 categorías que sigue Awesoon: servicios expertos de TI, trabajos de ERP y CRM, programación, diseño de bases de datos, trabajos de interfaz, software de juegos, dotación de personal, y publicidad y diseño. Cubre los últimos siete días y se reconstruye cada noche a partir de las fuentes oficiales.",
       "Está pensado para proveedores pequeños que no pueden leer todos los portales todos los días. Revise los títulos, abra el aviso oficial de los que encajen y compruebe la fecha de cierre antes de planear una oferta. Conviene leer primero las licitaciones que cierran pronto.",
-      "La versión por correo enviará la misma lista cada lunes a quienes la pidan. El consentimiento siempre es voluntario, la casilla empieza sin marcar y puede darse de baja con un clic. Mientras la lista de correo no esté activa, suscribirse solo abre un correo dirigido a Ray Rasouli, y este sitio no guarda nada."
+      "La versión por correo enviará la misma lista cada lunes a quienes la pidan. El consentimiento siempre es voluntario, la casilla empieza sin marcar y puede darse de baja con un clic. Mientras la lista de correo no esté activa, suscribirse solo abre un correo dirigido a nosotros, y este sitio no guarda nada."
     ]
   },
   "report": {
@@ -198,7 +198,7 @@
     "framing": [
       "Cada trimestre este informe resumirá cómo los gobiernos de Canadá, Estados Unidos, el Reino Unido y Australia compran trabajos de TI, ERP, CRM, bases de datos, diseño y publicidad. Compara el número de adjudicaciones, los valores habituales de los contratos y los compradores más activos en los cuatro países, usando solo los datos abiertos oficiales que publica cada país.",
       "Necesita dos trimestres completos para poder mostrar un cambio y no solo una instantánea, así que seguirá como página provisional hasta entonces. Cada cifra indicará su fuente y su licencia, y el método se explicará por escrito para que cualquiera pueda comprobar los números.",
-      "Periodistas, investigadores y equipos de contratación pueden citarlo con un enlace. Las preguntas sobre el método van al fundador, Ray Rasouli, quien lee cada mensaje personalmente. El informe no reemplaza a los avisos oficiales. Sirve para ver tendencias, y cada aviso debe leerse siempre en el portal del país correspondiente antes de decidir si se presenta una oferta."
+      "Periodistas, investigadores y equipos de contratación pueden citarlo con un enlace. Las preguntas sobre el método nos llegan directamente, y leemos cada mensaje. El informe no reemplaza a los avisos oficiales. Sirve para ver tendencias, y cada aviso debe leerse siempre en el portal del país correspondiente antes de decidir si se presenta una oferta."
     ]
   }
 }

@@ -58,7 +58,6 @@ export const provider = () => ({
   '@id': `${baseUrl()}/#organization`,
   name: ORG_NAME,
   url: baseUrl(),
-  founder: { '@type': 'Person', name: 'Ray Rasouli' },
 })
 
 export const organizationLd = () => ({
@@ -68,7 +67,6 @@ export const organizationLd = () => ({
   logo: `${baseUrl()}/icon.png`,
   address: { '@type': 'PostalAddress', streetAddress: siteConfig.contact.address.split(',')[0], addressLocality: 'Vancouver', addressRegion: 'BC', addressCountry: 'CA' },
   areaServed: ['CA', 'US', 'GB', 'AU'].map((c) => ({ '@type': 'Country', name: c })),
-  sameAs: [siteConfig.social.linkedin],
 })
 
 export function jsonLdScript(data: unknown) {

@@ -1,12 +1,12 @@
 # Awesoon Technologies: service guide
 
-> Awesoon Technologies Inc. is an owner-led systems firm in Vancouver, British Columbia, Canada. It helps growing companies fix the systems behind their operations: ERP and CRM, integrations and automation, custom software, design and advertising, and ongoing support. It serves clients in Canada, the United States, the United Kingdom and Australia, in English, French and Spanish.
+> Awesoon Technologies Inc. is a systems firm in Vancouver, British Columbia, Canada. It helps growing companies fix the systems behind their operations: ERP and CRM, integrations and automation, custom software, design and advertising, and ongoing support. It serves clients in Canada, the United States, the United Kingdom and Australia, in English, French and Spanish.
 
 ## Company
 
-Awesoon Technologies Inc. is a British Columbia company, trading as Awesoon. Ray Rasouli owns it and does the work himself, from the first call to handover, so clients deal with one person the whole way. The client list is kept small on purpose.
+Awesoon Technologies Inc. is a British Columbia company, trading as Awesoon. The Awesoon team does the work itself, from the first call to handover, so clients deal with the same team the whole way. The client list is kept small on purpose.
 
-Ray's background is enterprise software and solution development, combined with consulting. He builds and replaces platforms end to end: ecommerce migrations, ERP integrations, data pipelines and internal automation tools.
+Awesoon's background is enterprise software and solution development, combined with consulting. It builds and replaces platforms end to end: ecommerce migrations, ERP integrations, data pipelines and internal automation tools.
 
 Awesoon resells no software and takes no commissions from vendors. The client is the only one who pays, so recommendations follow the client's operations, not a vendor's.
 
@@ -101,7 +101,7 @@ Each hub explains one area and links to one page per service. Pages exist in Eng
 ## Contact
 
 - Website: https://awesoontechnologies.com
-- Email: ray.rasouli@awesoontechnologies.com
+- Email: support@awesoontechnologies.com
 - Address: 4609-1480 Howe Street, Vancouver, BC, Canada
 - Free systems health check: https://awesoontechnologies.com/en/contact
 - Privacy policy: https://awesoontechnologies.com/en/privacy

@@ -62,7 +62,7 @@ ERP projects fail when the implementation is led by vendor consultants instead o
 The projects that succeed are the ones where the client owns the outcome,  where someone internal is accountable, where requirements came from the business, and where the team was brought along, not dragged along.
     `.trim(),
     category: 'erp',
-    author: 'Ray Rasouli',
+    author: 'Awesoon',
     publishedAt: '2026-02-15',
     updatedAt: '2026-12-09',
     readingTime: 7,
@@ -125,7 +125,7 @@ The mistake is trying to replace everything with one tool. Except in specific ca
 Moving off spreadsheets successfully requires an honest audit, risk-based prioritization, the right tool selection, and real change management. Companies that do it right save hours every week and dramatically reduce their operational risk.
     `.trim(),
     category: 'operations',
-    author: 'Ray Rasouli',
+    author: 'Awesoon',
     publishedAt: '2026-01-28',
     updatedAt: '2026-12-09',
     readingTime: 8,
@@ -185,7 +185,7 @@ Ask: What would you do differently if you were starting this implementation agai
 Software vendor selection should be a structured, objective process driven by your requirements. When it is, you dramatically reduce the risk of expensive buyer's remorse and increase the likelihood of a successful implementation.
     `.trim(),
     category: 'strategy',
-    author: 'Ray Rasouli',
+    author: 'Awesoon',
     publishedAt: '2026-01-10',
     updatedAt: '2026-12-09',
     readingTime: 6,
@@ -244,7 +244,7 @@ System integration is infrastructure work. Done well, it's invisible,  data flow
 Start with a map. Prioritize by impact. Choose the simplest approach that meets your requirements. And build for failure from day one.
     `.trim(),
     category: 'integration',
-    author: 'Ray Rasouli',
+    author: 'Awesoon',
     publishedAt: '2025-12-18',
     updatedAt: '2026-12-09',
     readingTime: 9,
@@ -311,7 +311,7 @@ These use cases create value quickly without pretending AI should replace core s
 The right AI strategy starts with operational clarity. Fix data flow issues. Clean up ownership. Document workflows. Then add AI where it reduces friction, not where it creates a new layer of ambiguity.
     `.trim(),
     category: 'technology',
-    author: 'Ray Rasouli',
+    author: 'Awesoon',
     publishedAt: '2026-03-22',
     updatedAt: '2026-12-09',
     readingTime: 8,
@@ -392,7 +392,7 @@ For most mid-market companies, the right sequence is:
 RAG is usually the first practical layer. Agentic workflows come next when the process is stable enough to automate action. Companies that sequence this well get compounding value instead of compounding confusion.
     `.trim(),
     category: 'technology',
-    author: 'Ray Rasouli',
+    author: 'Awesoon',
     publishedAt: '2026-03-22',
     updatedAt: '2026-12-09',
     readingTime: 9,
@@ -486,7 +486,7 @@ Without that, the spreadsheet comes back the first time the new process feels sl
 Retiring spreadsheets safely is less about software and more about operational design. Audit the function, prioritize by risk, match the tool to the workflow, and shut down the old path with intention. That is how you reduce risk without disrupting the business.
     `.trim(),
     category: 'operations',
-    author: 'Ray Rasouli',
+    author: 'Awesoon',
     publishedAt: '2026-03-22',
     updatedAt: '2026-12-09',
     readingTime: 9,
@@ -580,7 +580,7 @@ This is especially important when vendors are asking buyers to trust automation 
 Strong vendor selection gets harder when software categories overlap and every platform claims AI leadership. The answer is not speed. The answer is better criteria. Start with workflows, score integration fit seriously, interrogate AI claims, and make risk part of the decision model from the beginning.
     `.trim(),
     category: 'strategy',
-    author: 'Ray Rasouli',
+    author: 'Awesoon',
     publishedAt: '2026-03-22',
     updatedAt: '2026-12-09',
     readingTime: 8,

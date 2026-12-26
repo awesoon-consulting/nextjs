@@ -31,12 +31,13 @@
     "free": "Gratis",
     "notSure": "¿No sabe por dónde empezar?",
     "notSureLink": "Empiece con la revisión gratuita de sus sistemas.",
-    "vendorNeutral": "Independientes de proveedores. Entrega a cargo del fundador.",
+    "vendorNeutral": "Independientes de proveedores. Entrega directa.",
     "mainNav": "Navegación principal",
     "mobileNav": "Navegación móvil",
     "language": "Idioma",
     "healthCheckTitle": "Revisión gratuita de sus sistemas",
-    "healthCheckText": "Una lista clara de qué falla, cuánto cuesta y qué arreglar primero."
+    "healthCheckText": "Una lista clara de qué falla, cuánto cuesta y qué arreglar primero.",
+    "games": "Juegos"
   },
   "hero": {
     "headline": "Sus operaciones superaron sus herramientas. Nosotros lo arreglamos.",
@@ -69,7 +70,7 @@
   },
   "differentiators": {
     "title": "Por qué nosotros",
-    "subtitle": "No es una gran firma de consultoría. Un dueño que mapea cómo trabaja usted y construye la solución él mismo.",
+    "subtitle": "No es una gran firma de consultoría. Un equipo pequeño que mapea cómo trabaja usted y construye la solución por sí mismo.",
     "items": [
       {
         "title": "Trabaje con la persona que lo construye",
@@ -84,8 +85,8 @@
         "description": "Su equipo no debería tener que convertirse en expertos en sistemas solo para mantener las cosas funcionando. Nosotros nos encargamos del trabajo pesado para que puedan enfocarse en el negocio."
       },
       {
-        "title": "Liderado por el fundador, de principio a fin",
-        "description": "Usted trabaja directamente con el fundador de principio a fin; sin traspasos. Mantenemos nuestra lista de clientes pequeña para darle atención enfocada, decisiones más rápidas y responsabilidad real."
+        "title": "Un solo equipo, de principio a fin",
+        "description": "Usted trabaja con el mismo equipo de principio a fin; sin traspasos. Mantenemos nuestra lista de clientes pequeña para darle atención enfocada, decisiones más rápidas y responsabilidad real."
       }
     ]
   },
@@ -221,7 +222,7 @@
   },
   "insights": {
     "title": "Perspectivas operativas",
-    "subtitle": "Guías prácticas de Ray Rasouli sobre ERP, integración, hojas de cálculo e IA en operaciones.",
+    "subtitle": "Guías prácticas de Awesoon sobre ERP, integración, hojas de cálculo e IA en operaciones.",
     "readMore": "Leer más",
     "allPosts": "Todas las publicaciones",
     "categories": {
@@ -235,48 +236,37 @@
     "updated": "Actualizado el"
   },
   "about": {
-    "title": "Acerca de Ray Rasouli",
+    "title": "Acerca de Awesoon",
     "hero": {
-      "headline": "Dirijo Awesoon y hago el trabajo yo mismo.",
-      "subtext": "Soy Ray Rasouli, dueño de Awesoon Technologies Inc., en Vancouver, BC. Mi trayectoria es el desarrollo de software y soluciones empresariales, junto con consultoría. He construido y reemplazado plataformas completas, desde migraciones de comercio electrónico e integraciones de ERP hasta canales de datos y herramientas internas de automatización. Fundé Awesoon para que las empresas en crecimiento tengan una sola persona con experiencia que entienda cómo funciona el trabajo, arregle los sistemas que lo sostienen y se quede después del lanzamiento."
+      "headline": "Dirigimos Awesoon y hacemos el trabajo nosotros mismos.",
+      "subtext": "Awesoon Technologies Inc. es una firma de sistemas en Vancouver, BC. Nuestra trayectoria es el desarrollo de software y soluciones empresariales, junto con consultoría. Hemos construido y reemplazado plataformas completas, desde migraciones de comercio electrónico e integraciones de ERP hasta canales de datos y herramientas internas de automatización. Las empresas en crecimiento acuden a nosotros por un equipo con experiencia que entiende cómo funciona el trabajo, arregla los sistemas que lo sostienen y se queda después del lanzamiento."
     },
     "mission": {
-      "title": "Cómo trabajo",
-      "text": "Dirijo cada proyecto desde la primera llamada hasta la entrega y sigo siendo responsable. Cuando un proyecto necesita un especialista, lo incorporo y sigo dirigiendo el trabajo. Mantengo una lista corta de clientes, no cobro comisiones por software y respondo personalmente cada consulta en 1 día hábil."
+      "title": "Cómo trabajamos",
+      "text": "Dirigimos cada proyecto desde la primera llamada hasta la entrega y seguimos siendo responsables. Cuando un proyecto necesita un especialista, lo incorporamos y seguimos dirigiendo el trabajo. Mantenemos una lista corta de clientes, no cobramos comisiones por software y respondemos cada consulta en 1 día hábil."
     },
     "values": {
-      "title": "Lo que defiendo",
+      "title": "Lo que defendemos",
       "items": [
         {
           "title": "Honestidad antes que apariencia",
-          "description": "Le digo lo que pienso, no lo que suena bien en una presentación."
+          "description": "Le decimos lo que pensamos, no lo que suena bien en una presentación."
         },
         {
           "title": "Construir antes que aconsejar",
-          "description": "Una recomendación no vale nada si nunca se construye. La construyo con usted."
+          "description": "Una recomendación no vale nada si nunca se construye. La construimos con usted."
         },
         {
           "title": "Lo adecuado antes que el nombre más grande",
-          "description": "El mejor sistema para usted es el que su equipo va a usar. Elijo pensando en la adopción, no en la lista de funciones."
+          "description": "El mejor sistema para usted es el que su equipo va a usar. Elegimos pensando en la adopción, no en la lista de funciones."
         },
         {
           "title": "El largo plazo antes que las victorias rápidas",
-          "description": "Diseño para hacia dónde va su empresa, no solo para donde está hoy."
+          "description": "Diseñamos para hacia dónde va su empresa, no solo para donde está hoy."
         }
       ]
     },
-    "team": {
-      "title": "Con quién trabaja",
-      "subtitle": "Un solo dueño, desde la primera llamada hasta la entrega.",
-      "photoAlt": "Ray Rasouli",
-      "members": {
-        "ray": {
-          "title": "Dueño",
-          "bio": "Desarrollo de software y soluciones empresariales, junto con consultoría. Trabajo desde el diseño de bases de datos hasta la infraestructura en la nube, con un objetivo: eliminar el trabajo manual para que los equipos de operaciones tengan sistemas confiables."
-        }
-      }
-    },
-    "description": "Ray Rasouli es dueño de Awesoon Technologies Inc., en Vancouver, BC, y dirige personalmente cada proyecto. Desarrollo de software y soluciones empresariales, junto con consultoría.",
+    "description": "Awesoon Technologies Inc. es una firma de sistemas en Vancouver, BC, que dirige cada proyecto desde la primera llamada hasta la entrega. Desarrollo de software y soluciones empresariales, junto con consultoría.",
     "facts": {
       "title": "La empresa",
       "legalName": "Razón social",
@@ -286,7 +276,7 @@
       "serves": "Atiende a",
       "servesValue": "Canadá, Estados Unidos, Reino Unido y Australia",
       "reply": "Respuesta",
-      "replyValue": "Ray responde cada consulta en 1 día hábil",
+      "replyValue": "Respondemos cada consulta en 1 día hábil",
       "start": "Primer paso",
       "startValue": "Un diagnóstico de sistemas gratuito: una llamada de 30 minutos y luego una breve lista escrita de lo que conviene corregir primero, en 2 días hábiles",
       "independent": "Independiente",
@@ -295,7 +285,7 @@
   },
   "contact": {
     "title": "Hablemos",
-    "metaTitle": "Habla con Ray sobre tus operaciones",
+    "metaTitle": "Habla con Awesoon sobre tus operaciones",
     "subtitle": "Cuéntanos qué se está rompiendo, qué está creciendo o qué se está atascando. Te ayudaremos a encontrar el siguiente paso correcto.",
     "steps": {
       "1": "Tu empresa",
@@ -381,22 +371,20 @@
     },
     "success": {
       "title": "¡Hemos recibido tu solicitud!",
-      "message": "Gracias por contactarnos. Ray Rasouli te contactará en un plazo de 1 día hábil para programar tu diagnóstico gratuito.",
-      "unsaved": "Tu solicitud le llegó a Ray por correo, pero nuestro sistema no pudo guardarla. Aun así, te responderá en un plazo de 1 día hábil. Si no recibes noticias, escribe a ray.rasouli@awesoontechnologies.com.",
-      "responderName": "Ray Rasouli",
-      "responderTitle": "Propietario, Awesoon"
+      "message": "Gracias por contactarnos. Te contactaremos en un plazo de 1 día hábil para programar tu diagnóstico gratuito.",
+      "unsaved": "Tu solicitud nos llegó por correo, pero nuestro sistema no pudo guardarla. Aun así, te responderemos en un plazo de 1 día hábil. Si no recibes noticias, escribe a support@awesoontechnologies.com."
     },
     "error": {
-      "generic": "Algo salió mal. Por favor intenta de nuevo o escríbenos directamente a ray.rasouli@awesoontechnologies.com.",
-      "rateLimit": "Demasiadas solicitudes desde esta conexión. Espera unos minutos o escribe a Ray a ray.rasouli@awesoontechnologies.com."
+      "generic": "Algo salió mal. Por favor intenta de nuevo o escríbenos directamente a support@awesoontechnologies.com.",
+      "rateLimit": "Demasiadas solicitudes desde esta conexión. Espera unos minutos o escríbenos a support@awesoontechnologies.com."
     },
     "submitNote": {
-      "next": "Ray lee cada solicitud personalmente y responde en un plazo de 1 día hábil para acordar una llamada de 30 minutos.",
+      "next": "Leemos cada solicitud y respondemos en un plazo de 1 día hábil para acordar una llamada de 30 minutos.",
       "privacy": "Usamos tus datos para responder a tu solicitud y nunca los vendemos. <link>Política de privacidad</link>"
     },
     "away": {
-      "withDate": "Ray está fuera hasta el {date}, así que las respuestas pueden tardar un poco más de lo habitual. Sigue leyendo cada solicitud personalmente.",
-      "noDate": "Ray está fuera en este momento, así que las respuestas pueden tardar un poco más de lo habitual. Sigue leyendo cada solicitud personalmente."
+      "withDate": "Nuestro equipo está fuera hasta el {date}, así que las respuestas pueden tardar un poco más de lo habitual. Seguimos leyendo cada solicitud.",
+      "noDate": "Nuestro equipo está fuera en este momento, así que las respuestas pueden tardar un poco más de lo habitual. Seguimos leyendo cada solicitud."
     },
     "expect": {
       "discoveryTitle": "Llamada de descubrimiento",
@@ -423,7 +411,6 @@
     "copyright": "© {year} Awesoon Technologies Inc.",
     "noTracking": "Sin seguimiento antes de que acepte.",
     "madeWith": "Construido con cuidado en Vancouver.",
-    "linkedin": "Ray en LinkedIn",
     "language": "Idioma",
     "services": "Servicios"
   },
@@ -517,7 +504,6 @@
     "keepReading": "Siga leyendo",
     "sources": "Fuentes",
     "allInsights": "Todos los artículos",
-    "authorTitle": "Dueño",
     "published": "Publicado el"
   },
   "common": {
@@ -535,7 +521,6 @@
     "trustFree": "Completamente gratis",
     "trustNamedContact": "Un contacto designado",
     "minRead": "{time} min de lectura",
-    "connectLinkedIn": "Conectar en LinkedIn",
     "trustRealPerson": "Responde una persona real"
   },
   "sitemap": {
@@ -564,7 +549,7 @@
       "live": "Disponible",
       "soon": "Próximamente",
       "open": "Abrir la herramienta",
-      "soonNote": "En preparación. Pregunte a Ray si la necesita antes.",
+      "soonNote": "En preparación. Pregúntenos si la necesita antes.",
       "previewLabel": "Ejemplo real con datos",
       "calcPreview": "{hours} horas a la semana de captura de datos en {region} cuestan unos {cost} al año en sueldos.",
       "finderPreview": "El diseño gráfico es {code} en UNSPSC.",
@@ -611,11 +596,11 @@
         }
       },
       "helpTitle": "¿No sabe qué herramienta le conviene?",
-      "helpText": "Elija lo que quiere averiguar. Si todavía no hay una herramienta para eso, una llamada de 30 minutos con Ray Rasouli le ayudará.",
+      "helpText": "Elija lo que quiere averiguar. Si todavía no hay una herramienta para eso, una llamada de 30 minutos con nosotros le ayudará.",
       "helpCost": "Cuánto nos cuesta el trabajo manual",
       "helpCodes": "Bajo qué códigos licitamos",
       "helpOther": "Otra cosa",
-      "helpOtherReply": "Esa herramienta aún no está disponible. Ray puede revisarlo con usted en una llamada gratuita de 30 minutos.",
+      "helpOtherReply": "Esa herramienta aún no está disponible. Podemos revisarlo con usted en una llamada gratuita de 30 minutos.",
       "faqTitle": "Preguntas sobre las herramientas gratuitas",
       "faq": [
         {
@@ -806,13 +791,13 @@
     },
     "closing": {
       "title": "¿Quiere ayuda para actuar con este resultado?",
-      "text": "Solicite una llamada gratuita de 30 minutos con Ray Rasouli. Él le responde en 1 día hábil con horarios, y usted se lleva un siguiente paso claro, trabajemos juntos o no."
+      "text": "Solicite una llamada gratuita de 30 minutos con Awesoon. Le respondemos en 1 día hábil con horarios, y usted se lleva un siguiente paso claro, trabajemos juntos o no."
     },
     "assistant": {
       "calc": "Su resultado es el costo anual en sueldos de su propio equipo para este trabajo, con datos salariales oficiales. No puedo cotizar lo que cobraría Awesoon. ¿Qué le gustaría saber?",
       "finder": "Estos códigos vienen de las listas oficiales. Use el sistema que usa su comprador y liste algunos códigos cercanos. ¿Qué le gustaría saber?",
-      "reply": "Buena pregunta. La forma más rápida de obtener una respuesta para su equipo es una llamada gratuita de 30 minutos con Ray Rasouli, quien lee su resultado antes de la llamada.",
-      "price": "No puedo cotizar precios. Los precios llegan solo después de una llamada sobre su alcance. Ray se lo puede explicar en una llamada gratuita de 30 minutos.",
+      "reply": "Buena pregunta. La forma más rápida de obtener una respuesta para su equipo es una llamada gratuita de 30 minutos con Awesoon. Leemos su resultado antes de la llamada.",
+      "price": "No puedo cotizar precios. Los precios llegan solo después de una llamada sobre su alcance. Se lo podemos explicar en una llamada gratuita de 30 minutos.",
       "priceWords": "precio,costo,cuesta,cuánto,cobran,cobra,cotización,cotizar,tarifa,presupuesto"
     }
   },
@@ -963,7 +948,7 @@
     "platforms": "Plataformas",
     "platformsValue": "iPhone y Android",
     "comingSoon": "Próximamente en App Store y Google Play",
-    "privacyNote": "Tu progreso se queda en tu dispositivo, y los juegos no recogen datos hoy. Cuando lleguen anuncios en una versión posterior, la política de privacidad explicará qué cambia. Este sitio usa Google Analytics y Google Ads, y sus ajustes de cookies te permiten elegir qué pueden almacenar.",
+    "privacyNote": "Tu progreso se queda en tu dispositivo. La versión 2.0 añade anuncios de Google AdMob, informes de fallos y estadísticas de juego. La política de privacidad explica qué envía cada uno y las opciones que tienes en el juego. Este sitio usa Google Analytics y Google Ads, y sus ajustes de cookies te permiten elegir qué pueden almacenar.",
     "privacyLink": "Política de privacidad",
     "supportLink": "Soporte",
     "viewGame": "Ver el juego",
@@ -1177,12 +1162,12 @@
     "openSpreadsheets": "Cuando una hoja de cálculo sostiene un proceso clave, una sola fórmula rota puede detener el negocio.",
     "openGovernment": "En programas públicos estandarizamos el proceso, lo automatizamos y entregamos la documentación completa.",
     "followUp": "Dos preguntas rápidas para ajustar el resumen: ¿cuántas personas tocan este trabajo cada semana y cuántos sistemas intervienen?",
-    "briefIntro": "Gracias. Aquí tiene una primera lectura general para este tipo de problema. Es un punto de partida, no una cotización ni un alcance; Ray la revisa con su caso en una llamada.",
-    "handOff": "Buena pregunta. Ray la responde personalmente. Solicite una llamada y le responde en 1 día hábil con horarios.",
+    "briefIntro": "Gracias. Aquí tiene una primera lectura general para este tipo de problema. Es un punto de partida, no una cotización ni un alcance; la revisamos con su caso en una llamada.",
+    "handOff": "Buena pregunta. Nuestro equipo la responde directamente. Solicite una llamada y le respondemos en 1 día hábil con horarios.",
     "briefLabel": "Una primera lectura, para guardar",
-    "talkToRay": "Hablarlo con Ray",
-    "bookLabel": "Una llamada con Ray",
-    "bookText": "Solicite una llamada en la página siguiente. Ray le responde en 1 día hábil con horarios que le convengan.",
+    "talkToRay": "Hablarlo con nosotros",
+    "bookLabel": "Una llamada con Awesoon",
+    "bookText": "Solicite una llamada en la página siguiente. Le respondemos en 1 día hábil con horarios que le convengan.",
     "keywordsOrders": "pedido,escrib,correo,email",
     "keywordsSpreadsheets": "hoja,excel,cálculo",
     "keywordsGovernment": "gobierno,público,licitación,compra",
@@ -1193,7 +1178,7 @@
     "more": "Más",
     "orBook": "O solicite una llamada",
     "trust1": "Independientes, sin comisiones",
-    "trust2": "Entrega a cargo del fundador",
+    "trust2": "Entrega directa",
     "trust3": "Sin seguimiento antes de que acepte",
     "trust4": "Responde una persona real",
     "mapLabel": "Pasos manuales que se unen en sistemas conectados",
@@ -1260,7 +1245,7 @@
   },
   "placeholder": {
     "title": "Esta página llega pronto",
-    "text": "Estamos rehaciendo esta parte del sitio. Mientras tanto, Ray puede explicársela en una llamada.",
+    "text": "Estamos rehaciendo esta parte del sitio. Mientras tanto, podemos explicársela en una llamada.",
     "back": "Volver al inicio"
   },
   "platformsStrip": {
@@ -1289,9 +1274,9 @@
   },
   "closing": {
     "title": "¿Listo para dejar de hacerlo a mano?",
-    "text": "Háblelo con Ray. Sale con un primer paso claro, trabajemos juntos o no.",
+    "text": "Háblelo con nosotros. Sale con un primer paso claro, trabajemos juntos o no.",
     "cta": "Solicitar una llamada",
-    "note": "Ray le responde en 1 día hábil con horarios que le convengan."
+    "note": "Le respondemos en 1 día hábil con horarios que le convengan."
   },
   "sampleBrief": {
     "title": "Lo que se lleva",
@@ -1305,7 +1290,7 @@
     "manualLabel": "Lo que queda en manos de personas",
     "manual": "Aprobar pedidos poco comunes y hablar con clientes. El criterio sigue siendo humano.",
     "nextLabel": "Siguiente paso",
-    "next": "Una llamada de 30 minutos con Ray para contrastar el resumen con cómo funciona el trabajo."
+    "next": "Una llamada de 30 minutos con nosotros para contrastar el resumen con cómo funciona el trabajo."
   },
   "platforms": {
     "title": "Las plataformas que conocemos de verdad",
@@ -1344,11 +1329,7 @@
     }
   },
   "founder": {
-    "name": "Ray Rasouli",
-    "role": "Dueño, Awesoon Technologies Inc. Vancouver, BC.",
-    "linkedin": "Ray en LinkedIn",
-    "photoAlt": "Ray Rasouli",
-    "bio": "Desarrollo de software y soluciones empresariales, junto con consultoría. Ray dirige personalmente cada proyecto y se queda después del lanzamiento.",
+    "bio": "Desarrollo de software y soluciones empresariales, junto con consultoría. Dirigimos cada proyecto nosotros mismos y nos quedamos después del lanzamiento.",
     "principleLabel": "Con quién trabaja",
     "principle": "Sin reventa. Sin comisiones. Solo sus operaciones."
   },
@@ -1368,13 +1349,13 @@
   "designPage": {
     "meta": {
       "title": "Servicios de diseño: marca, interfaces y sistemas de diseño",
-      "description": "Sistemas de marca, interfaces web y móviles, sistemas de diseño y gráficos de marketing, entregados como tokens, componentes y plantillas que su equipo sigue usando. Dirigido por Ray Rasouli."
+      "description": "Sistemas de marca, interfaces web y móviles, sistemas de diseño y gráficos de marketing, entregados como tokens, componentes y plantillas que su equipo sigue usando. Dirigido por Awesoon."
     },
     "hero": {
       "eyebrow": "Diseño",
       "title": "Diseño que su equipo sigue usando.",
       "subtitle": "Sistemas de marca, interfaces web y móviles, sistemas de diseño y gráficos de marketing. Cada uno se construye con tokens, componentes y plantillas, así cada pieza nueva cuesta menos y su equipo entrega más.",
-      "trust1": "Dirigido por Ray Rasouli",
+      "trust1": "Dirigido por Awesoon",
       "trust2": "Todos los archivos son suyos",
       "trust3": "Respuesta en un día hábil",
       "artLabel": "Un token de color que alimenta un botón, una tarjeta y una pantalla de app"
@@ -1412,7 +1393,7 @@
         "public": "El público o usuarios de gobierno"
       },
       "briefIntro": "Aquí está su brief de diseño. Es suyo.",
-      "noPrice": "No doy precios ni cotizaciones. Ray define el alcance con usted en una llamada, después de ver lo que tiene.",
+      "noPrice": "No doy precios ni cotizaciones. Nuestro equipo define el alcance con usted en una llamada, después de ver lo que tiene.",
       "briefLabel": "Su brief de diseño",
       "need": "Lo que necesita",
       "today": "Lo que existe hoy",
@@ -1428,8 +1409,8 @@
       "keepText": "Archivos fuente, tokens, componentes y guías escritas. Sin dependencia.",
       "copy": "Copiar brief",
       "copied": "Copiado",
-      "consent": "Enviar este brief a Ray por correo. Se guarda hasta 3 años, nunca se vende.",
-      "talk": "Hablarlo con Ray",
+      "consent": "Enviar este brief a Awesoon por correo. Se guarda hasta 3 años, nunca se vende.",
+      "talk": "Hablarlo con nosotros",
       "restart": "Empezar de nuevo",
       "typing": "El asistente está escribiendo",
       "send": "Enviar",
@@ -1576,7 +1557,7 @@
       "steps": [
         {
           "title": "Llamada de descubrimiento",
-          "text": "30 minutos con Ray. Usted nos muestra lo que existe y dónde el diseño lo frena."
+          "text": "30 minutos con nuestro equipo. Usted nos muestra lo que existe y dónde el diseño lo frena."
         },
         {
           "title": "Brief de diseño",
@@ -1623,7 +1604,7 @@
         },
         {
           "q": "¿Quién hace el trabajo?",
-          "a": "Ray Rasouli dirige cada proyecto y es su contacto desde la llamada de descubrimiento hasta la entrega."
+          "a": "Awesoon dirige cada proyecto y sigue siendo su contacto desde la llamada de descubrimiento hasta la entrega."
         },
         {
           "q": "¿Necesitamos desarrolladores para usar lo que entregan?",
@@ -1682,7 +1663,7 @@
         "creative": "Campaña publicitaria"
       },
       "matchIntro": "Eso corresponde a estas categorías en las que licitamos:",
-      "noMatch": "Todavía no encontré una categoría para eso. La mayoría de los compradores empieza por servicios de expertos en TI. Ray puede confirmar el encaje en una llamada corta.",
+      "noMatch": "Todavía no encontré una categoría para eso. La mayoría de los compradores empieza por servicios de expertos en TI. Podemos confirmar el encaje en una llamada corta.",
       "schemes": "Los portales de {country} clasifican estos avisos con {schemes}. Buscamos los códigos exactos de su portal a solicitud.",
       "statementCta": "Obtener una declaración de capacidades adaptada",
       "reset": "Empezar de nuevo",
@@ -1706,7 +1687,7 @@
       "colCodes": "Códigos",
       "codesOnRequest": "Códigos buscados para su portal a solicitud",
       "count": "{shown} de {total} categorías",
-      "empty": "Ninguna categoría coincide. Ray puede decirle si su aviso encaja.",
+      "empty": "Ninguna categoría coincide. Podemos decirle si su aviso encaja.",
       "lead": "Principal",
       "items": {
         "it-expert-services": {
@@ -1751,7 +1732,7 @@
         },
         "permanent-it-developers": {
           "name": "Desarrolladores de TI permanentes (mediante un socio de personal verificado)",
-          "service": "Desarrolladores verificados, con Ray responsable de cada asignación",
+          "service": "Desarrolladores verificados, con Awesoon responsable de cada asignación",
           "keywords": "personal,desarrollador,recurso,colocación,permanente,contratación"
         },
         "advertising-campaign-production": {
@@ -1789,7 +1770,7 @@
       "back": "Volver a sector público",
       "matched": "Corresponde a su solicitud",
       "who": "Quiénes somos",
-      "whoText": "Awesoon Technologies Inc. es una firma de sistemas dirigida por su dueño en Vancouver, BC. Estandarizamos y automatizamos procesos, desarrollamos software a medida y entregamos diseño y publicidad como sistemas repetibles. Cada proyecto termina con documentación que es del equipo del comprador.",
+      "whoText": "Awesoon Technologies Inc. es una firma de sistemas en Vancouver, BC. Estandarizamos y automatizamos procesos, desarrollamos software a medida y entregamos diseño y publicidad como sistemas repetibles. Cada proyecto termina con documentación que es del equipo del comprador.",
       "core": "Capacidades principales",
       "core1": "Implementación, configuración y soporte de ERP y CRM",
       "core2": "Aplicaciones a medida, API e integraciones",
@@ -1809,12 +1790,12 @@
       "servesValue": "Canadá, Estados Unidos, Reino Unido y Australia",
       "languages": "Idiomas",
       "languagesValue": "Inglés, francés y español",
-      "owner": "Dueño",
-      "ownerValue": "Ray Rasouli",
+      "owner": "Contacto",
+      "ownerValue": "support@awesoontechnologies.com",
       "registrations": "Registro en portal de proveedores",
       "insurance": "Seguros",
       "references": "Referencias",
-      "referencesValue": "Ninguna publicada por ahora. Pregunte a Ray por trabajos similares al suyo.",
+      "referencesValue": "Ninguna publicada por ahora. Pregúntenos por trabajos similares al suyo.",
       "registrationsValue": "Aún no registrados en un portal de proveedores. Nos registramos en el portal que use su aviso.",
       "insuranceValue": "Aún no tenemos póliza. Indíquenos la cobertura que exige su contrato y le respondemos por escrito.",
       "address": "Dirección"
@@ -1825,7 +1806,7 @@
       "item1Title": "Subcontrato con su contratista principal",
       "item1Text": "Nos sumamos al equipo de un contratista principal registrado para el alcance de TI, ERP o creativo, bajo su contrato y sus informes.",
       "item2Title": "Licitaciones pequeñas directas",
-      "item2Text": "Para un alcance acotado de servicios de expertos en TI, ERP o CRM, licitamos directamente y el dueño dirige el trabajo.",
+      "item2Text": "Para un alcance acotado de servicios de expertos en TI, ERP o CRM, licitamos directamente y dirigimos el trabajo nosotros mismos.",
       "item3Title": "Documentación que es suya",
       "item3Text": "Mapas de procesos, notas de configuración y manuales operativos se entregan con el trabajo, para que su personal continúe sin nosotros."
     },
@@ -1834,7 +1815,7 @@
       "q1": "¿En qué categorías licitan?",
       "a1": "{count} categorías, encabezadas por servicios de expertos en TI, programación de aplicaciones ERP o de bases de datos y software CRM. La lista completa está en la tabla de arriba.",
       "q2": "¿Puedo obtener sus códigos de categoría?",
-      "a2": "Todavía no para todos los portales. Indíquenos el portal: Ray busca los códigos correspondientes y le responde en 1 día hábil.",
+      "a2": "Todavía no para todos los portales. Indíquenos el portal: buscamos los códigos correspondientes y le respondemos en 1 día hábil.",
       "q3": "¿Están registrados en nuestro portal?",
       "a3": "Todavía no. Nos registramos en el portal de un aviso cuando licitamos en él y se lo confirmamos por escrito cuando está hecho.",
       "q4": "¿Trabajan como subcontratistas?",
@@ -1842,17 +1823,17 @@
       "q5": "¿Dónde entregan?",
       "a5": "Estamos en Vancouver, BC y atendemos compradores en Canadá, Estados Unidos, Reino Unido y Australia. La mayor parte del trabajo es remoto, con visitas presenciales según el contrato.",
       "q6": "¿Cómo ofrecen desarrolladores de TI permanentes?",
-      "a6": "Mediante un socio de personal verificado. Ray revisa a cada candidato y responde por la asignación.",
+      "a6": "Mediante un socio de personal verificado. Revisamos a cada candidato y respondemos por la asignación.",
       "q7": "¿Con quién trabajaremos?",
-      "a7": "Ray Rasouli, el dueño, dirige cada proyecto. No hay traspaso a un equipo de ventas."
+      "a7": "Awesoon dirige cada proyecto directamente. No hay traspaso a un equipo de ventas."
     },
     "contact": {
       "title": "Hable con quien hace el trabajo",
       "text": "Envíe su aviso, licitación o categoría. Recibe una respuesta clara sobre el encaje y una declaración de capacidades para su expediente.",
       "reply": "Una persona real responde en 1 día hábil",
-      "name": "Ray Rasouli",
-      "role": "Dueño, Awesoon Technologies Inc.",
-      "emailLabel": "Escribir a Ray"
+      "name": "Awesoon Technologies Inc.",
+      "role": "Vancouver, BC, Canadá",
+      "emailLabel": "Escríbanos"
     },
     "closing": {
       "title": "¿Tiene un aviso abierto ahora?",
@@ -1903,7 +1884,7 @@
         "some": "Algunos anuncios, a mano",
         "agency": "Una agencia o un freelance"
       },
-      "briefIntro": "Aquí tiene un primer brief de campaña. Ray lo lee antes de su llamada.",
+      "briefIntro": "Aquí tiene un primer brief de campaña. Lo leemos antes de su llamada.",
       "briefLabel": "Su brief de campaña",
       "goalLabel": "Objetivo",
       "audienceLabel": "Para quién",
@@ -1916,9 +1897,9 @@
         "government": "Piezas sencillas y accesibles, plantillas y un informe de alcance.",
         "generic": "Una breve llamada de descubrimiento para elegir el primer sistema."
       },
-      "talkToRay": "Hablarlo con Ray",
-      "consentLabel": "Enviar este brief a Ray con mi solicitud. Solo se usa para preparar la llamada.",
-      "bookLabel": "Una llamada con Ray Rasouli",
+      "talkToRay": "Hablarlo con nosotros",
+      "consentLabel": "Enviar este brief a Awesoon con mi solicitud. Solo se usa para preparar la llamada.",
+      "bookLabel": "Una llamada con Awesoon",
       "placeholder": "Escriba su respuesta",
       "send": "Enviar",
       "typing": "El asistente está escribiendo",
@@ -2035,7 +2016,7 @@
       "steps": [
         {
           "title": "Brief",
-          "text": "Una llamada de 30 minutos con Ray. Acordamos el objetivo, el público y cómo se ve el éxito."
+          "text": "Una llamada de 30 minutos con nuestro equipo. Acordamos el objetivo, el público y cómo se ve el éxito."
         },
         {
           "title": "Construir el sistema",
@@ -2108,7 +2089,7 @@
     },
     "closing": {
       "title": "Haga que su próxima campaña sea la fácil.",
-      "text": "Hable con Ray. Sale con un primer paso claro, trabajemos juntos o no."
+      "text": "Hable con nosotros. Sale con un primer paso claro, trabajemos juntos o no."
     }
   },
   "hubs": {
@@ -2116,7 +2097,7 @@
       "home": "Inicio",
       "services": "Servicios",
       "eyebrowSuffix": "centro",
-      "trust": "Neutrales frente a proveedores · Sin comisiones · Dirigido por Ray Rasouli",
+      "trust": "Neutrales frente a proveedores · Sin comisiones · Entrega directa",
       "askHero": "Preguntar al asistente",
       "spokesKicker": "Puntos de entrada",
       "spokesTitle": "Qué cubre {hub}",
@@ -2131,8 +2112,8 @@
       "faqTitle": "Preguntas frecuentes",
       "onThisPage": "En esta página",
       "sideTitle": "¿No sabe qué página le sirve?",
-      "sideText": "Cuéntele a Ray cómo se mueve el trabajo hoy. Él le dice qué hacer primero.",
-      "sideNote": "Con Ray Rasouli. Sin compromiso.",
+      "sideText": "Cuéntenos cómo se mueve el trabajo hoy. Le decimos qué hacer primero.",
+      "sideNote": "Con Awesoon. Sin compromiso.",
       "chat": {
         "label": "Preguntas sobre {hub}",
         "note": "Respuestas basadas en este centro y nuestro método. Solo informativo",
@@ -2145,15 +2126,15 @@
         "openGeneric": "Gracias, eso ayuda.",
         "q1": "¿Qué sistemas o herramientas intervienen hoy?",
         "q2": "¿Para cuándo le gustaría resolverlo?",
-        "briefIntro": "Aquí tiene un resumen corto. Puede enviarlo a Ray antes de su llamada.",
+        "briefIntro": "Aquí tiene un resumen corto. Puede enviárnoslo antes de su llamada.",
         "briefLabel": "Su resumen",
         "needLabel": "Lo que necesita",
         "setupLabel": "Sistemas actuales",
         "whenLabel": "Plazo",
         "pageLabel": "Página a leer",
-        "talkToRay": "Enviar a Ray",
-        "bookLabel": "Solicite una llamada con Ray. Le responde en 1 día hábil con horarios.",
-        "consentLabel": "Enviar esta conversación a Ray con mi solicitud. Se guarda hasta 3 años y nunca se vende.",
+        "talkToRay": "Enviar a Awesoon",
+        "bookLabel": "Solicite una llamada con Awesoon. Le respondemos en 1 día hábil con horarios.",
+        "consentLabel": "Enviar esta conversación a Awesoon con mi solicitud. Se guarda hasta 3 años y nunca se vende.",
         "chips": [
           "Los datos se escriben dos veces",
           "Estamos eligiendo software nuevo",
@@ -2180,10 +2161,10 @@
         "platformsTitle": "Plataformas con las que trabajamos",
         "platformsSubtitle": "Somos neutrales frente a plataformas. Toque un logo para ver dónde encaja mejor.",
         "platformsTapHint": "Toque una plataforma arriba para saber cuándo conviene.",
-        "closingTitle": "Háblelo con Ray",
+        "closingTitle": "Háblelo con nosotros",
         "closingText": "Una llamada de descubrimiento de 30 minutos. Sale con un primer paso claro, trabajemos juntos o no.",
         "sharedHow": [
-          "Una llamada de descubrimiento de 30 minutos con Ray sobre cómo funciona el trabajo hoy",
+          "Una llamada de descubrimiento de 30 minutos con nosotros sobre cómo funciona el trabajo hoy",
           "Un plan escrito corto de qué cambiamos primero y por qué",
           "El trabajo, en pasos que usted revisa, y una entrega que su equipo puede manejar"
         ],
@@ -2195,7 +2176,7 @@
         "sharedFaq": [
           {
             "q": "¿Quién hace el trabajo?",
-            "a": "Ray Rasouli dirige personalmente cada proyecto. Cuando se necesita un especialista, le decimos quién y por qué antes de empezar."
+            "a": "Awesoon dirige cada proyecto directamente. Cuando se necesita un especialista, le decimos quién y por qué antes de empezar."
           },
           {
             "q": "¿Cobran comisiones a los proveedores de software?",
@@ -2242,7 +2223,7 @@
       "automation": {
         "name": "Automatización e integración",
         "metaTitle": "Servicios de automatización e integración de sistemas",
-        "metaDescription": "La automatización conecta su tienda, ERP, CRM y contabilidad para que los datos se ingresen una vez y fluyan solos. Neutral frente a proveedores y documentado.",
+        "metaDescription": "La automatización conecta su tienda, ERP, CRM y contabilidad para que los datos se ingresen una vez y fluyan solos. Neutral frente a proveedores, entrega directa y documentado.",
         "title": "Automatización e integración: sus sistemas se pasan el trabajo.",
         "answer": "La automatización empresarial conecta su tienda, ERP, CRM y contabilidad para que los datos se ingresen una sola vez y fluyan solos. Las personas intervienen solo cuando hace falta criterio, y cada flujo queda documentado para que su equipo sea el dueño.",
         "choose": [
@@ -2286,7 +2267,7 @@
           }
         ],
         "closingTitle": "Empiece por el flujo que su equipo reescribe más.",
-        "closingText": "Una llamada de descubrimiento de 30 minutos con Ray y una lista clara de qué conectar primero y por qué. Sin compromiso."
+        "closingText": "Una llamada de descubrimiento de 30 minutos con nosotros y una lista clara de qué conectar primero y por qué. Sin compromiso."
       },
       "software-development": {
         "name": "Desarrollo de software",
@@ -2335,12 +2316,12 @@
           }
         ],
         "closingTitle": "Describa la herramienta que le gustaría tener.",
-        "closingText": "Una llamada de descubrimiento de 30 minutos con Ray y una respuesta clara: construir, comprar o conectar. Sin compromiso."
+        "closingText": "Una llamada de descubrimiento de 30 minutos con nosotros y una respuesta clara: construir, comprar o conectar. Sin compromiso."
       },
       "erp-crm": {
         "name": "ERP y CRM",
         "metaTitle": "Servicios de implementación y configuración de ERP y CRM",
-        "metaDescription": "Implementación, configuración y programación a medida de ERP y CRM para empresas en crecimiento. Neutral, sin comisiones, dirigido por Ray Rasouli.",
+        "metaDescription": "Implementación, configuración y programación a medida de ERP y CRM para empresas en crecimiento. Neutral, sin comisiones, entrega directa de Awesoon.",
         "title": "ERP y CRM: sistemas que siguen cómo trabaja de verdad.",
         "answer": "Los servicios de ERP y CRM eligen, configuran y amplían los sistemas que manejan sus pedidos, inventario, finanzas y ventas. Awesoon es neutral frente a proveedores y no cobra comisiones, así que el sistema se adapta a sus operaciones y no al revés.",
         "choose": [
@@ -2380,7 +2361,7 @@
           }
         ],
         "closingTitle": "Haga que el sistema se ajuste al negocio.",
-        "closingText": "Una llamada de descubrimiento de 30 minutos con Ray sobre su ERP o CRM y un primer paso claro. Sin compromiso."
+        "closingText": "Una llamada de descubrimiento de 30 minutos con nosotros sobre su ERP o CRM y un primer paso claro. Sin compromiso."
       },
       "consulting": {
         "name": "Consultoría y expertos en TI",
@@ -2429,7 +2410,7 @@
           }
         ],
         "closingTitle": "Obtenga un primer paso claro antes de gastar.",
-        "closingText": "Una llamada de descubrimiento de 30 minutos con Ray. Sale sabiendo qué arreglar primero. Sin compromiso."
+        "closingText": "Una llamada de descubrimiento de 30 minutos con nosotros. Sale sabiendo qué arreglar primero. Sin compromiso."
       }
     }
   },
@@ -2444,7 +2425,7 @@
     "badgeTerm": "Término del glosario",
     "title": "Glosario de operaciones y sistemas, en palabras simples.",
     "lede": "Definiciones breves de los términos que aparecen cuando gestiona pedidos, inventario, finanzas y los sistemas detrás. Cada una dice qué significa, por qué importa y dónde falla en la práctica.",
-    "ctaNote": "Con Ray Rasouli. Sin compromiso.",
+    "ctaNote": "Con Awesoon. Sin compromiso.",
     "askHero": "Pregunte al asistente",
     "searchLabel": "Buscar en el glosario",
     "searchPlaceholder": "Busque un término, por ejemplo conciliación de tres vías",
@@ -2473,7 +2454,7 @@
     "about": [
       {
         "q": "¿Quién escribe estas definiciones?",
-        "a": "Ray Rasouli escribe y revisa cada entrada a mano. Cada una se contrasta con el uso del término en proyectos reales."
+        "a": "Nuestro equipo escribe y revisa cada entrada a mano. Cada una se contrasta con el uso del término en proyectos reales."
       },
       {
         "q": "¿Por qué cada término dice dónde falla?",
@@ -2485,16 +2466,16 @@
       }
     ],
     "sideTitle": "¿Un término sigue causando problemas?",
-    "sideBody": "Si aparece en cada discusión de cierre de mes, Ray puede revisar el proceso detrás.",
+    "sideBody": "Si aparece en cada discusión de cierre de mes, podemos revisar el proceso detrás.",
     "closeTitle": "Cuando las palabras están claras, arregla el proceso detrás.",
-    "closeBody": "Una llamada de descubrimiento de 30 minutos con Ray. Sin compromiso.",
+    "closeBody": "Una llamada de descubrimiento de 30 minutos con nosotros. Sin compromiso.",
     "onPage": "En esta página",
     "tocTerms": "Todos los términos",
     "tocAbout": "Sobre este glosario",
     "term": {
       "metaTitle": "¿Qué es {term}?",
       "h1": "¿Qué es {term}?",
-      "reviewed": "Revisado por Ray Rasouli",
+      "reviewed": "Revisado por Awesoon",
       "howTitle": "Cómo funciona",
       "howNote": "El flujo habitual, paso a paso.",
       "explainTitle": "En palabras simples",
@@ -2509,9 +2490,9 @@
       "glossaryKind": "Glosario",
       "backToGlossary": "Todos los términos del glosario",
       "sideTitle": "¿{term} le frena?",
-      "sideBody": "Ray puede revisar cómo lo maneja su equipo hoy y qué arreglar primero.",
+      "sideBody": "Podemos revisar cómo lo maneja su equipo hoy y qué arreglar primero.",
       "closeTitle": "Haga que {term} funcione sin perseguir a nadie.",
-      "closeBody": "Una llamada de descubrimiento de 30 minutos con Ray y luego una lista clara de qué arreglar primero. Sin compromiso.",
+      "closeBody": "Una llamada de descubrimiento de 30 minutos con nosotros y luego una lista clara de qué arreglar primero. Sin compromiso.",
       "tocWhat": "Definición",
       "tocHow": "Cómo funciona",
       "tocBreaks": "Por qué falla",
@@ -2540,7 +2521,7 @@
     "badge": "Comparación neutral",
     "title": "Comparaciones de software sin ningún proveedor en la sala.",
     "lede": "Cada comparación empieza por qué opción suele encajar en cada situación. Los datos vienen solo de las páginas públicas de los proveedores, con enlace y fecha de revisión.",
-    "ctaNote": "Con Ray Rasouli. Sin compromiso.",
+    "ctaNote": "Con Awesoon. Sin compromiso.",
     "askHero": "Comparar para mi caso",
     "read": "Leer la comparación",
     "noCommission": "No cobramos comisiones.",
@@ -2548,7 +2529,7 @@
     "trust": [
       "Sin comisiones",
       "Solo fuentes públicas",
-      "Revisado por Ray Rasouli"
+      "Revisado por Awesoon"
     ],
     "verdictEyebrow": "Veredicto por situación",
     "verdictTitle": "Cuál encaja depende de cómo trabaja",
@@ -2565,9 +2546,9 @@
     "relatedTitle": "Relacionado",
     "allCompare": "Todas las comparaciones",
     "asideTitle": "¿Estás eligiendo ahora?",
-    "asideBody": "Ray puede revisar ambas opciones con su flujo real de pedidos, sin ningún proveedor en la sala.",
+    "asideBody": "Podemos revisar ambas opciones con su flujo real de pedidos, sin ningún proveedor en la sala.",
     "closeTitle": "Elija por encaje, no por un discurso de venta.",
-    "closeBody": "Una llamada de descubrimiento de 30 minutos con Ray y luego una lista corta y neutral para su caso. Sin compromiso.",
+    "closeBody": "Una llamada de descubrimiento de 30 minutos con nosotros y luego una lista corta y neutral para su caso. Sin compromiso.",
     "onPage": "En esta página",
     "tocVerdict": "Veredicto",
     "tocTable": "Lado a lado",
@@ -2588,7 +2569,7 @@
     "greetCompare": "Cuénteme su situación y le diré qué pesar entre {a} y {b}.",
     "q1": "Gracias. ¿Qué sistemas usan hoy para esto?",
     "q2": "Y cuando falla, ¿quién lo arregla y cuánto tarda?",
-    "brief": "Aquí tiene una nota breve para guardar o enviar a Ray antes de una llamada.",
+    "brief": "Aquí tiene una nota breve para guardar o enviarnos antes de una llamada.",
     "briefHeading": "Su nota",
     "briefTopic": "Tema",
     "briefSaid": "Lo que me contó",
@@ -2612,14 +2593,14 @@
     "common": {
       "home": "Inicio",
       "soonTitle": "Datos disponibles pronto",
-      "soonText": "Esta página lee datos públicos. El almacén de datos se está conectando ahora mismo, así que las cifras todavía no están aquí. Vuelva pronto, o hable con Ray Rasouli sobre sus propias cifras.",
+      "soonText": "Esta página lee datos públicos. El almacén de datos se está conectando ahora mismo, así que las cifras todavía no están aquí. Vuelva pronto, o hable con nosotros sobre sus propias cifras.",
       "source": "Fuente",
       "licence": "Licencia",
       "lastUpdated": "Última actualización",
       "period": "Período de referencia",
       "notYet": "aún no registrado",
       "fromSpec": "De la especificación pública",
-      "founderLine": "Ray Rasouli, fundador de Awesoon, lee cada mensaje él mismo."
+      "founderLine": "Nuestro equipo lee cada mensaje."
     },
     "costIndex": {
       "metaTitle": "El costo real del trabajo manual, por región",
@@ -2678,7 +2659,7 @@
       "compareNone": "Ninguna región vecina tiene aún datos de salarios para este puesto.",
       "otherRegions": "Más regiones",
       "ctaTitle": "¿Quiere recuperar esas horas?",
-      "ctaText": "Ray Rasouli revisa en una llamada de 30 minutos cómo llegan hoy los pedidos a su sistema, y le dice con claridad si vale la pena automatizarlo.",
+      "ctaText": "Revisamos en una llamada de 30 minutos cómo llegan hoy los pedidos a su sistema, y le decimos con claridad si vale la pena automatizarlo.",
       "chartTitle": "Costo anual con sus datos, por región",
       "chartNote": "Mismo equipo, mismas horas, con el salario publicado de cada región para el puesto elegido."
     },
@@ -2709,7 +2690,7 @@
       "title": "Integraciones de plataformas, lado a lado",
       "intro": "Elija dos herramientas que quiera que se hablen entre sí. Cada página pone las dos especificaciones públicas de API una junto a la otra, enumera lo que suele fallar entre herramientas de ese tipo y esboza un flujo limpio.",
       "framing1": "Solo creamos una página cuando las dos plataformas tienen una especificación OpenAPI pública en el directorio de APIs.guru que realmente es de ese producto, y cuando la plataforma es una con la que ya trabajamos. Esa regla mantiene los datos honestos: cada método de autenticación y cada línea de webhook de una página de pareja se lee de la propia especificación y se marca así. Cuando una especificación no dice nada, la página lo dice en lugar de adivinar.",
-      "framing2": "No ganamos comisiones de ninguna plataforma y no clasificamos herramientas. Las páginas existen para ayudarle a planear una sincronización antes de construirla, o a entender por qué una que ya tiene sigue fallando. Si quiere una segunda opinión, Ray Rasouli revisará su configuración en una llamada corta.",
+      "framing2": "No ganamos comisiones de ninguna plataforma y no clasificamos herramientas. Las páginas existen para ayudarle a planear una sincronización antes de construirla, o a entender por qué una que ya tiene sigue fallando. Si quiere una segunda opinión, revisaremos su configuración en una llamada corta.",
       "qualify": "{pairs, plural, one {# pareja califica} other {# parejas califican}} de {platforms, plural, one {# plataforma} other {# plataformas}} con una especificación pública que coincide, de {specs} especificaciones revisadas.",
       "facts": "Datos de ambos lados"
     },
@@ -2775,13 +2756,13 @@
         ]
       },
       "promptTitle": "Pregunte a su asistente sobre su configuración",
-      "promptHint": "Copie esto en el asistente de IA que ya usa. Nunca da un precio; Ray hace el alcance del trabajo él mismo.",
+      "promptHint": "Copie esto en el asistente de IA que ya usa. Nunca da un precio; nuestro equipo define el alcance directamente.",
       "prompt": "Quiero conectar {a} con {b}. {a} es {catA} y {b} es {catB}. Según sus especificaciones públicas de API, {a} admite {authA} y {b} admite {authB}. Pregúntame qué registros deben moverse, en qué dirección, con qué frecuencia y quién corrige un registro fallido. Luego enumera los campos que debo relacionar, dónde podrían aparecer duplicados y qué debo registrar para que los fallos sean fáciles de encontrar.",
       "copy": "Copiar instrucción",
       "copied": "Copiado",
       "relatedTitle": "Parejas relacionadas",
       "ctaTitle": "¿Ya tiene esta sincronización y falla?",
-      "ctaText": "Ray Rasouli revisa su configuración actual en una llamada de 30 minutos y le dice dónde falla.",
+      "ctaText": "Revisamos su configuración actual en una llamada de 30 minutos y le decimos dónde falla.",
       "introSame": "Aquí están los datos públicos de ambas API lado a lado, lo que suele fallar entre dos herramientas de este tipo ({catA}) y cómo se ve un flujo limpio. Los datos vienen de la especificación OpenAPI publicada por cada proveedor, a través del directorio APIs.guru, y se revisan en cada actualización. No cobramos comisiones ni clasificamos herramientas."
     },
     "calendar": {
@@ -2792,7 +2773,7 @@
       "title": "Calendario de cambios de API",
       "intro": "Las plataformas cambian sus API y tienen caídas según su propio calendario. Cuando llega un cambio, las integraciones hechas sobre el comportamiento anterior pueden dejar de funcionar. Este calendario enumera cambios recientes y próximos tomados de los registros de cambios y los canales de estado de los proveedores, cada uno con su fecha, un resumen y un enlace al aviso del propio proveedor.",
       "framing1": "Las entradas del registro de cambios le dicen qué lanzó, dejó de recomendar o planea retirar un proveedor. Las entradas de estado le dicen cuándo un servicio tuvo un incidente, lo que ayuda a explicar una sincronización que falló en un día concreto. Citamos el título de cada proveedor y enlazamos al original, para que pueda leer el aviso completo antes de actuar. Nada aquí se reescribe ni se califica.",
-      "framing2": "La lista se reconstruye a partir de canales públicos, y la fecha de arriba muestra su última actualización. Algunas plataformas no publican ningún canal que podamos leer, y se dejan fuera en lugar de llenarlas a mano. Si un cambio de esta lista toca un sistema del que usted depende y no está seguro de qué significa para usted, Ray Rasouli puede revisarlo con usted en una llamada corta.",
+      "framing2": "La lista se reconstruye a partir de canales públicos, y la fecha de arriba muestra su última actualización. Algunas plataformas no publican ningún canal que podamos leer, y se dejan fuera en lugar de llenarlas a mano. Si un cambio de esta lista toca un sistema del que usted depende y no está seguro de qué significa para usted, podemos revisarlo con usted en una llamada corta.",
       "filter": "Filtrar por plataforma",
       "all": "Todas las plataformas",
       "upcoming": "Próximos",
@@ -2805,7 +2786,7 @@
       "read": "Leer el aviso",
       "count": "{count, plural, one {# cambio} other {# cambios}}",
       "subTitle": "Reciba alertas de cambios",
-      "subText": "Un correo corto cuando una plataforma que usted elija publique un cambio. Hasta que nuestro registro de suscripciones esté activo, esto abre un correo a Ray con su solicitud.",
+      "subText": "Un correo corto cuando una plataforma que usted elija publique un cambio. Hasta que nuestro registro de suscripciones esté activo, esto abre un correo a nuestro equipo con su solicitud.",
       "subConsent": "Sí, envíenme alertas de cambios de API por correo. Puedo darme de baja cuando quiera. Vea el",
       "privacy": "aviso de privacidad",
       "subButton": "Pedir alertas por correo",
@@ -3236,15 +3217,15 @@
     "notes": {
       "holding": {
         "subject": "Su solicitud a Awesoon",
-        "body": "Hola {firstName}:\n\nGracias por su solicitud. Soy Ray y leo cada una personalmente.\n\nYa tengo la suya. Me pondré en contacto en un plazo de 1 día hábil para acordar una llamada de 30 minutos sobre sus operaciones. Si le conviene más un horario concreto, responda a este correo y dígamelo.",
-        "away": "Estoy fuera hasta el {date}, así que mi respuesta puede tardar un poco más de lo habitual, pero le responderé."
+        "body": "Hola {firstName}:\n\nGracias por su solicitud. Leemos cada una nosotros mismos.\n\nYa tenemos la suya. Nos pondremos en contacto en un plazo de 1 día hábil para acordar una llamada de 30 minutos sobre sus operaciones. Si le conviene más un horario concreto, responda a este correo y díganoslo.",
+        "away": "Nuestro equipo está fuera hasta el {date}, así que nuestra respuesta puede tardar un poco más de lo habitual, pero le responderemos."
       },
       "tried": {
-        "subject": "Intenté comunicarme con usted",
-        "body": "Hola {firstName}:\n\nHoy intenté comunicarme con usted por su solicitud a Awesoon, pero no lo logré.\n\nResponda con un buen horario y el mejor número para llamarle, y le llamaré entonces."
+        "subject": "Intentamos comunicarnos con usted",
+        "body": "Hola {firstName}:\n\nHoy intentamos comunicarnos con usted por su solicitud a Awesoon, pero no lo logramos.\n\nResponda con un buen horario y el mejor número para llamarle, y le llamaremos entonces."
       },
-      "signature": "Ray Rasouli\nAwesoon Technologies Inc.\n{address}\n{email}",
-      "stop": "Si prefiere no recibir más mensajes míos, responda «stop» y no le escribiré de nuevo."
+      "signature": "Awesoon Technologies Inc.\n{address}\n{email}",
+      "stop": "Si prefiere no recibir más mensajes nuestros, responda «stop» y no le escribiremos de nuevo."
     }
   }
 }
