@@ -113,7 +113,9 @@ async function rows(db: NonNullable<ReturnType<typeof getDb>>, q: ReturnType<typ
 const iso = (d: unknown) => (d ? new Date(d as string).toISOString() : null)
 const num = (v: unknown) => (v === null || v === undefined ? null : Number(v))
 
-async function sourcesFor(db: NonNullable<ReturnType<typeof getDb>>, ids: string[]): Promise<Source[]> {
+// The same few source lines sit under every page.
+const sourcesFor = unstable_cache(async (ids: string[]): Promise<Source[]> => {
+  const db = getDb()!
   const idList = sql.join(ids.map((i) => sql`${i}`), sql`, `)
   const recorded = await rows(db, sql`select id, name, url, licence, attribution from sources where id in (${idList})`)
   const runs = await rows(
@@ -132,8 +134,11 @@ async function sourcesFor(db: NonNullable<ReturnType<typeof getDb>>, ids: string
       updated: iso(runs.find((x) => x.source_id === id)?.at),
     }
   })
-}
+}, ['procurement-sources'], { revalidate: 21600 })
 
+// Only what a page shows; the category codes and ids were a third of every row.
+const TENDER = sql`title, buyer, value, currency, published, closes, url, categories`
+const AWARD = sql`title, buyer, supplier, value, currency, awarded, url, categories`
 const OPEN = sql`closes > now()`
 const LAST12 = sql`awarded > now() - interval '12 months' and awarded <= now()`
 
@@ -188,12 +193,12 @@ export const getHubData = cache(() =>
       const get = (slug: string, kind: string) => counts.find((r) => r.country === ISO[c] && r.slug === slug && r.kind === kind)?.n ?? 0
       const newest = await rows(
         db,
-        sql`select * from tenders where country = ${ISO[c]} and ${OPEN} order by published desc nulls last limit 6`,
+        sql`select ${TENDER} from tenders where country = ${ISO[c]} and ${OPEN} order by published desc nulls last limit 6`,
       )
       out[c] = {
         categories: CATEGORY_SLUGS.map((slug) => ({ slug, open: get(slug, 'open'), awards12: get(slug, 'awards') })),
         newest: newest.map((r) => mapTender(c, r)),
-        sources: await sourcesFor(db, COUNTRY_SOURCES[c]),
+        sources: await sourcesFor(COUNTRY_SOURCES[c]),
       }
     }
     return { countries: out } satisfies HubData
@@ -216,7 +221,7 @@ export interface CategoryData {
 export const getCategoryData = cache((c: CountrySlug, category: string) =>
   run(async (db) => {
     const inCat = sql`categories ? ${category}`
-    const open = await rows(db, sql`select * from tenders where country = ${ISO[c]} and ${inCat} and ${OPEN} order by closes asc limit 200`)
+    const open = await rows(db, sql`select ${TENDER} from tenders where country = ${ISO[c]} and ${inCat} and ${OPEN} order by closes asc limit 200`)
     const [agg] = await rows(
       db,
       sql`select count(*)::int as n,
@@ -248,7 +253,7 @@ export const getCategoryData = cache((c: CountrySlug, category: string) =>
       total: num(agg.total),
       months: months.map((m) => ({ month: m.month, count: m.count, value: Number(m.value) })),
       topBuyers: top.map((b) => ({ name: displayName(b.buyer), slug: buyerSlug(c, b.buyer), awards: b.n, total: Number(b.total) })),
-      sources: await sourcesFor(db, COUNTRY_SOURCES[c]),
+      sources: await sourcesFor(COUNTRY_SOURCES[c]),
       indexable: tenders.length >= GATES.categoryOpen || agg.n >= GATES.categoryAwards12,
     } satisfies CategoryData
   }),
@@ -306,8 +311,8 @@ export const getBuyerData = cache((slug: string) =>
       db,
       sql`select c as slug, count(*)::int as count from awards, jsonb_array_elements_text(categories) c where ${where} group by c order by count desc`,
     )
-    const recent = await rows(db, sql`select * from awards where ${where} and awarded <= now() order by awarded desc nulls last limit 15`)
-    const open = await rows(db, sql`select * from tenders where ${where} and ${OPEN} order by closes asc limit 20`)
+    const recent = await rows(db, sql`select ${AWARD} from awards where ${where} and awarded <= now() order by awarded desc nulls last limit 15`)
+    const open = await rows(db, sql`select ${TENDER} from tenders where ${where} and ${OPEN} order by closes asc limit 20`)
     return {
       missing: false as const,
       name: displayName(name),
@@ -319,7 +324,7 @@ export const getBuyerData = cache((slug: string) =>
       categories: cats.filter((x) => CATEGORY_SLUGS.includes(x.slug)),
       recent: recent.map((r) => mapAward(c, r)),
       open: open.map((r) => mapTender(c, r)),
-      sources: await sourcesFor(db, COUNTRY_SOURCES[c]),
+      sources: await sourcesFor(COUNTRY_SOURCES[c]),
       indexable: agg.n >= GATES.buyerAwards,
     } satisfies BuyerData & { missing: false }
   }),
@@ -338,11 +343,11 @@ export const getDigestData = cache((c: CountrySlug) =>
   run(async (db) => {
     const t = await rows(
       db,
-      sql`select * from tenders where country = ${ISO[c]} and published > now() - interval '7 days' order by published desc limit 60`,
+      sql`select ${TENDER} from tenders where country = ${ISO[c]} and published > now() - interval '7 days' order by published desc limit 60`,
     )
     const a = await rows(
       db,
-      sql`select * from awards where country = ${ISO[c]} and awarded > now() - interval '7 days' and awarded <= now() order by awarded desc limit 30`,
+      sql`select ${AWARD} from awards where country = ${ISO[c]} and awarded > now() - interval '7 days' and awarded <= now() order by awarded desc limit 30`,
     )
     const to = new Date()
     return {
@@ -350,7 +355,7 @@ export const getDigestData = cache((c: CountrySlug) =>
       awards: a.map((r) => mapAward(c, r)),
       from: new Date(to.getTime() - 7 * 864e5).toISOString(),
       to: to.toISOString(),
-      sources: await sourcesFor(db, COUNTRY_SOURCES[c]),
+      sources: await sourcesFor(COUNTRY_SOURCES[c]),
       indexable: t.length + a.length > 0,
     } satisfies DigestData
   }),
@@ -384,7 +389,7 @@ export const getReportData = cache(() =>
         const r = data.find((d) => d.country === ISO[c] && d.quarter === quarter)
         out.push({ country: c, quarter, awards: r?.n ?? 0, median: num(r?.median) })
       }
-    return { quarters, rows: out, sources: await sourcesFor(db, Object.values(COUNTRY_SOURCES).flat()) } satisfies ReportData
+    return { quarters, rows: out, sources: await sourcesFor(Object.values(COUNTRY_SOURCES).flat()) } satisfies ReportData
   }),
 )
 

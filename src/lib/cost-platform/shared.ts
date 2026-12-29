@@ -1,4 +1,5 @@
 import { desc, eq, and } from 'drizzle-orm'
+import { unstable_cache } from 'next/cache'
 import { getDb } from '@/src/lib/ingest/db/client'
 import { ingestRuns, sources } from '@/src/lib/ingest/db/schema'
 import { CONNECTORS } from '@/src/lib/ingest/registry'
@@ -35,9 +36,11 @@ export async function safe<T>(fn: () => Promise<T>): Promise<T | null> {
   }
 }
 
-export async function getSourceInfo(id: string): Promise<SourceInfo | null> {
-  const db = getDb()
-  if (!db) return null
+export const getSourceInfo = async (id: string) => (getDb() ? readSourceInfo(id) : null)
+
+// The same few source lines sit under every page.
+const readSourceInfo = unstable_cache(async (id: string): Promise<SourceInfo | null> => {
+  const db = getDb()!
   const [row] = await db.select().from(sources).where(eq(sources.id, id))
   const c = CONNECTORS.find((x) => x.id === id)
   const base = row ?? (c ? { id, name: c.name, url: c.url, licence: c.licence, attribution: c.attribution } : null)
@@ -56,7 +59,7 @@ export async function getSourceInfo(id: string): Promise<SourceInfo | null> {
     attribution: base.attribution,
     lastUpdated: run?.finishedAt ? run.finishedAt.toISOString() : null,
   }
-}
+}, ['cost-platform-source'], { revalidate: 21600 })
 
 export { baseUrl } from '@/src/lib/seo'
 

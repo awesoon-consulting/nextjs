@@ -27,7 +27,15 @@ export async function getCalendar(): Promise<Calendar | null> {
     const now = Date.now()
     const since = new Date(now - RECENT_DAYS * 86400000)
     const rows = await getDb()!
-      .select()
+      .select({
+        id: platformChanges.id,
+        vendor: platformChanges.vendor,
+        kind: platformChanges.kind,
+        title: platformChanges.title,
+        url: platformChanges.url,
+        published: platformChanges.published,
+        sourceId: platformChanges.sourceId,
+      })
       .from(platformChanges)
       .where(gte(platformChanges.published, since))
       .orderBy(desc(platformChanges.published))

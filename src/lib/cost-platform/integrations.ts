@@ -75,7 +75,7 @@ export async function getIntegrationsIndex(): Promise<IntegrationsIndex | null> 
     const pairs: Pair[] = []
     for (let i = 0; i < platforms.length; i++)
       for (let j = i + 1; j < platforms.length; j++) pairs.push({ slug: pairSlug(platforms[i], platforms[j]), a: platforms[i], b: platforms[j] })
-    const totalSpecs = (await getDb()!.select({ n: platformsApi.name }).from(platformsApi)).length
+    const totalSpecs = await getDb()!.$count(platformsApi)
     return { platforms, pairs, totalSpecs, source: await getSourceInfo('apis-guru') }
   })
 }
