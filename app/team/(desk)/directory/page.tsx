@@ -1,5 +1,6 @@
 import { Back, Face, Grid, Title, cardClass } from '@/src/components/team/ui'
 import { teamCopy } from '@/src/lib/team/copy'
+import { inboxesOn } from '@/src/lib/team/env'
 import { read } from '@/src/lib/team/session'
 
 export default async function Directory() {
@@ -17,7 +18,7 @@ export default async function Directory() {
             <div className="flex min-w-0 flex-col gap-1">
               <h2 className="font-heading text-[26px] font-semibold leading-tight">{p.name}</h2>
               <p className="text-[17px] text-[#D4D4D4]">{p.job_title ?? t(`role.${p.role}`)}</p>
-              {p.address && <p className="break-all text-[#7D9CCB]">{p.address}</p>}
+              {inboxesOn() && p.address && <p className="break-all text-[#7D9CCB]">{p.address}</p>}
             </div>
           </div>
         ))}

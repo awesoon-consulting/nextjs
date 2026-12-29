@@ -5,6 +5,7 @@ import { Pillars } from '@/src/components/team/Art'
 import MakeInbox from '@/src/components/team/MakeInbox'
 import { Back, Card, Face, Grid, Heading, Hero, Note, Row, Title, cardClass } from '@/src/components/team/ui'
 import type { Role } from '@/src/lib/team/can'
+import { inboxesOn } from '@/src/lib/team/env'
 import { teamCopy } from '@/src/lib/team/copy'
 import { daysBetween, longDay, today } from '@/src/lib/team/format'
 import { cancelInvite, resendInvite, setInboxPaused, setPaused } from '@/src/lib/team/people-actions'
@@ -42,7 +43,7 @@ export default async function Person({ params }: PageProps<'/team/people/person/
         <Hero art={<Pillars count={1} tone="dim" height={300} />}>
           <Title small>{person.name}</Title>
           <Note>{t('people.waiting', { email: person.email })} {!invite || invite.expired ? t('people.expired') : t('people.worksUntil', { day: longDay(me.language, invite.expires), count: left })}</Note>
-          {person.address && <p className="break-all text-xl font-semibold text-[#7D9CCB]">{person.address}</p>}
+          {inboxesOn() && person.address && <p className="break-all text-xl font-semibold text-[#7D9CCB]">{person.address}</p>}
           <Row>
             <Do action={resendInvite} input={{ person: id }} done={t('people.sentAgain')}>{t('people.sendAgain')}</Do>
             <Do action={cancelInvite} input={{ person: id }} look="quiet" sure={t('people.cancelSure', { name: first })} next={`/team/people/${GROUP[person.role]}`}>{t('people.cancel')}</Do>
@@ -59,12 +60,13 @@ export default async function Person({ params }: PageProps<'/team/people/person/
         <Face name={person.name} owner={person.role === 'owner'} size={160} />
         <div className="flex min-w-0 flex-col gap-3.5">
           <Title>{person.name}</Title>
-          {person.address && <p className="break-all font-heading text-[clamp(20px,2.4vw,28px)] font-semibold">{person.address.split('@')[0]}<span className="text-[#7D9CCB]">@awesoontechnologies.com</span></p>}
+          {inboxesOn() && person.address && <p className="break-all font-heading text-[clamp(20px,2.4vw,28px)] font-semibold">{person.address.split('@')[0]}<span className="text-[#7D9CCB]">@awesoontechnologies.com</span></p>}
           <p className="text-[#A3A3A3]">{t('people.personal', { email: person.email })}</p>
           {off && <Note tone="warn">{t('people.pausedNote', { name: first })}</Note>}
         </div>
       </div>
       <Grid min={280}>
+        {inboxesOn() && (
         <div className={tile}>
           <span className="text-[#A3A3A3]">{t('people.inbox')}</span>
           <Heading>{!person.address ? t('people.none') : person.inbox === 'paused' ? t('people.off') : t('people.on')}</Heading>
@@ -77,6 +79,7 @@ export default async function Person({ params }: PageProps<'/team/people/person/
             <MakeInbox person={id} name={person.name} />
           )}
         </div>
+        )}
         <Link href={`/team/people/person/${id}/role`} className={`${tile} hover:border-white/25`}>
           <span className="text-[#A3A3A3]">{t('people.level')}</span>
           <Heading>{t(`role.${person.role}`)}</Heading>

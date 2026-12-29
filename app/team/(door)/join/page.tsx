@@ -2,7 +2,7 @@ import { NextIntlClientProvider } from 'next-intl'
 import { DoorFrame, JoinForm } from '@/src/components/team/Door'
 import { ButtonLink, Note, Title } from '@/src/components/team/ui'
 import { teamCopy, teamMessages } from '@/src/lib/team/copy'
-import { TEAM_TIME_ZONE } from '@/src/lib/team/env'
+import { TEAM_TIME_ZONE, inboxesOn } from '@/src/lib/team/env'
 import { doorLanguage } from '@/src/lib/team/session'
 import { inviteCard } from '@/src/lib/team/signin'
 
@@ -24,7 +24,7 @@ export default async function JoinPage({ searchParams }: PageProps<'/team/join'>
   return (
     <NextIntlClientProvider locale={card.language} messages={teamMessages(card.language)} timeZone={TEAM_TIME_ZONE} now={new Date()} formats={{}}>
       <DoorFrame>
-        <JoinForm invite={token as string} first={card.first_name} address={card.address} by={card.invited_by} />
+        <JoinForm invite={token as string} first={card.first_name} address={inboxesOn() ? card.address : null} by={card.invited_by} />
       </DoorFrame>
     </NextIntlClientProvider>
   )

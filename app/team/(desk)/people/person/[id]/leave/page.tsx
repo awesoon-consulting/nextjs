@@ -1,3 +1,4 @@
+import { inboxesOn } from '@/src/lib/team/env'
 import { notFound } from 'next/navigation'
 import LeaveForm from '@/src/components/team/LeaveForm'
 import { Back } from '@/src/components/team/ui'
@@ -17,7 +18,7 @@ export default async function Leave({ params }: PageProps<'/team/people/person/[
   return (
     <>
       <Back href={`/team/people/person/${id}`}>{data.person.name}</Back>
-      <LeaveForm person={id} {...data.person} people={[...data.people]} />
+      <LeaveForm person={id} {...data.person} inbox={inboxesOn() && data.person.inbox} people={[...data.people]} />
     </>
   )
 }

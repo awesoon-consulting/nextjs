@@ -357,6 +357,7 @@
       "bad": "Usa letras, números, puntos y guiones. Dos caracteres o más.",
       "checking": "Revisando...",
       "free": "Esta dirección está libre.",
+      "reserved": "{address} es de la empresa. Elige otro nombre.",
       "taken": "{address} ya está ocupado."
     },
     "takenTry": "{address} ya está ocupado. Prueba {suggest}.",
@@ -376,7 +377,7 @@
     "title": "Antes de que {name} se vaya",
     "mail": "¿Quién recibe el correo?",
     "mailNote": "Ve todo el correo anterior, recibe el nuevo y responde con su propio nombre.",
-    "work": "¿Quién recibe {tasks, plural, =0 {los contactos} one {la tarea abierta} other {las # tareas abiertas}}{leads, plural, =0 {} one { y un contacto} other { y # contactos}}?",
+    "work": "¿Quién recibe {tasks, plural, =0 {{leads, plural, one {el contacto} other {los # contactos}}} one {la tarea abierta{leads, plural, =0 {} one { y un contacto} other { y # contactos}}} other {las # tareas abiertas{leads, plural, =0 {} one { y un contacto} other { y # contactos}}}}?",
     "note": "La sesión de {name} se cierra en todas partes al confirmar. Se guardan el correo, los archivos y las horas. No se puede deshacer.",
     "confirm": "Entregar y terminar el acceso",
     "done": "{name} ya no tiene acceso",

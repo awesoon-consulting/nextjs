@@ -357,6 +357,7 @@
       "bad": "Utilisez des lettres, chiffres, points et tirets. Deux caractères ou plus.",
       "checking": "Vérification...",
       "free": "Cette adresse est libre.",
+      "reserved": "{address} est réservé à l’entreprise. Choisissez un autre nom.",
       "taken": "{address} est déjà pris."
     },
     "takenTry": "{address} est déjà pris. Essayez {suggest}.",
@@ -376,7 +377,7 @@
     "title": "Avant le départ de {name}",
     "mail": "Qui reçoit la boîte de courriel?",
     "mailNote": "Cette personne voit les anciens courriels, reçoit les nouveaux et répond en son propre nom.",
-    "work": "Qui reçoit {tasks, plural, =0 {les demandes} one {la tâche ouverte} other {les # tâches ouvertes}}{leads, plural, =0 {} one { et une demande} other { et # demandes}}?",
+    "work": "Qui reçoit {tasks, plural, =0 {{leads, plural, one {la demande} other {les # demandes}}} one {la tâche ouverte{leads, plural, =0 {} one { et une demande} other { et # demandes}}} other {les # tâches ouvertes{leads, plural, =0 {} one { et une demande} other { et # demandes}}}}?",
     "note": "{name} est déconnecté partout dès que vous confirmez. Les courriels, fichiers et heures sont conservés. C’est définitif.",
     "confirm": "Transférer et mettre fin à l’accès",
     "done": "{name} n’a plus accès",

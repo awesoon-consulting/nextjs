@@ -24,3 +24,7 @@ export function dueLabel(t: Say, language: Language, due: string | null, now: st
   if (days === 1) return { text: t('due.tomorrow'), urgent: true }
   return { text: t('due.on', { day: days < 7 ? dayName(language, due) : longDay(language, due) }), urgent: false }
 }
+
+/** Quotes every cell, and disarms text a spreadsheet would run as a formula. */
+export const csv = (rows: (string | number | null)[][]) =>
+  `\uFEFF${rows.map((row) => row.map((cell) => `"${String(cell ?? '').replace(/^([=+\-@\t\r])/, "'$1").replace(/"/g, '""')}"`).join(',')).join('\r\n')}\r\n`

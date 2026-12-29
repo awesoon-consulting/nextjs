@@ -3,7 +3,7 @@
 import { randomUUID } from 'node:crypto'
 import { z } from 'zod'
 import { ROLES } from './can'
-import { LANGUAGES } from './env'
+import { LANGUAGES, inboxesOn } from './env'
 import { TeamError } from './errors'
 import { op } from './op'
 import { hashToken, inviteToken } from './token'
@@ -12,9 +12,9 @@ const id = z.uuid()
 const localPart = z.string().trim().toLowerCase().regex(/^[a-z0-9]([a-z0-9]|[.-](?=[a-z0-9])){1,39}$/)
 const NOTIFY = { notify: true }
 
-export const checkAddress = op('people.edit', z.object({ address: localPart }), async (t, { address }) => {
-  const [row] = await t`select exists (select 1 from team.mailbox where address = ${`${address}@awesoontechnologies.com`} and not (status = 'reserved' and holder_id is null)) as taken`
-  return { taken: Boolean(row.taken) }
+export const checkAddress = op('people.edit', z.object({ address: localPart, shared: z.boolean() }), async (t, { address, shared }) => {
+  const [row] = await t<{ state: 'free' | 'taken' | 'reserved' }[]>`select team.address_state(${address}, ${shared}) as state`
+  return row
 })
 
 export const invitePerson = op(
@@ -29,7 +29,7 @@ export const invitePerson = op(
   }),
   async (t, input) => {
     const person = randomUUID()
-    await t`select team.create_invite(${person}::uuid, ${input.name}, ${input.title || null}, ${input.email}, ${input.role}, ${input.language}, ${input.address}, ${hashToken(inviteToken(person, 1))})`
+    await t`select team.create_invite(${person}::uuid, ${input.name}, ${input.title || null}, ${input.email}, ${input.role}, ${input.language}, ${inboxesOn() ? input.address : null}, ${hashToken(inviteToken(person, 1))})`
     return { person }
   },
   NOTIFY,
@@ -60,10 +60,12 @@ export const removePerson = op('people.edit', z.object({ person: id, mailTo: id,
 }, NOTIFY)
 
 export const createInbox = op('people.edit', z.object({ person: id, address: localPart }), async (t, { person, address }) => {
+  if (!inboxesOn()) throw new TeamError('not_found')
   await t`select team.create_mailbox(${person}::uuid, ${address})`
 }, NOTIFY)
 
 export const createSharedInbox = op('settings.edit', z.object({ address: localPart, reader: id }), async (t, { address, reader }) => {
+  if (!inboxesOn()) throw new TeamError('not_found')
   await t`select team.create_shared_mailbox(${address}, ${reader}::uuid)`
 })
 

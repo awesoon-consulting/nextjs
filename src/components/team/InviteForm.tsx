@@ -14,7 +14,7 @@ import { useOp } from './useOp'
 const NAMES = { en: 'English', fr: 'Français', es: 'Español' }
 const big = '!min-h-[76px] !text-2xl'
 
-export default function InviteForm() {
+export default function InviteForm({ inboxes }: { inboxes: boolean }) {
   const t = useTranslations('invite')
   const { run, busy, error, code } = useOp()
   const [step, setStep] = useState(0)
@@ -22,7 +22,7 @@ export default function InviteForm() {
   const [email, setEmail] = useState('')
   const [language, setLanguage] = useState(useLocale() as Language)
   const [role, setRole] = useState<Role>('staff')
-  const [inbox, setInbox] = useState(true)
+  const [inbox, setInbox] = useState(inboxes)
   const [typed, setTyped] = useState<string | null>(null)
   const [person, setPerson] = useState('')
   const top = useRef<HTMLDivElement>(null)
@@ -30,6 +30,7 @@ export default function InviteForm() {
   const address = typed ?? cleanAddress(first)
   const state = useAddress(address)
   const own = email.trim().toLowerCase().endsWith('@awesoontechnologies.com')
+  const finalStep = inboxes ? 2 : 1
   const go = (to: number) => {
     setStep(to)
     requestAnimationFrame(() => top.current?.focus())
@@ -38,7 +39,7 @@ export default function InviteForm() {
   const next = (event: FormEvent) => {
     event.preventDefault()
     if (blocked || own) return
-    if (step < 2) return go(step + 1)
+    if (step < finalStep) return go(step + 1)
     run(() => invitePerson({ name, email, role, language, address: inbox ? address : null }), (data) => {
       setPerson(data.person)
       go(3)
@@ -98,7 +99,7 @@ export default function InviteForm() {
         </div>
         {error && <p role="alert" className="text-lg text-[#F87171]">{code === 'taken' ? t('already') : error}</p>}
         <Row>
-          <Button type="submit" disabled={blocked} className="min-h-[60px] px-9 text-lg">{step < 2 ? t('next') : inbox ? t('makeAndSend') : t('send')}</Button>
+          <Button type="submit" disabled={blocked} className="min-h-[60px] px-9 text-lg">{step < finalStep ? t('next') : inbox ? t('makeAndSend') : t('send')}</Button>
           {step > 0 && <Button look="quiet" className="min-h-[60px]" disabled={busy} onClick={() => go(step - 1)}>{t('previous')}</Button>}
         </Row>
       </form>

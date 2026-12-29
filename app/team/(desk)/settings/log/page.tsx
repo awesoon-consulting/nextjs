@@ -21,7 +21,8 @@ export default async function Log({ searchParams }: PageProps<'/team/settings/lo
     left join team.mailbox b on l.entity in ('mailbox', 'mailbox_access') and b.id::text = l.entity_id
     left join team.file f on l.entity = 'file' and f.id::text = l.entity_id
     left join team.visible_leads() d on l.entity = 'lead_assignment' and d.id::text = l.entity_id
-    where l.id < ${before} and not (l.entity = 'time_entry' or (l.entity = 'project_private' and l.detail = '{}') or l.entity = 'project_private' and l.action = 'insert')
+    where l.id < ${before} and not (l.entity = 'time_entry' or (l.entity = 'project_private' and (l.action = 'insert' or l.detail = '{}'))
+      or (l.entity in ('timesheet', 'file') and l.action = 'update' and not l.detail ? 'hidden_at' and coalesce(l.detail -> 'status' ->> 1, 'ready') in ('ready', 'draft')) or (l.entity = 'timesheet' and l.action = 'insert'))
     order by l.id desc limit ${PAGE}`)
   const t = teamCopy(me.language)
   return (

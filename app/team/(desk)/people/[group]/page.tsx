@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 import { Back, ButtonLink, Card, Face, Grid, Note, Title, cardClass } from '@/src/components/team/ui'
 import type { Role } from '@/src/lib/team/can'
 import { teamCopy } from '@/src/lib/team/copy'
+import { inboxesOn } from '@/src/lib/team/env'
 import { read } from '@/src/lib/team/session'
 
 const GROUPS: Record<string, Role> = { owners: 'owner', staff: 'staff', subcontractors: 'subcontractor' }
@@ -31,7 +32,7 @@ export default async function Group({ params }: PageProps<'/team/people/[group]'
               <Face name={p.name} owner={role === 'owner'} size={120} />
               <span className="pt-4 font-heading text-[28px] font-semibold leading-tight">{p.name}</span>
               {p.job_title && <span className="text-[17px] text-[#D4D4D4]">{p.job_title}</span>}
-              {p.address ? <span className="break-all text-xl font-semibold text-[#7D9CCB]">{p.address.split('@')[0]}@</span> : <span className="text-[#A3A3A3]">{t('people.noInbox')}</span>}
+              {inboxesOn() && (p.address ? <span className="break-all text-xl font-semibold text-[#7D9CCB]">{p.address.split('@')[0]}@</span> : <span className="text-[#A3A3A3]">{t('people.noInbox')}</span>)}
               <span className="inline-flex items-center gap-2 text-[#D4D4D4]"><span aria-hidden="true" className="size-2 rounded-full" style={{ background: s.color }} />{s.text}</span>
             </Link>
           )

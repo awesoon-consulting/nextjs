@@ -15,7 +15,7 @@ export default function NewSharedBox({ people, me }: { people: { id: string; nam
   const { run, busy, error } = useOp()
   const [address, setAddress] = useState('')
   const [reader, setReader] = useState([me])
-  const state = useAddress(address)
+  const state = useAddress(address, true)
   return (
     <>
       <Card><AddressBox big address={address} onChange={setAddress} state={state} /></Card>

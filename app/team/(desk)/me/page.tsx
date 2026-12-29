@@ -4,6 +4,7 @@ import LanguagePicker from '@/src/components/team/LanguagePicker'
 import { Back, ButtonLink, Card, Door, Face, Grid, Heading, Note, Row, Title } from '@/src/components/team/ui'
 import { teamCopy } from '@/src/lib/team/copy'
 import { signOut } from '@/src/lib/team/door-actions'
+import { inboxesOn } from '@/src/lib/team/env'
 import { read } from '@/src/lib/team/session'
 
 export default async function Me() {
@@ -18,7 +19,7 @@ export default async function Me() {
         <Face name={me.name} owner={owner} size={160} />
         <div className="flex min-w-0 flex-col gap-3.5">
           <Title>{me.name}</Title>
-          {me.address && <p className="break-all font-heading text-[clamp(20px,2.4vw,28px)] font-semibold">{me.address.split('@')[0]}<span className="text-[#7D9CCB]">@awesoontechnologies.com</span></p>}
+          {inboxesOn() && me.address && <p className="break-all font-heading text-[clamp(20px,2.4vw,28px)] font-semibold">{me.address.split('@')[0]}<span className="text-[#7D9CCB]">@awesoontechnologies.com</span></p>}
           <p className="text-[#A3A3A3]">{t('me.signsIn', { email: data.email })}</p>
         </div>
       </div>

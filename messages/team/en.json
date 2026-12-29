@@ -357,6 +357,7 @@
       "bad": "Use letters, numbers, dots and dashes. Two characters or more.",
       "checking": "Checking...",
       "free": "This address is free.",
+      "reserved": "{address} is kept for the company. Pick another name.",
       "taken": "{address} is taken."
     },
     "takenTry": "{address} is taken. Try {suggest}.",
@@ -376,7 +377,7 @@
     "title": "Before {name} leaves",
     "mail": "Who gets the inbox?",
     "mailNote": "They see all old mail, get new mail, and answer as themselves.",
-    "work": "Who gets {tasks, plural, =0 {the leads} one {the open task} other {the # open tasks}}{leads, plural, =0 {} one { and one lead} other { and # leads}}?",
+    "work": "Who gets {tasks, plural, =0 {{leads, plural, one {the lead} other {the # leads}}} one {the open task{leads, plural, =0 {} one { and one lead} other { and # leads}}} other {the # open tasks{leads, plural, =0 {} one { and one lead} other { and # leads}}}}?",
     "note": "{name} is signed out everywhere the moment you confirm. Mail, files and hours are kept. This cannot be undone.",
     "confirm": "Hand over and end access",
     "done": "{name} no longer has access",
