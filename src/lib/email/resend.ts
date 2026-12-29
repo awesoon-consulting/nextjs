@@ -9,7 +9,7 @@ export type Email = {
   headers?: Record<string, string>
 }
 // definite: Resend refused the email, so it was not sent. Otherwise (timeout, network, 5xx) it may have gone out.
-export type SendResult = { ok: true } | { ok: false; error: string; definite: boolean }
+export type SendResult = { ok: true; id?: string } | { ok: false; error: string; definite: boolean }
 
 export async function sendEmail(apiKey: string, email: Email, fetchImpl: typeof fetch = fetch): Promise<SendResult> {
   try {
@@ -27,7 +27,7 @@ export async function sendEmail(apiKey: string, email: Email, fetchImpl: typeof 
       }),
       signal: AbortSignal.timeout(8000),
     })
-    if (res.ok) return { ok: true }
+    if (res.ok) return { ok: true, id: ((await res.json().catch(() => null)) as { id?: string } | null)?.id }
     if (res.status === 409) {
       const name = ((await res.json().catch(() => ({}))) as { name?: unknown }).name
       // invalid_idempotent_request: an earlier request with this key completed, so the email went out then.

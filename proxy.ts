@@ -20,8 +20,8 @@ const STORE_LISTING_PATHS = new Set(
   )
 )
 
-export default function proxy(request: NextRequest) {
-  const team = teamProxy(request)
+export default async function proxy(request: NextRequest) {
+  const team = await teamProxy(request)
   if (team) return team
 
   const { pathname } = request.nextUrl
