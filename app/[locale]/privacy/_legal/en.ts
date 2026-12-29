@@ -3,7 +3,7 @@ import type { SiteLegalSet } from './types'
 export const en: SiteLegalSet = {
   privacy: {
     title: 'Privacy policy',
-    updated: 'Effective 9 December 2026. Replaces the version of 21 March 2026.',
+    updated: 'Effective 29 December 2026. Replaces the version of 9 December 2026.',
     lead: 'This policy explains what the Awesoon website collects, why, who helps us handle it, how long we keep it, and the choices and rights you have.',
     sections: [
       {
@@ -11,7 +11,7 @@ export const en: SiteLegalSet = {
         h: '1. Who we are and what this policy covers',
         p: [
           'Awesoon Technologies Inc. is a company in British Columbia, Canada (registration number BC1381961), trading as Awesoon. In this policy, "we", "us" and "Awesoon" mean that company. We decide how the personal information described here is used, so we are responsible for it.',
-          'This policy covers the website awesoontechnologies.com: the contact form and health check requests, emails you send us from the site, the Ownvane and TapBody waitlists, and the cookies the site uses.',
+          'This policy covers the website awesoontechnologies.com: the contact form and health check requests, emails you send to our awesoontechnologies.com addresses, the Ownvane and TapBody waitlists, and the cookies the site uses.',
           'It does not cover the Awesoon games, the Multiverse ID or the games pages of this site. They have their own [games privacy policy](/games/privacy). Work we do for a client runs under the written agreement for that work.',
           'We wrote this policy for the privacy laws that apply to us and our visitors, including Canada\'s PIPEDA, Quebec\'s Law 25, the GDPR for visitors in Europe and the UK, and California\'s CCPA.',
         ],
@@ -31,7 +31,7 @@ export const en: SiteLegalSet = {
         after: [
           'With each inquiry we also keep the campaign tags, landing page and referring site from your first visit that came through a link with campaign tags, so we know which ad or page brought you. We keep a scrambled (hashed) form of your IP address, which cannot be turned back into the address, and your browser\'s user agent, to stop spam and abuse.',
           'Waitlists. If you join the Ownvane or TapBody waitlist, we keep your email, your first name if you give it, where you signed up (and for Ownvane, where you are licensed), your language and the consent you gave.',
-          'Emails. If you write to us, we keep your message and our reply.',
+          'Emails. If you write to us, we keep your message, any files you attach, and our reply.',
           'Analytics, only with your analytics consent. Google Analytics records the pages you visit, how long you stay, your device and browser, and an approximate location worked out from your IP address.',
           'Ads, only with your marketing consent. Google Ads records whether you reached the site from one of our ads, and whether you then sent the contact form or clicked our email link. With the same consent, Google can add your browser to a list so our ads may be shown to you again on other sites.',
           'Your cookie choice. We save it in your browser\'s local storage under the name awesoon_consent, so we do not ask again on every page.',
@@ -59,8 +59,8 @@ export const en: SiteLegalSet = {
         table: {
           head: ['Company', 'What it does for us', 'When'],
           rows: [
-            ['Supabase', 'Database that stores inquiries and waitlist sign-ups. Its servers are in the United States.', 'Always, when you send a form'],
-            ['Resend', 'Sends email: the notice we get about a new inquiry or sign-up, and waitlist confirmation and update emails. It sees the email\'s content and the address it goes to.', 'When an email is sent'],
+            ['Supabase', 'Database that stores inquiries, waitlist sign-ups and the emails you exchange with us. Its servers are in the United States.', 'When you send a form or an email'],
+            ['Resend', 'Carries our email. It receives what you write to our addresses and sends our replies, the notice we get about a new inquiry or sign-up, and waitlist confirmation and update emails. It sees each email\'s content and addresses.', 'When an email is sent or received'],
             ['Vercel', 'Hosts the website. It handles every page request, including your IP address, to deliver the page and keep the site secure.', 'Every visit'],
             ['Google Analytics', 'Measures how the site is used.', 'Only with analytics consent'],
             ['Google Ads', 'Measures which ads bring visitors and inquiries, and can show our ads again to past visitors.', 'Only with marketing consent'],
@@ -84,6 +84,7 @@ export const en: SiteLegalSet = {
         h: '6. How long we keep it',
         list: [
           'Inquiries and the emails about them: up to 3 years from when you send them, or until you ask us to delete them, whichever comes first.',
+          'Other emails you exchange with us: up to 3 years, or until you ask us to delete them, whichever comes first.',
           'Waitlist sign-ups: until you ask us to delete them.',
           'Analytics and ads data: kept by Google under its own retention rules.',
           'Your cookie choice: in your browser until you clear it.',

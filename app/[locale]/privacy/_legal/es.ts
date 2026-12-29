@@ -3,7 +3,7 @@ import type { SiteLegalSet } from './types'
 export const es: SiteLegalSet = {
   privacy: {
     title: "Política de privacidad",
-    updated: "Vigente desde el 9 de diciembre de 2026. Sustituye a la versión del 21 de marzo de 2026.",
+    updated: "Vigente desde el 29 de diciembre de 2026. Sustituye a la versión del 9 de diciembre de 2026.",
     lead: "Esta política explica qué recoge el sitio web de Awesoon, para qué, quién nos ayuda a gestionarlo, cuánto tiempo lo guardamos y qué opciones y derechos tienes.",
     sections: [
       {
@@ -11,7 +11,7 @@ export const es: SiteLegalSet = {
         h: "1. Quiénes somos y qué cubre esta política",
         p: [
           "Awesoon Technologies Inc. es una empresa de Columbia Británica, Canadá (número de registro BC1381961), que opera con el nombre Awesoon. En esta política, «nosotros» y «Awesoon» se refieren a esa empresa. Decidimos cómo se usa la información personal que se describe aquí, así que somos responsables de ella.",
-          "Esta política cubre el sitio web awesoontechnologies.com: el formulario de contacto y las solicitudes de diagnóstico de sistemas, los correos que nos envías desde el sitio, las listas de espera de Ownvane y TapBody, y las cookies que usa el sitio.",
+          "Esta política cubre el sitio web awesoontechnologies.com: el formulario de contacto y las solicitudes de diagnóstico de sistemas, los correos que envías a nuestras direcciones de awesoontechnologies.com, las listas de espera de Ownvane y TapBody, y las cookies que usa el sitio.",
           "No cubre los juegos de Awesoon, el Multiverse ID ni las páginas de juegos de este sitio. Tienen su propia [política de privacidad de los juegos](/games/privacy). El trabajo que hacemos para un cliente se rige por el acuerdo escrito de ese trabajo.",
           "Redactamos esta política conforme a las leyes de privacidad que se aplican a nosotros y a quienes nos visitan, entre ellas PIPEDA de Canadá, la Ley 25 de Quebec, el RGPD para visitantes de Europa y el Reino Unido, y la CCPA de California.",
         ],
@@ -31,7 +31,7 @@ export const es: SiteLegalSet = {
         after: [
           "Con cada consulta también guardamos las etiquetas de campaña, la página de llegada y el sitio de referencia de tu primera visita que llegó por un enlace con etiquetas de campaña, para saber qué anuncio o página te trajo. Guardamos una forma codificada (hash) de tu dirección IP, que no se puede volver a convertir en la dirección, y el agente de usuario de tu navegador, para frenar el spam y los abusos.",
           "Listas de espera. Si te unes a la lista de espera de Ownvane o TapBody, guardamos tu correo, tu nombre de pila si lo das, dónde te registraste (y, para Ownvane, dónde tienes licencia), tu idioma y el consentimiento que diste.",
-          "Correos. Si nos escribes, guardamos tu mensaje y nuestra respuesta.",
+          "Correos. Si nos escribes, guardamos tu mensaje, los archivos que adjuntes y nuestra respuesta.",
           "Analítica, solo con tu consentimiento de analítica. Google Analytics registra las páginas que visitas, cuánto tiempo te quedas, tu dispositivo y navegador, y una ubicación aproximada calculada a partir de tu dirección IP.",
           "Anuncios, solo con tu consentimiento de marketing. Google Ads registra si llegaste al sitio desde uno de nuestros anuncios y si después enviaste el formulario de contacto o hiciste clic en nuestro enlace de correo. Con el mismo consentimiento, Google puede añadir tu navegador a una lista para que nuestros anuncios se te muestren de nuevo en otros sitios.",
           "Tu elección de cookies. La guardamos en el almacenamiento local de tu navegador con el nombre awesoon_consent, para no volver a preguntarte en cada página.",
@@ -59,8 +59,8 @@ export const es: SiteLegalSet = {
         table: {
           head: ["Empresa", "Qué hace por nosotros", "Cuándo"],
           rows: [
-            ["Supabase", "Base de datos que guarda las consultas y las inscripciones a las listas de espera. Sus servidores están en Estados Unidos.", "Siempre, cuando envías un formulario"],
-            ["Resend", "Envía correos: el aviso que recibimos de una nueva consulta o inscripción, y los correos de confirmación y novedades de la lista de espera. Ve el contenido del correo y la dirección a la que va.", "Cuando se envía un correo"],
+            ["Supabase", "Base de datos que guarda las consultas, las inscripciones a las listas de espera y los correos que intercambias con nosotros. Sus servidores están en Estados Unidos.", "Cuando envías un formulario o un correo"],
+            ["Resend", "Gestiona nuestro correo. Recibe lo que escribes a nuestras direcciones y envía nuestras respuestas, el aviso que recibimos de una nueva consulta o inscripción, y los correos de confirmación y novedades de la lista de espera. Ve el contenido y las direcciones de cada correo.", "Cuando se envía o se recibe un correo"],
             ["Vercel", "Aloja el sitio web. Gestiona cada solicitud de página, incluida tu dirección IP, para entregar la página y mantener el sitio seguro.", "En cada visita"],
             ["Google Analytics", "Mide cómo se usa el sitio.", "Solo con consentimiento de analítica"],
             ["Google Ads", "Mide qué anuncios traen visitas y consultas, y puede volver a mostrar nuestros anuncios a quienes ya visitaron el sitio.", "Solo con consentimiento de marketing"],
@@ -84,6 +84,7 @@ export const es: SiteLegalSet = {
         h: "6. Cuánto tiempo lo guardamos",
         list: [
           "Las consultas y los correos sobre ellas: hasta 3 años desde que las envías, o hasta que nos pidas borrarlas, lo que ocurra primero.",
+          "Los demás correos que intercambias con nosotros: hasta 3 años, o hasta que nos pidas borrarlos, lo que ocurra primero.",
           "Las inscripciones a las listas de espera: hasta que nos pidas borrarlas.",
           "Los datos de analítica y anuncios: los guarda Google según sus propias reglas de conservación.",
           "Tu elección de cookies: en tu navegador hasta que la borres.",

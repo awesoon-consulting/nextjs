@@ -3,7 +3,7 @@ import type { SiteLegalSet } from './types'
 export const fr: SiteLegalSet = {
   privacy: {
     title: "Politique de confidentialité",
-    updated: "En vigueur le 9 décembre 2026. Remplace la version du 21 mars 2026.",
+    updated: "En vigueur le 29 décembre 2026. Remplace la version du 9 décembre 2026.",
     lead: "Cette politique explique ce que le site Web d'Awesoon recueille, pourquoi, qui nous aide à le traiter, combien de temps nous le conservons, ainsi que les choix et les droits dont vous disposez.",
     sections: [
       {
@@ -11,7 +11,7 @@ export const fr: SiteLegalSet = {
         h: "1. Qui nous sommes et ce que couvre cette politique",
         p: [
           "Awesoon Technologies Inc. est une société de la Colombie-Britannique, au Canada (numéro d'enregistrement BC1381961), qui exerce ses activités sous le nom d'Awesoon. Dans cette politique, « nous » et « Awesoon » désignent cette société. Nous décidons de l'utilisation des renseignements personnels décrits ici; nous en sommes donc responsables.",
-          "Cette politique couvre le site Web awesoontechnologies.com : le formulaire de contact et les demandes de bilan des systèmes, les courriels que vous nous envoyez à partir du site, les listes d'attente d'Ownvane et de TapBody, ainsi que les témoins utilisés par le site.",
+          "Cette politique couvre le site Web awesoontechnologies.com : le formulaire de contact et les demandes de bilan des systèmes, les courriels que vous envoyez à nos adresses awesoontechnologies.com, les listes d'attente d'Ownvane et de TapBody, ainsi que les témoins utilisés par le site.",
           "Elle ne couvre pas les jeux Awesoon, le Multiverse ID ni les pages Jeux de ce site. Ceux-ci ont leur propre [politique de confidentialité des jeux](/games/privacy). Le travail que nous réalisons pour un client est régi par l'entente écrite conclue pour ce travail.",
           "Nous avons rédigé cette politique en fonction des lois sur la protection des renseignements personnels qui s'appliquent à nous et à nos visiteurs, notamment la LPRPDE (PIPEDA) du Canada, la Loi 25 du Québec, le RGPD pour les visiteurs d'Europe et du Royaume-Uni, et le CCPA de la Californie.",
         ],
@@ -31,7 +31,7 @@ export const fr: SiteLegalSet = {
         after: [
           "Avec chaque demande, nous conservons aussi les balises de campagne, la page d'arrivée et le site de provenance de votre première visite arrivée par un lien comportant des balises de campagne, afin de savoir quelle publicité ou quelle page vous a amené. Nous conservons une forme brouillée (hachée) de votre adresse IP, qui ne peut pas être reconvertie en adresse, ainsi que l'agent utilisateur de votre navigateur, pour prévenir le pourriel et les abus.",
           "Listes d'attente. Si vous vous inscrivez à la liste d'attente d'Ownvane ou de TapBody, nous conservons votre adresse courriel, votre prénom si vous le donnez, l'endroit où vous vous êtes inscrit (et, pour Ownvane, l'endroit où vous détenez votre permis), votre langue et le consentement que vous avez donné.",
-          "Courriels. Si vous nous écrivez, nous conservons votre message et notre réponse.",
+          "Courriels. Si vous nous écrivez, nous conservons votre message, les fichiers joints et notre réponse.",
           "Analyse, seulement avec votre consentement à l'analyse. Google Analytics enregistre les pages que vous visitez, le temps que vous y passez, votre appareil et votre navigateur, ainsi qu'un emplacement approximatif déduit de votre adresse IP.",
           "Publicité, seulement avec votre consentement au marketing. Google Ads enregistre si vous êtes arrivé sur le site par l'une de nos publicités, et si vous avez ensuite envoyé le formulaire de contact ou cliqué sur notre lien courriel. Avec ce même consentement, Google peut ajouter votre navigateur à une liste afin que nos publicités puissent vous être présentées de nouveau sur d'autres sites.",
           "Votre choix relatif aux témoins. Nous l'enregistrons dans le stockage local de votre navigateur sous le nom awesoon_consent, pour ne pas vous le redemander à chaque page.",
@@ -59,8 +59,8 @@ export const fr: SiteLegalSet = {
         table: {
           head: ["Entreprise", "Ce qu'elle fait pour nous", "Quand"],
           rows: [
-            ['Supabase', "Base de données qui conserve les demandes et les inscriptions aux listes d'attente. Ses serveurs sont situés aux États-Unis.", "Toujours, lorsque vous envoyez un formulaire"],
-            ['Resend', "Envoie les courriels : l'avis que nous recevons pour une nouvelle demande ou inscription, ainsi que les courriels de confirmation et de nouvelles de la liste d'attente. Elle voit le contenu du courriel et l'adresse à laquelle il est envoyé.", "Lorsqu'un courriel est envoyé"],
+            ['Supabase', "Base de données qui conserve les demandes, les inscriptions aux listes d'attente et les courriels échangés avec nous. Ses serveurs sont situés aux États-Unis.", "Lorsque vous envoyez un formulaire ou un courriel"],
+            ['Resend', "Achemine nos courriels. Elle reçoit ce que vous écrivez à nos adresses et envoie nos réponses, l'avis que nous recevons pour une nouvelle demande ou inscription, ainsi que les courriels de confirmation et de nouvelles de la liste d'attente. Elle voit le contenu et les adresses de chaque courriel.", "Lorsqu'un courriel est envoyé ou reçu"],
             ['Vercel', "Héberge le site Web. Elle traite chaque demande de page, y compris votre adresse IP, pour afficher la page et assurer la sécurité du site.", "À chaque visite"],
             ['Google Analytics', "Mesure l'utilisation du site.", "Seulement avec le consentement à l'analyse"],
             ['Google Ads', "Mesure quelles publicités amènent des visiteurs et des demandes, et peut présenter de nouveau nos publicités aux anciens visiteurs.", "Seulement avec le consentement au marketing"],
@@ -84,6 +84,7 @@ export const fr: SiteLegalSet = {
         h: "6. Combien de temps nous les conservons",
         list: [
           "Les demandes et les courriels qui s'y rapportent : jusqu'à 3 ans après leur envoi, ou jusqu'à ce que vous nous demandiez de les supprimer, selon la première éventualité.",
+          "Les autres courriels échangés avec nous : jusqu'à 3 ans, ou jusqu'à ce que vous nous demandiez de les supprimer, selon la première éventualité.",
           "Les inscriptions aux listes d'attente : jusqu'à ce que vous nous demandiez de les supprimer.",
           "Les données d'analyse et de publicité : conservées par Google selon ses propres règles de conservation.",
           "Votre choix relatif aux témoins : dans votre navigateur, jusqu'à ce que vous l'effaciez.",
