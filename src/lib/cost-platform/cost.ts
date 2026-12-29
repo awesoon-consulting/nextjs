@@ -1,4 +1,6 @@
 import { eq } from 'drizzle-orm'
+import { unstable_cache } from 'next/cache'
+import { cache } from 'react'
 import { getDb } from '@/src/lib/ingest/db/client'
 import { wages } from '@/src/lib/ingest/db/schema'
 import { COUNTRIES, COUNTRY_SLUGS, NATIONAL_ROWS, UK_REGIONS, neighbours, type CountrySlug } from './regions'
@@ -30,9 +32,28 @@ export interface CountryGroup {
 
 const num = (v: string | null) => (v == null ? null : Number(v))
 
-async function loadCountry(country: CountrySlug) {
-  const db = getDb()!
-  const rows = await db.select().from(wages).where(eq(wages.country, COUNTRIES[country].code))
+// Every region page needs its whole country. Reading it once a day, not once a render, keeps us inside Supabase's data transfer limit.
+const countryWages = unstable_cache(
+  async (country: CountrySlug) =>
+    getDb()!
+      .select({
+        region: wages.region,
+        occupationCode: wages.occupationCode,
+        occupationName: wages.occupationName,
+        median: wages.median,
+        mean: wages.mean,
+        unit: wages.unit,
+        currency: wages.currency,
+        period: wages.period,
+      })
+      .from(wages)
+      .where(eq(wages.country, COUNTRIES[country].code)),
+  ['cost-country-wages'],
+  { revalidate: 86400 },
+)
+
+const loadCountry = cache(async (country: CountrySlug) => {
+  const rows = await countryWages(country)
   const byRegion = new Map<string, { name: string; rows: WageRow[] }>()
   for (const r of rows) {
     if (NATIONAL_ROWS.has(r.region)) continue
@@ -51,7 +72,7 @@ async function loadCountry(country: CountrySlug) {
   }
   for (const v of byRegion.values()) v.rows.sort((a, b) => a.name.localeCompare(b.name))
   return byRegion
-}
+})
 
 const isIndexable = (country: CountrySlug, rows: WageRow[]) =>
   country !== 'gb' && new Set(rows.map((r) => r.code)).size >= MIN_OCCUPATIONS

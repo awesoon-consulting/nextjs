@@ -1,3 +1,4 @@
+import { unstable_cache } from 'next/cache'
 import { cache } from 'react'
 import { sql } from 'drizzle-orm'
 import { getDb } from '@/src/lib/ingest/db/client'
@@ -267,20 +268,29 @@ export interface BuyerData {
   indexable: boolean
 }
 
-async function resolveBuyer(db: NonNullable<ReturnType<typeof getDb>>, slug: string) {
+// Every buyer page needs this list. Reading it once a day, not once a render, keeps us inside Supabase's data transfer limit.
+const buyerNames = unstable_cache(
+  async (c: CountrySlug) => {
+    const names = await rows(
+      getDb()!,
+      sql`select buyer from awards where country = ${ISO[c]} and buyer is not null union select buyer from tenders where country = ${ISO[c]} and buyer is not null`,
+    )
+    return names.map((r) => r.buyer as string)
+  },
+  ['procurement-buyer-names'],
+  { revalidate: 86400 },
+)
+
+async function resolveBuyer(slug: string) {
   const c = slug.slice(0, 2)
   if (!isCountry(c) || slug[2] !== '-') return null
-  const names = await rows(
-    db,
-    sql`select buyer from awards where country = ${ISO[c]} and buyer is not null union select buyer from tenders where country = ${ISO[c]} and buyer is not null`,
-  )
-  const name = names.map((r) => r.buyer as string).find((n) => buyerSlug(c, n) === slug)
+  const name = (await buyerNames(c)).find((n) => buyerSlug(c, n) === slug)
   return name ? { c, name } : null
 }
 
 export const getBuyerData = cache((slug: string) =>
   run(async (db) => {
-    const found = await resolveBuyer(db, slug)
+    const found = await resolveBuyer(slug)
     if (!found) return { missing: true as const }
     const { c, name } = found
     const where = sql`country = ${ISO[c]} and buyer = ${name}`
