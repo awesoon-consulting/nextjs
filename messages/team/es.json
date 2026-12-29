@@ -403,7 +403,7 @@
     "sendingNote": "Las alertas de contactos y los códigos tienen su propia parte. El correo del equipo no puede bloquearlos.",
     "stopped": "El correo del equipo está detenido",
     "stoppedNote": "Nadie puede enviar. El correo sigue llegando y los borradores están a salvo.",
-    "stuck": "{count, plural, one {Un correo entrante está atascado. Está a salvo y seguimos intentando.} other {# correos entrantes están atascados. Están a salvo y seguimos intentando.}}",
+    "stuck": "{count, plural, one {Un correo entrante aún no ha llegado aquí. Seguimos intentando.} other {# correos entrantes aún no han llegado aquí. Seguimos intentando.}}",
     "stopMail": "Detener todo el correo",
     "stopSure": "Nadie podrá enviar hasta que lo actives otra vez.",
     "startMail": "Activar otra vez",
@@ -665,6 +665,11 @@
       "unclaimed": "{count, plural, one {correo a una dirección que nadie tiene} other {correos a direcciones que nadie tiene}}",
       "invites": "{count, plural, one {invitación sin aceptar} other {invitaciones sin aceptar}}",
       "why": "Recibes esto solo los días en que algo te espera."
+    },
+    "stuck": {
+      "subject": "El correo nuevo no está llegando",
+      "title": "El correo nuevo no está llegando",
+      "body": "Nuestro servicio de correo no nos entrega los correos nuevos como debería. Tu correo guardado está bien. Los nuevos esperan allí hasta 30 días, así que haz que lo arreglen esta semana."
     }
   },
   "inbox": {
@@ -693,7 +698,7 @@
     "noSubject": "Sin asunto",
     "noOne": "Nadie todavía",
     "hasFile": "con archivo",
-    "hiddenCopy": "Recibido como copia oculta",
+    "hiddenCopy": "Una copia oculta",
     "to": "para {list}",
     "empty": "Este correo no tiene texto.",
     "hidden": "Imágenes y diseño ocultos",
@@ -746,6 +751,10 @@
     "attach": "Agregar un archivo",
     "discard": "Descartar",
     "saving": "Guardando...",
-    "saved": "Borrador guardado"
+    "saved": "Borrador guardado",
+    "hiddenNote": "De {who}, {when}. No sabemos para quién era, así que su contenido queda oculto para ti. Pregunta al remitente y entrégaselo a esa persona.",
+    "leave": "Este borrador aún no se ha guardado. ¿Salir de todos modos?",
+    "fork": "Guardar el mío como borrador nuevo",
+    "halfFile": "{name} no terminó de subir. Quítalo y agrégalo otra vez."
   }
 }

@@ -403,7 +403,7 @@
     "sendingNote": "Les alertes de demandes et les codes de connexion ont leur propre part. Le courriel de l’équipe ne peut pas les bloquer.",
     "stopped": "Les courriels de l’équipe sont arrêtés",
     "stoppedNote": "Personne ne peut envoyer. Les courriels arrivent encore et les brouillons sont conservés.",
-    "stuck": "{count, plural, one {Un courriel entrant est bloqué. Il est en sécurité et nous réessayons.} other {# courriels entrants sont bloqués. Ils sont en sécurité et nous réessayons.}}",
+    "stuck": "{count, plural, one {Un courriel entrant n’est pas encore arrivé ici. Nous réessayons.} other {# courriels entrants ne sont pas encore arrivés ici. Nous réessayons.}}",
     "stopMail": "Arrêter tous les courriels",
     "stopSure": "Personne ne pourra envoyer avant que vous le réactiviez.",
     "startMail": "Réactiver",
@@ -665,6 +665,11 @@
       "unclaimed": "{count, plural, one {courriel à une adresse sans destinataire} other {courriels à des adresses sans destinataire}}",
       "invites": "{count, plural, one {invitation pas encore acceptée} other {invitations pas encore acceptées}}",
       "why": "Vous recevez ceci seulement les jours où quelque chose vous attend."
+    },
+    "stuck": {
+      "subject": "Les nouveaux courriels n’arrivent pas",
+      "title": "Les nouveaux courriels n’arrivent pas",
+      "body": "Notre service de courriel ne nous transmet plus les nouveaux courriels comme prévu. Vos courriels enregistrés sont intacts. Les nouveaux y restent jusqu’à 30 jours : faites corriger ceci cette semaine."
     }
   },
   "inbox": {
@@ -693,7 +698,7 @@
     "noSubject": "Sans objet",
     "noOne": "Personne pour l’instant",
     "hasFile": "avec fichier",
-    "hiddenCopy": "Reçu en copie cachée",
+    "hiddenCopy": "Une copie cachée",
     "to": "à {list}",
     "empty": "Ce courriel ne contient aucun texte.",
     "hidden": "Images et mise en page masquées",
@@ -746,6 +751,10 @@
     "attach": "Ajouter un fichier",
     "discard": "Supprimer",
     "saving": "Enregistrement...",
-    "saved": "Brouillon enregistré"
+    "saved": "Brouillon enregistré",
+    "hiddenNote": "De {who}, {when}. Nous ne savons pas à qui ce courriel était destiné, donc son contenu vous reste caché. Demandez à l’expéditeur, puis remettez-le à la bonne personne.",
+    "leave": "Ce brouillon n’est pas encore enregistré. Quitter quand même?",
+    "fork": "Garder le mien comme nouveau brouillon",
+    "halfFile": "{name} n’est pas complet. Retirez-le et ajoutez-le de nouveau."
   }
 }

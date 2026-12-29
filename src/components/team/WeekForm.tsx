@@ -39,17 +39,21 @@ export default function WeekForm({ week, days, works, lines, version, status, qu
 
   // One save at a time, always with the last version the server gave us. A failed line stays waiting, so nothing typed is lost.
   const failed = useRef(false)
+  const lost = useRef<{ batch: Map<string, Line>; request: string } | null>(null)
   const flush = (): Promise<boolean> => {
     if (saving.current) return saving.current.then(() => flush())
     if (!dirty.current.size) return Promise.resolve(true)
-    const batch = new Map(dirty.current)
-    const request = crypto.randomUUID()
+    // A save whose answer got lost goes again exactly as it was, so it can never count twice. Newer edits follow it.
+    const repeat = lost.current !== null
+    const { batch, request } = lost.current ?? { batch: new Map(dirty.current), request: crypto.randomUUID() }
+    lost.current = null
     setState('saving')
     const work = (async () => {
       try {
         const result = await saveWeek({ week, version: current.current, request, lines: [...batch.values()] })
         if (!result.ok) {
           failed.current = true
+          if (result.code === 'unavailable') lost.current = { batch, request }
           setCode(result.code)
           setState('idle')
           return false
@@ -62,6 +66,7 @@ export default function WeekForm({ week, days, works, lines, version, status, qu
         return true
       } catch {
         failed.current = true
+        lost.current = { batch, request }
         setCode('unavailable')
         setState('idle')
         return false
@@ -70,7 +75,7 @@ export default function WeekForm({ week, days, works, lines, version, status, qu
     saving.current = work.finally(() => {
       saving.current = null
     })
-    return saving.current
+    return repeat ? saving.current.then((done) => done && flush()) : saving.current
   }
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined)
   const leaving = useRef({ flush, sure: '' })
@@ -128,6 +133,11 @@ export default function WeekForm({ week, days, works, lines, version, status, qu
   }
   const total = Object.values(cells).reduce((sum, text) => sum + (minutesOf(text) ?? 0), 0)
   const send = async () => {
+    // An old line that was cleared goes now, even if the box was never left.
+    for (const l of lines) {
+      const key = `${workKey(l)}/${l.date}`
+      if (old.some((w) => workKey(w) === workKey(l)) && !gone.includes(key) && minutesOf(cells[key] ?? '') === 0) dirty.current.set(key, { ...l, minutes: 0 })
+    }
     clearTimeout(timer.current)
     if (!(await flush())) return
     setState('sending')

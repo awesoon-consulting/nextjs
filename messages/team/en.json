@@ -403,7 +403,7 @@
     "sendingNote": "Lead alerts and sign-in codes keep their own share. Team mail can never block them.",
     "stopped": "Team email is stopped",
     "stoppedNote": "Nobody can send. Mail still comes in, and drafts are safe.",
-    "stuck": "{count, plural, one {One incoming email is stuck. It is safe and we keep trying.} other {# incoming emails are stuck. They are safe and we keep trying.}}",
+    "stuck": "{count, plural, one {One incoming email has not arrived here yet. We keep trying.} other {# incoming emails have not arrived here yet. We keep trying.}}",
     "stopMail": "Stop all team email",
     "stopSure": "Nobody on the team can send until you start it again.",
     "startMail": "Start it again",
@@ -665,6 +665,11 @@
       "unclaimed": "{count, plural, one {email to an address nobody has} other {emails to addresses nobody has}}",
       "invites": "{count, plural, one {invite not accepted yet} other {invites not accepted yet}}",
       "why": "You get this only on days when something waits for you."
+    },
+    "stuck": {
+      "subject": "New email is not coming in",
+      "title": "New email is not coming in",
+      "body": "Our mail service has not handed over new email as it should. Your saved mail is fine. New mail waits there for up to 30 days, so have this fixed this week."
     }
   },
   "inbox": {
@@ -693,7 +698,7 @@
     "noSubject": "No subject",
     "noOne": "Nobody yet",
     "hasFile": "has a file",
-    "hiddenCopy": "Sent to you as a hidden copy",
+    "hiddenCopy": "A hidden copy",
     "to": "to {list}",
     "empty": "This email has no words in it.",
     "hidden": "Pictures and design are hidden",
@@ -746,6 +751,10 @@
     "attach": "Add a file",
     "discard": "Throw away",
     "saving": "Saving...",
-    "saved": "Draft saved"
+    "saved": "Draft saved",
+    "hiddenNote": "From {who}, {when}. We cannot tell who it was for, so its words stay hidden from you. Ask the sender, then give it to that person.",
+    "leave": "This draft is not saved yet. Leave anyway?",
+    "fork": "Keep mine as a new draft",
+    "halfFile": "{name} did not finish. Take it off and add it again."
   }
 }

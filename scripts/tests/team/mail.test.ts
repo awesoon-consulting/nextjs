@@ -89,21 +89,30 @@ test('an arriving email is kept whole before it is written down', async () => {
     {
       api: async (path) =>
         path.includes('/attachments')
-          ? { has_more: false, data: [{ id: 'a1', filename: 'plan.pdf', content_type: 'application/pdf', content_disposition: 'attachment', content_id: null, download_url: 'u/a1' }, { id: 'a2', filename: 'logo.png', content_type: 'image/png', content_disposition: 'inline', content_id: 'c', download_url: 'u/a2' }] }
-          : { from: 'sam@x.com', to: ['maya@awesoon.test'], subject: 'Hi\u0000', html: '<p>Hello</p>', text: '', headers: { From: 'Sam <sam@x.com>', References: '<r1> <r2>' }, reply_to: ['Help <help@x.com>'], message_id: '<m1>', authentication: { dmarc: 'pass' }, raw: { download_url: 'u/raw' } },
+          ? { has_more: false, data: [{ id: 'a1', filename: 'plan\u0000 .pdf', content_type: 'application/pdf', content_disposition: 'attachment', content_id: null, download_url: 'u/a1' }, { id: 'a2', filename: 'logo.png', content_type: 'image/png', content_disposition: 'inline', content_id: 'c', download_url: 'u/a2' }] }
+          : { from: 'sam@x.com', to: ['maya@awesoon.test'], subject: `Hi\u0000${'x'.repeat(996)}\u{1F600}`, html: '<p>Hello</p>', text: '', headers: { From: 'Sam <sam@x.com>', References: '<r1> <r2>' }, reply_to: ['Help <help@x.com>'], message_id: '<m1>', authentication: { dmarc: 'pass' }, raw: { download_url: 'u/raw' } },
     },
   )
   assert.deepEqual(await takeEvents(deps, soon()), { done: 1, failed: 0 })
   const file = stableId('e1', 'a1')
-  assert.deepEqual([...files.keys()], ['original/e1', `file/${file}`, 'html/e1'])
+  assert.deepEqual([...files.keys()], ['original/e1', `file/${file}`, `file/${stableId('e1', 'a2')}`, 'html/e1'])
   const saved = asked.find((q) => q.sql.includes('save_received'))!
   const message = saved.values[4] as Record<string, unknown>
-  assert.equal(message.subject, 'Hi')
+  // Cut in the middle of an emoji: the half that is left becomes a plain mark, never a broken character.
+  assert.equal(message.subject, `Hi${'x'.repeat(996)}\uFFFD`)
   assert.equal(message.text, 'Hello')
   assert.equal(message.from_name, 'Sam')
   assert.deepEqual(message.reply_to, ['help@x.com'])
   assert.deepEqual(message.references, ['<r1>', '<r2>'])
-  assert.deepEqual((saved.values[5] as { id: string }[]).map((f) => f.id), [file])
+  assert.deepEqual((saved.values[5] as { name: string; inline: boolean }[]).map((f) => [f.name, f.inline]), [['plan .pdf', false], ['logo.png', true]])
+})
+
+test('mail that came to another domain on the account is left alone', async () => {
+  const { asked, files, deps } = fake({ next_event: once({ id: 'e1', kind: 'email.received', provider_id: 'p1', payload: {} }) }, { api: async () => ({ from: 'a@b.com', to: ['x@relta.test'], received_for: ['x@relta.test'], raw: { download_url: 'u' } }) })
+  assert.deepEqual(await takeEvents(deps, soon()), { done: 1, failed: 0 })
+  assert.equal(files.size, 0)
+  assert.equal(asked.some((q) => q.sql.includes('save_received')), false)
+  assert.equal(asked.some((q) => q.sql.includes('skip_event')), true)
 })
 
 test('an email that cannot be fetched waits for another try and does not stop the next', async () => {

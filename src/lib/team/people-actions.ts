@@ -88,6 +88,8 @@ export const setProjectMember = op('project.edit', z.object({ project: id, perso
     if (target?.role === 'subcontractor' || !target) throw new TeamError('invalid')
     await t`insert into team.project_member (project_id, person_id) values (${project}, ${person}) on conflict do nothing`
   } else {
+    // Held, so no task can slip in between the check and the change.
+    await t`select 1 from team.project where id = ${project} for update`
     const [open] = await t`select 1 from team.task where project_id = ${project} and ${person}::uuid in (assignee_id, contact_id) and status not in ('done', 'cancelled') limit 1`
     if (open) throw new TeamError('has_tasks')
     await t`delete from team.project_member where project_id = ${project} and person_id = ${person}`

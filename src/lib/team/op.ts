@@ -9,11 +9,12 @@ import { hostName } from './headers'
 import { sendNotices } from './notices'
 import { loadMember, type Member } from './session'
 
-/** Next only compares Origin when the browser sends one. Here a change without a matching Origin is refused. */
+/** Next only compares Origin when the browser sends one. Here a change without a matching Origin is refused.
+ * A save sent while leaving a page is passed on inside our server under another Host; the first one is in x-forwarded-host, which no other site can set. */
 export async function sameOrigin() {
   const list = await headers()
   try {
-    return hostName(new URL(list.get('origin') ?? '').host) === hostName(list.get('host'))
+    return hostName(new URL(list.get('origin') ?? '').host) === hostName(list.get('x-forwarded-host') ?? list.get('host'))
   } catch {
     return false
   }

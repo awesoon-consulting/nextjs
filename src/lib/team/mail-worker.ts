@@ -3,7 +3,7 @@ import { addressList } from './addresses'
 import { sendEmail, type Email, type SendResult } from '@/src/lib/email/resend'
 import { adminAuth } from './auth'
 import { asWorker, type Tx } from './db'
-import { mailRuns, need } from './env'
+import { MAIL_DOMAIN, mailRuns, need } from './env'
 import { htmlToText, messageIds, nameOf, stableId } from './mail-text'
 
 export const MAIL_BUCKET = 'team-mail'
@@ -62,27 +62,33 @@ type Received = {
 type Attached = { id: string; filename: string | null; content_type: string | null; content_disposition: string | null; content_id: string | null; download_url: string }
 export type Event = { id: string; kind: string; provider_id: string; payload: { message_id?: string } }
 
+/** Postgres refuses a zero byte and half an emoji, and one such character would hold up the email forever. */
+const tidy = <T,>(value: T): T => (typeof value === 'string' ? Buffer.from(value.replaceAll('\u0000', '')).toString() : Array.isArray(value) ? value.map(tidy) : value && typeof value === 'object' ? Object.fromEntries(Object.entries(value).map(([k, v]) => [k, tidy(v)])) : value) as T
+
 const sha256 = (body: Buffer) => createHash('sha256').update(body).digest('hex')
 
 /** Files first, then one database step that writes everything or nothing. A second try uses the same names, so nothing doubles. */
 async function saveReceived(event: Event, d: MailDeps) {
   const mail = (await d.api(`/emails/receiving/${event.provider_id}`)) as Received
+  // One Resend account can receive for several domains. Mail that never came to ours is not ours.
+  if (mail.received_for?.length && !mail.received_for.some((a) => a.toLowerCase().endsWith(`@${MAIL_DOMAIN}`))) {
+    await d.work((t) => t`select team_private.skip_event(${event.id}::uuid)`)
+    return
+  }
   if (!mail.raw?.download_url) throw new Error('no original yet')
   const header = (name: string) => Object.entries(mail.headers ?? {}).find(([key]) => key.toLowerCase() === name)?.[1]
   const original = await d.download(mail.raw.download_url)
   const key = `original/${event.id}`
   await d.store.put(key, original, 'message/rfc822')
 
-  const files: { id: string; name: string; mime: string; bytes: number; sha256: string }[] = []
+  const files: { id: string; name: string; mime: string; bytes: number; sha256: string; inline: boolean }[] = []
   for (let after = ''; ; ) {
     const page = (await d.api(`/emails/receiving/${event.provider_id}/attachments?limit=100${after && `&after=${after}`}`)) as { has_more: boolean; data: Attached[] }
     for (const a of page.data) {
-      // A picture inside the design is already part of it. It is still in the original.
-      if (a.content_disposition === 'inline' && a.content_id && a.content_type?.startsWith('image/')) continue
       const body = await d.download(a.download_url)
       const id = stableId(event.id, a.id)
       await d.store.put(`file/${id}`, body, 'application/octet-stream')
-      files.push({ id, name: (a.filename || 'file').slice(0, 255), mime: a.content_type || 'application/octet-stream', bytes: body.length, sha256: sha256(body) })
+      files.push({ id, name: (a.filename || 'file').slice(0, 255), mime: a.content_type || 'application/octet-stream', bytes: body.length, sha256: sha256(body), inline: a.content_disposition === 'inline' && Boolean(a.content_id) && Boolean(a.content_type?.startsWith('image/')) })
     }
     if (!page.has_more || !page.data.length) break
     after = page.data[page.data.length - 1].id
@@ -91,7 +97,6 @@ async function saveReceived(event: Event, d: MailDeps) {
   const html = mail.html?.trim() ? mail.html : null
   const htmlKey = html ? `html/${event.id}` : null
   if (html) await d.store.put(htmlKey!, Buffer.from(html), 'application/octet-stream')
-  const clean = (text: string) => text.replaceAll('\u0000', '')
   const message = {
     message_id: mail.message_id ?? null,
     in_reply_to: messageIds(header('in-reply-to'))[0] ?? null,
@@ -102,12 +107,12 @@ async function saveReceived(event: Event, d: MailDeps) {
     cc: mail.cc ?? [],
     reply_to: addressList((mail.reply_to ?? []).join(',')).filter((a) => a.includes('@')).slice(0, 10),
     recipients: [...(mail.to ?? []), ...(mail.cc ?? []), ...(mail.bcc ?? []), ...(mail.received_for ?? [])],
-    subject: clean(mail.subject ?? '').slice(0, 1000),
-    text: clean(mail.text?.trim() ? mail.text : html ? htmlToText(html) : '').slice(0, 1_000_000),
+    subject: (mail.subject ?? '').slice(0, 1000),
+    text: (mail.text?.trim() ? mail.text : html ? htmlToText(html) : '').slice(0, 1_000_000),
     checks: mail.authentication ?? {},
     html_key: htmlKey,
   }
-  await d.work((t) => t`select team_private.save_received(${event.id}::uuid, ${key}, ${sha256(original)}, ${original.length}, ${t.json(message)}, ${t.json(files)})`)
+  await d.work((t) => t`select team_private.save_received(${event.id}::uuid, ${key}, ${sha256(original)}, ${original.length}, ${t.json(tidy(message))}, ${t.json(tidy(files))})`)
 }
 
 const STATE: Record<string, string> = { 'email.sent': 'sent', 'email.delivered': 'delivered', 'email.bounced': 'bounced', 'email.failed': 'bounced', 'email.suppressed': 'bounced', 'email.complained': 'complained' }
@@ -202,6 +207,9 @@ export async function runMail({ gaps = 0, seconds = 80 }: { gaps?: number; secon
   const d = deps ?? live()
   const until = Date.now() + seconds * 1000
   const sent = await sendOutbox(d, until)
+  // Asked before comparing, so a key that stopped working still raises the alarm.
+  if (gaps) await d.work((t) => t`select team_private.check_mail(false)`)
   const missed = gaps ? await fillGaps(d, gaps) : 0
+  if (gaps) await d.work((t) => t`select team_private.check_mail(true)`)
   return { sent, missed, ...(await takeEvents(d, until)) }
 }

@@ -13,7 +13,7 @@ export async function GET(_request: Request, ctx: RouteContext<'/team/api/mail/[
   try {
     const { member } = await loadMember()
     if (!member || !inboxesOn()) return missing()
-    const [file] = await asPerson(member.claims, (t) => t<{ name: string }[]>`select name from team_mail.attachment where id = ${id}`)
+    const [file] = await asPerson(member.claims, (t) => t<{ name: string }[]>`select name from team_mail.attachment where id = ${id} and status = 'ready'`)
     if (!file) return missing()
     const { data, error } = await adminAuth().storage.from(MAIL_BUCKET).createSignedUrl(`file/${id}`, 60, { download: file.name })
     if (error) return new Response('Try again', { status: 503 })

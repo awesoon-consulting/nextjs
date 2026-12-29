@@ -150,6 +150,8 @@ export function noticeEmail(kind: string, language: Language, f: Facts, inviteLi
     }
     case 'sending_paused':
       return make({ subject: t('email.stopped.subject'), art: 'limit', title: t('email.stopped.title'), body: [t('email.stopped.body', { sent: f.sent_today ?? 0, limit: f.daily_limit ?? 0 })], button: { label: t('email.stopped.button'), path: '/settings/sending' }, why: safe })
+    case 'mail_stuck':
+      return make({ subject: t('email.stuck.subject'), art: 'mail-paused', title: t('email.stuck.title'), body: [t('email.stuck.body')], button: { label: t('email.open'), path: '/settings/sending' }, why: safe })
     case 'new_mail':
       return make({ subject: t('email.newMail.subject', { count: f.count ?? 1 }), art: 'mail', title: t('email.newMail.title', { count: f.count ?? 1 }), body: [t('email.newMail.body')], button: { label: t('email.newMail.button'), path: '/inbox' }, why: work, choices: true })
     case 'task_given': {

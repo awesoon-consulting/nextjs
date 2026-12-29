@@ -66,7 +66,7 @@ const task = { title: 'Set <b>up</b>', due_on: '2026-12-30', steps: 3, steps_ope
 const facts: Facts = { first_name: 'Luis', at: '2026-12-28T17:00:00Z', time_zone: 'America/Vancouver', invited_by: 'Ray', expires_at: '2027-01-04T17:00:00Z', address: 'luis@awesoontechnologies.com', role: 'staff', new_owner: 'Daniel', from: 'Ray', week: '2026-12-21', minutes: 1170, count: 2, unclaimed: 1, invites: 1, sent_today: 255, daily_limit: 300 }
 const KINDS: [string, Partial<Facts>?][] = [
   ['invite'], ['invite', { role: 'owner' }], ['invite', { role: 'subcontractor' }], ['invite_reminder'], ['inbox_ready'], ['inbox_paused'], ['new_device'], ['level_changed'], ['level_changed', { role: 'owner' }], ['level_changed', { role: 'subcontractor' }],
-  ['access_ended'], ['owner_added'], ['handed_over', { tasks: 3, leads: 1, addresses: ['maya@awesoontechnologies.com'] }], ['sending_paused'], ['new_mail'], ['task_given', { tasks: [task] }], ['task_given', { tasks: [task, task] }], ['task_message', { tasks: [task] }],
+  ['access_ended'], ['owner_added'], ['handed_over', { tasks: 3, leads: 1, addresses: ['maya@awesoontechnologies.com'] }], ['sending_paused'], ['mail_stuck'], ['new_mail'], ['task_given', { tasks: [task] }], ['task_given', { tasks: [task, task] }], ['task_message', { tasks: [task] }],
   ['task_due', { tasks: [task] }], ['task_review', { tasks: [task] }], ['hours_reminder'], ['hours_approved'], ['hours_question'], ['lead_given'], ['owner_morning'],
 ]
 
