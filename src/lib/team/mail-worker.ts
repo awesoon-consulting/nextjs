@@ -65,15 +65,22 @@ export type Event = { id: string; kind: string; provider_id: string; payload: { 
 /** Postgres refuses a zero byte and half an emoji, and one such character would hold up the email forever. */
 const tidy = <T,>(value: T): T => (typeof value === 'string' ? Buffer.from(value.replaceAll('\u0000', '')).toString() : Array.isArray(value) ? value.map(tidy) : value && typeof value === 'object' ? Object.fromEntries(Object.entries(value).map(([k, v]) => [k, tidy(v)])) : value) as T
 
+const domainOf = (address: string) => address.toLowerCase().replace(/>?\s*$/, '').split('@').pop() ?? ''
 const sha256 = (body: Buffer) => createHash('sha256').update(body).digest('hex')
 
 /** Files first, then one database step that writes everything or nothing. A second try uses the same names, so nothing doubles. */
 async function saveReceived(event: Event, d: MailDeps) {
   const mail = (await d.api(`/emails/receiving/${event.provider_id}`)) as Received
-  // One Resend account can receive for several domains. Mail that never came to ours is not ours.
-  if (mail.received_for?.length && !mail.received_for.some((a) => a.toLowerCase().endsWith(`@${MAIL_DOMAIN}`))) {
-    await d.work((t) => t`select team_private.skip_event(${event.id}::uuid)`)
-    return
+  const recipients = [...(mail.to ?? []), ...(mail.cc ?? []), ...(mail.bcc ?? []), ...(mail.received_for ?? [])]
+  // One Resend account can receive for several domains. Only mail that surely came to another of them is skipped.
+  // received_for comes from headers, so forwarded mail can name an outside address: that is saved, as a hidden copy.
+  if (mail.received_for?.length && !recipients.some((a) => domainOf(a) === MAIL_DOMAIN)) {
+    const { data } = (await d.api('/domains')) as { data: { name: string }[] }
+    const others = new Set(data.map((x) => x.name.toLowerCase()))
+    if (mail.received_for.every((a) => others.has(domainOf(a)))) {
+      await d.work((t) => t`select team_private.skip_event(${event.id}::uuid)`)
+      return
+    }
   }
   if (!mail.raw?.download_url) throw new Error('no original yet')
   const header = (name: string) => Object.entries(mail.headers ?? {}).find(([key]) => key.toLowerCase() === name)?.[1]
@@ -106,7 +113,7 @@ async function saveReceived(event: Event, d: MailDeps) {
     to: mail.to ?? [],
     cc: mail.cc ?? [],
     reply_to: addressList((mail.reply_to ?? []).join(',')).filter((a) => a.includes('@')).slice(0, 10),
-    recipients: [...(mail.to ?? []), ...(mail.cc ?? []), ...(mail.bcc ?? []), ...(mail.received_for ?? [])],
+    recipients,
     subject: (mail.subject ?? '').slice(0, 1000),
     text: (mail.text?.trim() ? mail.text : html ? htmlToText(html) : '').slice(0, 1_000_000),
     checks: mail.authentication ?? {},

@@ -16,6 +16,7 @@ counts="select table_schema||'.'||table_name||' '||(xpath('/row/n/text()', query
 
 if [ "${1:-}" = prove ]; then
   dump=$(ls -t "$to"/*.dump | head -1)
+  [ -n "$(find "$dump" -mmin -1560)" ] || { echo "the newest copy, $(basename "$dump"), is more than 26 hours old" >&2; exit 1; }
   c=team-backup-proof
   docker rm -f "$c" >/dev/null 2>&1 || true
   trap 'docker rm -f "$c" >/dev/null 2>&1' EXIT
@@ -28,7 +29,7 @@ if [ "${1:-}" = prove ]; then
   diff <(docker exec "$c" psql -U postgres -qAtc "$counts") "${dump%.dump}.counts" || { echo "the restored copy does not match" >&2; exit 1; }
   n=0
   while read -r path sha; do
-    [ -s "$to/files/$path" ] || { echo "missing file $path" >&2; exit 1; }
+    [ -e "$to/files/$path" ] || { echo "missing file $path" >&2; exit 1; }
     [ "$sha" = - ] || [ "$(shasum -a 256 "$to/files/$path" | cut -d' ' -f1)" = "$sha" ] || { echo "changed file $path" >&2; exit 1; }
     n=$((n + 1))
   done < "${dump%.dump}.files"
@@ -46,17 +47,25 @@ psql "$db" -X -qAt -F ' ' -c "select 'team-files/' || id, coalesce(sha256, '-') 
   union all select 'team-mail/' || storage_key, sha256 from team_mail.original
   union all select 'team-mail/' || html_key, '-' from team_mail.message where html_key is not null
   union all select 'team-mail/file/' || id, coalesce(sha256, '-') from team_mail.attachment where status = 'ready' and message_id is not null" > "$name.files"
-new=0
-while read -r path sha; do
-  [ -s "$to/files/$path" ] && continue
-  mkdir -p "$to/files/$(dirname "$path")"
-  printf 'header = "Authorization: Bearer %s"\nheader = "apikey: %s"\n' "$(key SUPABASE_SECRET_KEY)" "$(key SUPABASE_SECRET_KEY)" |
-    curl -sf -m 300 -K - -o "$to/files/$path.part" "$(key SUPABASE_URL)/storage/v1/object/authenticated/$path"
-  [ "$sha" = - ] || [ "$(shasum -a 256 "$to/files/$path.part" | cut -d' ' -f1)" = "$sha" ]
-  mv "$to/files/$path.part" "$to/files/$path"
-  new=$((new + 1))
-done < "$name.files"
+# The database copy counts even when one stored file is missing.
 mv "$name.part" "$name.dump"
+new=0 bad=0
+while read -r path sha; do
+  [ -e "$to/files/$path" ] && continue
+  mkdir -p "$to/files/$(dirname "$path")"
+  : > "$to/files/$path.part"   # an empty file is a file too
+  if printf 'header = "Authorization: Bearer %s"\nheader = "apikey: %s"\n' "$(key SUPABASE_SECRET_KEY)" "$(key SUPABASE_SECRET_KEY)" |
+    curl -sf -m 300 -K - -o "$to/files/$path.part" "$(key SUPABASE_URL)/storage/v1/object/authenticated/$path" &&
+    { [ "$sha" = - ] || [ "$(shasum -a 256 "$to/files/$path.part" | cut -d' ' -f1)" = "$sha" ]; }; then
+    mv "$to/files/$path.part" "$to/files/$path"
+    new=$((new + 1))
+  else
+    echo "could not copy $path" >&2
+    rm -f "$to/files/$path.part"
+    bad=$((bad + 1))
+  fi
+done < "$name.files"
 # Thirty nights of the database. Files are never deleted here.
 ls -t "$to"/*.dump | tail -n +31 | while read -r old; do rm -f "$old" "${old%.dump}.counts" "${old%.dump}.files"; done
 echo "$(date '+%F %T') $(basename "$name.dump") $(du -h "$name.dump" | cut -f1), $(wc -l < "$name.files" | tr -d ' ') files, $new new"
+[ "$bad" = 0 ]

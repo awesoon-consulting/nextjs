@@ -755,6 +755,7 @@
     "hiddenNote": "De {who}, {when}. No sabemos para quién era, así que su contenido queda oculto para ti. Pregunta al remitente y entrégaselo a esa persona.",
     "leave": "Este borrador aún no se ha guardado. ¿Salir de todos modos?",
     "fork": "Guardar el mío como borrador nuevo",
+    "sendUnsure": "No pudimos confirmar el envío. Pulsa Enviar otra vez: no saldrá dos veces.",
     "halfFile": "{name} no terminó de subir. Quítalo y agrégalo otra vez."
   }
 }

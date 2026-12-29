@@ -755,6 +755,7 @@
     "hiddenNote": "From {who}, {when}. We cannot tell who it was for, so its words stay hidden from you. Ask the sender, then give it to that person.",
     "leave": "This draft is not saved yet. Leave anyway?",
     "fork": "Keep mine as a new draft",
+    "sendUnsure": "We could not confirm this was sent. Press Send again: it will not go out twice.",
     "halfFile": "{name} did not finish. Take it off and add it again."
   }
 }

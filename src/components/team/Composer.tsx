@@ -28,9 +28,10 @@ export default function Composer({ from, reply, draft, to: first = [], next, onC
   const [files, setFiles] = useState<(FileRow & { busy?: boolean; stuck?: boolean })[]>(draft?.files.map((f) => ({ ...f, stuck: f.ready === false })) ?? [])
   const [state, setState] = useState<'idle' | 'saving' | 'saved' | 'sending'>('idle')
   const [locked, setLocked] = useState(false)
+  const [unsure, setUnsure] = useState(false)
   const [code, setCode] = useState<Code | 'address' | 'big' | null>(null)
   const kept = useRef<{ draft: string; version: number | null }>(draft ? { draft: draft.id, version: draft.version } : { draft: '', version: null })
-  const lost = useRef<string | null>(null)
+  const lost = useRef<string[]>([])
   const request = useRef<string | null>(null)
   const line = useRef<Promise<unknown>>(Promise.resolve())
   const dirty = useRef(false)
@@ -60,13 +61,13 @@ export default function Composer({ from, reply, draft, to: first = [], next, onC
       if (!result.ok) {
         dirty.current = true
         failed.current = true
-        if (result.code === 'unavailable') lost.current = id
+        if (result.code === 'unavailable') lost.current = [...lost.current, id].slice(-50)
         setState('idle')
         setCode(strict || result.code !== 'invalid' ? result.code : null)
         return false
       }
       kept.current = { ...kept.current, version: result.data.version }
-      lost.current = null
+      lost.current = []
       failed.current = false
       setCode(null)
       setState('saved')
@@ -108,12 +109,14 @@ export default function Composer({ from, reply, draft, to: first = [], next, onC
     clearTimeout(timer.current)
     setCode(null)
     setLocked(true)
-    if (!(await save(true))) return setLocked(false)
+    if (!unsure && !(await save(true))) return setLocked(false)
     setState('sending')
     request.current ??= crypto.randomUUID()
     const result = await inLine(() => sendDraft({ draft: kept.current.draft, version: kept.current.version!, request: request.current! })).catch((): Result<never> => ({ ok: false, code: 'unavailable' }))
     if (!result.ok) {
-      setLocked(false)
+      // It may have gone out. Until the same request gets an answer the words stay as they are, so a changed copy cannot go out as a second email.
+      setUnsure(result.code === 'unavailable')
+      setLocked(result.code === 'unavailable')
       setState('idle')
       return setCode(result.code)
     }
@@ -147,7 +150,7 @@ export default function Composer({ from, reply, draft, to: first = [], next, onC
     clearTimeout(timer.current)
     dirty.current = false
     await line.current
-    if (kept.current.version !== null || lost.current) await dropDraft({ draft: kept.current.draft }).catch(() => null)
+    if (kept.current.version !== null || lost.current.length) await dropDraft({ draft: kept.current.draft }).catch(() => null)
     onClose?.()
     router.push(next)
     router.refresh()
@@ -155,12 +158,12 @@ export default function Composer({ from, reply, draft, to: first = [], next, onC
   // Someone changed this draft in another tab. Both stay: this one goes on as a new draft.
   const fork = () => {
     kept.current = { draft: '', version: null }
-    lost.current = null
+    lost.current = []
     dirty.current = true
     setFiles([])
     save(true)
   }
-  const waiting = locked || state === 'sending' || files.some((f) => f.busy || f.stuck)
+  const waiting = (locked && !unsure) || state === 'sending' || files.some((f) => f.busy || f.stuck)
   const field = (id: string, label: string, value: string, set: (v: string) => void, more = {}) => (
     <div className="flex flex-col gap-2">
       <label htmlFor={id} className="font-semibold">{label}</label>
@@ -196,18 +199,18 @@ export default function Composer({ from, reply, draft, to: first = [], next, onC
           {files.map((f) => (
             <li key={f.id} className="inline-flex min-h-12 max-w-full items-center gap-2 rounded-[14px] border border-white/15 pl-4">
               <span className="truncate">{f.busy ? t('adding', { name: f.name }) : f.stuck ? <span className="text-[#E3A84A]">{t('halfFile', { name: f.name })}</span> : f.name}</span>
-              <button type="button" disabled={f.busy} aria-label={t('removeFile', { name: f.name })} onClick={() => remove(f.id)} className="min-h-11 min-w-11 cursor-pointer text-xl text-[#A3A3A3] hover:text-white">×</button>
+              <button type="button" disabled={f.busy || locked} aria-label={t('removeFile', { name: f.name })} onClick={() => remove(f.id)} className="min-h-11 min-w-11 cursor-pointer text-xl text-[#A3A3A3] hover:text-white">×</button>
             </li>
           ))}
         </ul>
       )}
-      {code && <p role="alert" className="text-lg text-[#F87171]">{code === 'address' ? ((bad(to) ?? bad(cc)) ? t('badAddress', { address: bad(to) ?? bad(cc)! }) : t('needAddress')) : code === 'big' ? t('tooBig') : tErrors(code)}</p>}
+      {code && <p role="alert" className="text-lg text-[#F87171]">{code === 'address' ? ((bad(to) ?? bad(cc)) ? t('badAddress', { address: bad(to) ?? bad(cc)! }) : t('needAddress')) : code === 'big' ? t('tooBig') : unsure ? t('sendUnsure') : tErrors(code)}</p>}
       {code === 'conflict' && <Button look="quiet" className="self-start" onClick={fork}>{t('fork')}</Button>}
       <Row>
         <Button type="submit" disabled={waiting} className="px-9">{state === 'sending' ? t('sending') : t('send')}</Button>
         <label className="inline-flex min-h-[52px] cursor-pointer items-center rounded-full border border-white/20 px-6 font-semibold hover:border-white/50 has-focus-visible:outline-2 has-focus-visible:outline-[#7D9CCB]">
           {t('attach')}
-          <input type="file" className="sr-only" onChange={(event) => { const file = event.target.files?.[0]; event.target.value = ''; if (file && file.size > 0) attach(file) }} />
+          <input type="file" className="sr-only" disabled={locked} onChange={(event) => { const file = event.target.files?.[0]; event.target.value = ''; if (file && file.size > 0) attach(file) }} />
         </label>
         <Button look="quiet" disabled={state === 'sending'} onClick={discard}>{t('discard')}</Button>
         <span role="status" className="text-[#A3A3A3]">{state === 'saving' ? t('saving') : state === 'saved' ? t('saved') : ''}</span>

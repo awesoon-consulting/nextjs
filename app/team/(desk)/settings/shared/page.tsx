@@ -2,11 +2,11 @@ import { notFound } from 'next/navigation'
 import SharedBox from '@/src/components/team/SharedBox'
 import { Back, ButtonLink, Card, Grid, Note, Top } from '@/src/components/team/ui'
 import { teamCopy } from '@/src/lib/team/copy'
-import { inboxesOn } from '@/src/lib/team/env'
+import { mailRuns } from '@/src/lib/team/env'
 import { read } from '@/src/lib/team/session'
 
 export default async function Shared() {
-  if (!inboxesOn()) notFound()
+  if (!mailRuns()) notFound()
   const { me, data } = await read('settings.read', async (t) => ({
     boxes: await t<{ id: string; address: string; readers: string[] }[]>`
       select b.id, b.address, coalesce(array_agg(a.person_id::text) filter (where a.person_id is not null), '{}') as readers from team.mailbox b

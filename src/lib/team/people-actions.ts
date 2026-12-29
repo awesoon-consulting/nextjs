@@ -3,7 +3,7 @@
 import { randomUUID } from 'node:crypto'
 import { z } from 'zod'
 import { ROLES } from './can'
-import { LANGUAGES, inboxesOn } from './env'
+import { LANGUAGES, mailRuns } from './env'
 import { TeamError } from './errors'
 import { op } from './op'
 import { hashToken, inviteToken } from './token'
@@ -29,7 +29,7 @@ export const invitePerson = op(
   }),
   async (t, input) => {
     const person = randomUUID()
-    await t`select team.create_invite(${person}::uuid, ${input.name}, ${input.title || null}, ${input.email}, ${input.role}, ${input.language}, ${inboxesOn() ? input.address : null}, ${hashToken(inviteToken(person, 1))})`
+    await t`select team.create_invite(${person}::uuid, ${input.name}, ${input.title || null}, ${input.email}, ${input.role}, ${input.language}, ${mailRuns() ? input.address : null}, ${hashToken(inviteToken(person, 1))})`
     return { person }
   },
   NOTIFY,
@@ -60,12 +60,12 @@ export const removePerson = op('people.edit', z.object({ person: id, mailTo: id,
 }, NOTIFY)
 
 export const createInbox = op('people.edit', z.object({ person: id, address: localPart }), async (t, { person, address }) => {
-  if (!inboxesOn()) throw new TeamError('not_found')
+  if (!mailRuns()) throw new TeamError('not_found')
   await t`select team.create_mailbox(${person}::uuid, ${address})`
 }, NOTIFY)
 
 export const createSharedInbox = op('settings.edit', z.object({ address: localPart, reader: id }), async (t, { address, reader }) => {
-  if (!inboxesOn()) throw new TeamError('not_found')
+  if (!mailRuns()) throw new TeamError('not_found')
   await t`select team.create_shared_mailbox(${address}, ${reader}::uuid)`
 })
 

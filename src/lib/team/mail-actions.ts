@@ -18,16 +18,16 @@ const on = () => {
   if (!inboxesOn()) throw new TeamError('not_found')
 }
 
-const draft = z.object({ draft: id, version: z.number().int().nullable(), save: id, lost: id.nullable(), mailbox: id, replyTo: id.nullable(), to: emails, cc: emails, subject: z.string().max(500).transform((s) => s.replace(/[\r\n]+/g, ' ').trim()), body: z.string().max(200000) })
+const draft = z.object({ draft: id, version: z.number().int().nullable(), save: id, lost: z.array(id).max(50), mailbox: id, replyTo: id.nullable(), to: emails, cc: emails, subject: z.string().max(500).transform((s) => s.replace(/[\r\n]+/g, ' ').trim()), body: z.string().max(200000) })
 
-/** The browser picks the id. `lost` names a save whose answer never came: if it did land, this one continues from it instead of calling it a conflict. */
+/** The browser picks the id. `lost` names the saves whose answers never came: if one did land, this one continues from it instead of calling it a conflict. */
 export const saveDraft = op('mail.write', draft, async (t, d, me) => {
   on()
   if (d.version === null) {
     const [row] = await t`insert into team_mail.draft (id, mailbox_id, author_id, reply_to_id, to_addresses, cc_addresses, subject, body_text, last_save) values (${d.draft}, ${d.mailbox}, ${me.id}, ${d.replyTo}, ${d.to}, ${d.cc}, ${d.subject}, ${d.body}, ${d.save}) on conflict (id) do nothing returning version`
     if (row) return { version: Number(row.version) }
   }
-  const [row] = await t`update team_mail.draft set mailbox_id = ${d.mailbox}, to_addresses = ${d.to}, cc_addresses = ${d.cc}, subject = ${d.subject}, body_text = ${d.body}, last_save = ${d.save} where id = ${d.draft} and (version = ${d.version} or last_save = ${d.lost}) returning version`
+  const [row] = await t`update team_mail.draft set mailbox_id = ${d.mailbox}, to_addresses = ${d.to}, cc_addresses = ${d.cc}, subject = ${d.subject}, body_text = ${d.body}, last_save = ${d.save} where id = ${d.draft} and (version = ${d.version} or last_save = any(${d.lost}::uuid[])) returning version`
   if (!row) throw new TeamError('conflict')
   return { version: Number(row.version) }
 })

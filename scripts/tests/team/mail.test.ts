@@ -107,8 +107,21 @@ test('an arriving email is kept whole before it is written down', async () => {
   assert.deepEqual((saved.values[5] as { name: string; inline: boolean }[]).map((f) => [f.name, f.inline]), [['plan .pdf', false], ['logo.png', true]])
 })
 
+test('forwarded mail that names only an outside address is kept', async () => {
+  const mail = { from: 'a@b.com', to: ['me@gmail.test'], received_for: ['me@gmail.test'], raw: { download_url: 'u' } }
+  const api = async (path: string) => (path === '/domains' ? { data: [{ name: 'relta.test' }] } : path.includes('/attachments') ? { has_more: false, data: [] } : mail)
+  const run = async (more: object) => {
+    const { asked, deps } = fake({ next_event: once({ id: 'e1', kind: 'email.received', provider_id: 'p1', payload: {} }) }, { api: async (path) => { const got = await api(path); return got === mail ? { ...mail, ...more } : got } })
+    assert.deepEqual(await takeEvents(deps, soon()), { done: 1, failed: 0 })
+    return asked.some((q) => q.sql.includes('save_received')) && !asked.some((q) => q.sql.includes('skip_event'))
+  }
+  assert.equal(await run({}), true)
+  assert.equal(await run({ received_for: ['x@relta.test', 'me@gmail.test'] }), true)
+  assert.equal(await run({ received_for: ['x@relta.test'], bcc: ['Support <support@awesoontechnologies.com>'] }), true)
+})
+
 test('mail that came to another domain on the account is left alone', async () => {
-  const { asked, files, deps } = fake({ next_event: once({ id: 'e1', kind: 'email.received', provider_id: 'p1', payload: {} }) }, { api: async () => ({ from: 'a@b.com', to: ['x@relta.test'], received_for: ['x@relta.test'], raw: { download_url: 'u' } }) })
+  const { asked, files, deps } = fake({ next_event: once({ id: 'e1', kind: 'email.received', provider_id: 'p1', payload: {} }) }, { api: async (path) => path === '/domains' ? { data: [{ name: 'Relta.test' }] } : ({ from: 'a@b.com', to: ['x@relta.test'], received_for: ['x@relta.test'], raw: { download_url: 'u' } }) })
   assert.deepEqual(await takeEvents(deps, soon()), { done: 1, failed: 0 })
   assert.equal(files.size, 0)
   assert.equal(asked.some((q) => q.sql.includes('save_received')), false)

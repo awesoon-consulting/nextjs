@@ -4,11 +4,11 @@ import { Meter } from '@/src/components/team/Art'
 import { Back, Hero, Note, Row, Title } from '@/src/components/team/ui'
 import { teamCopy } from '@/src/lib/team/copy'
 import { setSetting } from '@/src/lib/team/people-actions'
-import { inboxesOn } from '@/src/lib/team/env'
+import { mailRuns } from '@/src/lib/team/env'
 import { read } from '@/src/lib/team/session'
 
 export default async function Sending() {
-  if (!inboxesOn()) notFound()
+  if (!mailRuns()) notFound()
   const { me, data } = await read('settings.read', async (t) => (await t<{ sent_today: number; daily_limit: number; stopped: boolean; stuck: number }[]>`select sent_today, daily_limit, stopped, stuck from team.mail_health()`)[0])
   const t = teamCopy(me.language)
   const values = { sent: data.sent_today, limit: data.daily_limit }

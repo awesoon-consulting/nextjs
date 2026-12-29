@@ -16,7 +16,7 @@ export default async function Unclaimed({ params }: PageProps<'/team/inbox/uncla
     if (!row) notFound()
     const [mail] = row.hidden ? [] : await loadMessages(t, m, { delivery: id })
     const boxes = await t<{ id: string; address: string }[]>`select b.id, b.address from team.mailbox b where b.status <> 'archived' and exists (select 1 from team.mailbox_access a where a.mailbox_id = b.id)
-      and not (${row.hidden} and exists (select 1 from team.mailbox_access a where a.mailbox_id = b.id and a.person_id = ${m.id})) order by b.kind, b.address`
+      and (not ${row.hidden} or (b.kind = 'personal' and b.holder_id <> ${m.id})) order by b.kind, b.address`
     return { row, mail, boxes }
   })
   const t = teamCopy(me.language)

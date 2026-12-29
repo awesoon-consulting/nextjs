@@ -755,6 +755,7 @@
     "hiddenNote": "De {who}, {when}. Nous ne savons pas à qui ce courriel était destiné, donc son contenu vous reste caché. Demandez à l’expéditeur, puis remettez-le à la bonne personne.",
     "leave": "Ce brouillon n’est pas encore enregistré. Quitter quand même?",
     "fork": "Garder le mien comme nouveau brouillon",
+    "sendUnsure": "Nous n’avons pas pu confirmer l’envoi. Appuyez de nouveau sur Envoyer : il ne partira pas deux fois.",
     "halfFile": "{name} n’est pas complet. Retirez-le et ajoutez-le de nouveau."
   }
 }
