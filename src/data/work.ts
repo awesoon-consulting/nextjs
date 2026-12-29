@@ -116,9 +116,9 @@ export const projects: WorkProject[] = [
     href: '/games',
     name: { en: 'Awesoon Games', fr: 'Awesoon Games', es: 'Awesoon Games' },
     line: {
-      en: 'Short, calm mobile games for all ages. Five on the way to the App Store and Google Play.',
-      fr: 'Des jeux mobiles courts et calmes pour tous les âges. Cinq en route vers l’App Store et Google Play.',
-      es: 'Juegos móviles cortos y tranquilos para todas las edades. Cinco de camino a la App Store y Google Play.',
+      en: 'Short, calm mobile games. Five on the way to the App Store and Google Play.',
+      fr: 'Des jeux mobiles courts et calmes. Cinq en route vers l’App Store et Google Play.',
+      es: 'Juegos móviles cortos y tranquilos. Cinco de camino a la App Store y Google Play.',
     },
     system: {
       en: 'One repeatable system behind them: same template, same checks, same release path.',
