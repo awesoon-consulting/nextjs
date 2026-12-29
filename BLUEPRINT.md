@@ -8,9 +8,9 @@ This repo builds part of Awesoon Technologies Inc.. The business is defined in i
 
 Why: Awesoon sells through one owner's time, so the site has to explain the offer, earn trust and turn a visit into a booked health check without a sales team. It also hosts the privacy and support pages the app stores require for the games.
 
-Owns: every public page at the Awesoon domain in English, French and Spanish; the cookie consent choice; the lead form and the hand-off of each lead to the lead sheet; the ads and analytics tags.
+Owns: every public page at the Awesoon domain in English, French and Spanish; the cookie consent choice; the lead form and the lead store; the ads and analytics tags; the private team dashboard, its work inboxes and its notification emails.
 
-Never: hold client project data, take payments, run a chatbot or auto-reply, fire a tracking tag before consent, publish a claim the blueprint has not settled, store a secret in the repo or its git remote, or hardcode copy outside the three translation files.
+Never: show client project data, team mail or files outside the signed-in team area, load ads or analytics there, let a team page be cached publicly, give clients a login, take payments, run a chatbot or auto-reply, fire a tracking tag before consent, publish a claim the blueprint has not settled, store a secret in the repo or its git remote, or hardcode copy outside the three translation files.
 
 ## Decisions this repo builds
 
@@ -66,23 +66,35 @@ Sources: repo:README.md; repo:src/lib/consent.ts; repo:src/lib/analytics.ts; rep
 
 Why: the site is the storefront for a one-person firm, so it has to be cheap to run and fast on a phone.
 
-What: one repo, `website`, builds the marketing site: home, solutions, support, insights, about, contact, legal pages and the games pages, in English, French and Spanish. It is hosted on Vercel with pages cached at the edge. The only server work is the lead form, which appends each inquiry to a Google Sheet. No database, no CRM, no client portal.
+What: one repo, `website`, builds the marketing site: home, solutions, support, insights, about, contact, legal pages and the games pages, in English, French and Spanish. It is hosted on Vercel with pages cached at the edge. Leads are stored in Awesoon's Supabase (`lead-data-store`). The same repo holds the private team area on its own address (`team-dashboard`), which is never cached, indexed or given ads and analytics tags. No CRM and no client login.
 
 Review gates: the repo's design and engineering gates and the `deliver` skill are rewritten for this site (three-language i18n, theme tokens, consent, the live `app/` tree), replacing the checks copied from another product (founder, 2026-11-07).
 
 Recent work focused on iPhone speed: server-rendered sections, deferred third-party scripts and a permanent root redirect.
 
-Sources: repo:README.md; repo:package.json; repo:proxy.ts; repo:app/api/submit-lead/route.ts
+Sources: repo:README.md; repo:package.json; repo:proxy.ts; repo:app/api/submit-lead/route.ts; founder:2026-12-28 team dashboard approved
 
 ### Where lead data lives (`lead-data-store`, decided)
 
 Why: the only personal data the business holds is what prospects type into the form, so that is what needs guarding.
 
-What it holds: name, company, work email, optional phone, industry, size, challenges, timeline, budget, message, language, source page and campaign tags. Whose: the prospect's. Who may see it: authorized Awesoon team members only, per the privacy policy.
+What it holds: name, company, work email, optional phone, industry, size, challenges, timeline, budget, message, language, source page and campaign tags. Whose: the prospect's. Who may see it: authorized Awesoon team members only, per the privacy policy: owners see all, staff see leads assigned to them, subcontractors none (`team-dashboard`).
 
 Where: a leads table in Awesoon's Supabase Postgres (us-east-1), replacing the Google Sheet (founder, 2026-11-12); earlier Sheet rows are copied in. How it is guarded: only the server writes it, with the secret key held server-side; row level security blocks the public keys from reading or writing it. The form is limited to 10 submissions per IP per hour. The site sends standard browser security headers (no framing, no content sniffing, camera, microphone and location off).
 
 Sources: founder:2026-11-12 leads go to my database; repo:src/lib/sheets.ts; repo:app/api/submit-lead/route.ts; repo:README.md; repo:next.config.ts
+
+### Team dashboard on the Awesoon site (`team-dashboard`, decided)
+
+Why: Awesoon now brings in staff and subcontractors, and their mail, tasks, hours and files need one place that shows each person only what is theirs.
+
+What: a private area at the Awesoon domain with three levels. Owners run everything. Staff see the projects and leads they are on. Subcontractors see only their tasks, never clients, budgets or leads. An owner invites a person and can make them an inbox at the domain, read and answered only in the dashboard.
+
+How: sign-in is a code sent to the personal email; owners add a second step. An owner never reads an active person's mail; someone who leaves hands the inbox and tasks over first. Emails go out only when a person must act or their account changed.
+
+Passed on: Google Workspace mailboxes; passwords; a client login.
+
+Sources: founder:2026-12-28 UI approved, dashboard-only mail is fine, update the blueprint
 
 ## Other decisions it must respect
 
@@ -111,11 +123,14 @@ Do not decide these in code.
 - `redesign-site-states` (research): Site-wide states missing from the redesign
 - `service-agreement` (counsel): The client service agreement
 - `social-platform-rules` (counsel): Platform and disclosure rules for the social engine
+- `team-mail-privacy` (counsel): What staff, subcontractors and clients must be told about the team area
 
 ## How we build
 
 - Before building, say what the item's `Done when` check predicts and what would prove it wrong. Build the core action first.
 - Change one thing per try and note each failure with its why. The design stays fixed; the code moves.
+- Every changed line traces to the task. Remove what your own change left unused; leave other dead code and name it instead.
+- Before a PR, run the shared skills whose description fits the change: `shared-blast-radius`, `shared-deslop-shared-libs`, `shared-no-comments`, `shared-unslop`, `shared-why`.
 - `DECISION: <decision id> <what the code shows>` when a decision is wrong or missing: it goes to the founder.
 - `DESIGN: <screen id> <what the build shows>` when a screen cannot be built as designed: it goes to the project manager, who decides whether Design sees it. Never redesign it in code.
 - `LESSON: <what we predicted, and what happened>` when a prediction was wrong.

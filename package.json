@@ -11,6 +11,7 @@
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
     "test:tools": "tsx --test scripts/tests/tools.test.ts",
+    "test:team": "tsx --test scripts/tests/team/*.test.ts",
     "tools:data": "tsx scripts/build-tools-data.ts",
     "ingest": "tsx scripts/ingest.ts",
     "db:generate": "drizzle-kit generate",

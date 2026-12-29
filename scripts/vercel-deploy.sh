@@ -98,8 +98,10 @@ if [ "$target" = preview ]; then
   exit 0
 fi
 
+# The project also serves the team host, so check the public site by name, not whichever domain comes first.
+public_host=$(sed -n 's#^NEXT_PUBLIC_SITE_URL="\{0,1\}https\{0,1\}://\([^/"]*\).*#\1#p' ".vercel/.env.$env.local" | tail -1)
 live=$(api "/v9/projects/$project${team:+?$team}" | json 'j=>j.targets?.production?.url')
-domain=$(api "/v9/projects/$project/domains${team:+?$team}" | json 'j=>(j.domains.find(d=>!d.redirect&&!d.name.endsWith(".vercel.app"))||j.domains.find(d=>!d.redirect)||{}).name')
+domain=$(api "/v9/projects/$project/domains${team:+?$team}" | PUBLIC_HOST=$public_host json 'j=>{const open=j.domains.filter(d=>!d.redirect);return (open.find(d=>d.name===process.env.PUBLIC_HOST)||open.find(d=>!d.name.endsWith(".vercel.app"))||open[0]||{}).name}')
 linux_build --prod
 url=$(vc deploy --prebuilt --archive=tgz --prod --skip-domain | deployed)
 code=$(status "$url")

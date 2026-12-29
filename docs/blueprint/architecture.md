@@ -2,7 +2,7 @@
 
 # Architecture
 
-One Next.js site on Vercel. Pages are rendered on the server and cached at the edge; the only server endpoint is the lead form. Copy comes from three translation files and from content data files, and the look comes from one theme token file.
+One Next.js site on Vercel. Pages are rendered on the server and cached at the edge; the public server work is the lead form. The team dashboard is a separate private address in the same repo. Copy comes from three translation files and from content data files, and the look comes from one theme token file.
 
 ```mermaid
 flowchart LR
@@ -57,5 +57,6 @@ flowchart LR
 | Lead cron | Retries failed alerts, reminds Ray until he marks a lead called, sends the 07:30 digest | Emails anyone but Ray |
 | Consent manager | The visitor's analytics and marketing choice | Lets a tag run before the choice |
 | `public/llms*.txt` | What AI search tools read about Awesoon | Ranking claims (see `llms-superlatives`) |
+| Team dashboard | The private team address: sign-in, people, work inboxes, tasks, hours, files and its notification emails (`team-dashboard`) | Public caching, ads, analytics, or one role seeing another's data |
 
 Outside parties: Vercel (hosting), Supabase (lead database), Resend (email), Google (Analytics, Ads), Apple and Google stores (read the games privacy and support pages).

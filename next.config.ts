@@ -97,7 +97,8 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
-        source: '/(.*)',
+        // The team area sets its own, stricter headers in src/lib/team/proxy.ts.
+        source: '/((?!team$|team/).*)',
         headers: [
           { key: 'Content-Security-Policy', value: csp(siteCsp) },
           { key: 'X-Content-Type-Options', value: 'nosniff' },

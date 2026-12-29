@@ -1,6 +1,7 @@
 import createMiddleware from 'next-intl/middleware'
 import { NextRequest, NextResponse } from 'next/server'
 import { siteConfig } from './src/config/site'
+import { teamProxy } from './src/lib/team/proxy'
 
 const intlMiddleware = createMiddleware({
   locales: siteConfig.locales,
@@ -20,6 +21,9 @@ const STORE_LISTING_PATHS = new Set(
 )
 
 export default function proxy(request: NextRequest) {
+  const team = teamProxy(request)
+  if (team) return team
+
   const { pathname } = request.nextUrl
 
   // Fast path for the root: emit a permanent 308 redirect that browsers cache
@@ -60,5 +64,10 @@ export default function proxy(request: NextRequest) {
 
 export const config = {
   // A path with a file extension is a file in public/ (PDFs, images, txt) and never gets a locale prefix.
-  matcher: ['/((?!api|_next|play|videos|images|fonts|capability-statement|games/[a-z-]+/play|games/_shared|.*\\..*).*)'],
+  matcher: [
+    '/((?!api|_next|play|videos|images|fonts|capability-statement|games/[a-z-]+/play|games/_shared|.*\\..*).*)',
+    '/team/:path*',
+    // Everything on the team host, so no public page, demo or API answers there. Keep in step with TEAM_HOSTS.
+    { source: '/:path*', has: [{ type: 'host', value: '(team\\.awesoontechnologies\\.com|awesoon-team\\.vercel\\.app|team\\.localhost)' }] },
+  ],
 }
