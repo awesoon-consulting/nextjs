@@ -4,8 +4,9 @@ import { Back, Title } from '@/src/components/team/ui'
 import { teamCopy } from '@/src/lib/team/copy'
 import { read } from '@/src/lib/team/session'
 
-export default async function NewTask({ params }: PageProps<'/team/projects/[id]/tasks/new'>) {
+export default async function NewTask({ params, searchParams }: PageProps<'/team/projects/[id]/tasks/new'>) {
   const { id } = await params
+  const { title } = await searchParams
   const { me, data } = await read('task.edit', async (t) => {
     const [project] = await t`select 1 from team.project where id = ${id}`
     if (!project) notFound()
@@ -16,7 +17,7 @@ export default async function NewTask({ params }: PageProps<'/team/projects/[id]
     <>
       <Back href={`/team/projects/${id}/tasks`}>{t('task.many')}</Back>
       <Title>{t('task.add')}</Title>
-      <TaskForm project={id} people={[...data]} />
+      <TaskForm project={id} people={[...data]} title={typeof title === 'string' ? title.slice(0, 200) : undefined} />
     </>
   )
 }

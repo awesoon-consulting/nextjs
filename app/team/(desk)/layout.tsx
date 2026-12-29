@@ -8,7 +8,7 @@ export const dynamic = 'force-dynamic'
 export default async function DeskLayout({ children }: { children: React.ReactNode }) {
   const me = await requireMember('home.read')
   const t = teamCopy(me.language)
-  const mail: NavItem[] = inboxesOn() && me.address ? [{ href: '/team/inbox', label: t('nav.inbox') }] : []
+  const mail: NavItem[] = inboxesOn() && me.mail ? [{ href: '/team/inbox', label: t('nav.inbox') }] : []
   const work: NavItem = { href: '/team/work', label: t('nav.work'), also: ['/team/projects', '/team/tasks', '/team/leads', '/team/time', '/team/files', '/team/directory'] }
   const nav: NavItem[] =
     me.role === 'subcontractor'

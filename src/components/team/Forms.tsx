@@ -59,7 +59,7 @@ export function ProjectForm({ people }: { people: Someone[] }) {
 
 type TaskValues = { id: string; version: number; title: string; body: string | null; assignee: string | null; due: string | null }
 
-export function TaskForm({ project, people, task }: { project: string; people: Someone[]; task?: TaskValues }) {
+export function TaskForm({ project, people, task, title }: { project: string; people: Someone[]; task?: TaskValues; title?: string }) {
   const t = useTranslations('task')
   const router = useRouter()
   const { run, busy, error } = useOp()
@@ -77,7 +77,7 @@ export function TaskForm({ project, people, task }: { project: string; people: S
   }
   return (
     <form onSubmit={submit} className="flex max-w-3xl flex-col gap-8">
-      <Field id="title" name="title" label={t('title')} defaultValue={task?.title} required maxLength={200} autoFocus />
+      <Field id="title" name="title" label={t('title')} defaultValue={task?.title ?? title} required maxLength={200} autoFocus />
       {people.length > 0 && <PickPeople people={people} picked={picked} onPick={setPicked} label={t('who')} />}
       <Field id="due" name="due" type="date" label={t('due')} defaultValue={task?.due ?? undefined} />
       <div className="flex flex-col gap-2">

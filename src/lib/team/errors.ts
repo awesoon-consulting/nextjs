@@ -9,6 +9,7 @@ export type Code =
   | 'stopped'
   | 'wrong_code'
   | 'expired'
+  | 'has_tasks'
   | 'unavailable'
 
 export type Result<T = undefined> = { ok: true; data: T } | { ok: false; code: Code; field?: string }

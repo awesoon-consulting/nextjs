@@ -14,8 +14,8 @@ export default async function Time({ searchParams }: PageProps<'/team/time'>) {
     const lines = sheet ? await t<Line[]>`select project_id as project, task_id as task, to_char(work_date, 'YYYY-MM-DD') as date, minutes from team.time_entry where timesheet_id = ${sheet.id}` : []
     const works =
       m.role === 'subcontractor'
-        ? await t<WorkItem[]>`select k.project_id as project, k.id as task, k.title as name from team.task k where k.assignee_id = ${m.id} and (k.status not in ('done', 'cancelled') or k.updated_at > now() - interval '30 days') order by k.due_on nulls last, k.title`
-        : await t<WorkItem[]>`select id as project, null::uuid as task, name from team.project where status in ('planned', 'active') order by name`
+        ? await t<WorkItem[]>`select k.project_id as project, k.id as task, k.title as name from team.task k where k.assignee_id = ${m.id} and (k.status not in ('done', 'cancelled') or k.updated_at > now() - interval '30 days' or k.id = any(${lines.map((l) => l.task)}::uuid[])) order by k.due_on nulls last, k.title`
+        : await t<WorkItem[]>`select id as project, null::uuid as task, name from team.project where status in ('planned', 'active') or id = any(${lines.filter((l) => !l.task).map((l) => l.project)}::uuid[]) order by name`
     const [boss] = m.role === 'subcontractor' ? [] : await t<{ n: string }[]>`select split_part(name, ' ', 1) as n from team.directory() where role = 'owner' and status = 'active' and id <> ${m.id} order by name limit 1`
     return { now, week, sheet, lines, works, boss: boss?.n ?? null }
   })

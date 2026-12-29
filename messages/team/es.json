@@ -29,7 +29,8 @@
     "stopped": "El correo del equipo está detenido. Tu borrador está guardado.",
     "wrong_code": "Ese código no funcionó. Revísalo o pide uno nuevo.",
     "expired": "Esto ya no sirve. Pide uno nuevo.",
-    "unavailable": "No pudimos conectar con el servidor. No se perdió nada. Inténtalo otra vez."
+    "unavailable": "No pudimos conectar con el servidor. No se perdió nada. Inténtalo otra vez.",
+    "has_tasks": "Aún tiene tareas abiertas aquí. Dáselas primero a otra persona."
   },
   "missing": {
     "title": "Aquí no hay nada",
@@ -272,7 +273,9 @@
     "sendQuestion": "Enviar la pregunta",
     "back": "Volver",
     "already": "{count, plural, one {Una persona aprobada} other {# personas aprobadas}} en las últimas dos semanas, {hours} horas.",
-    "download": "Descargar horas aprobadas"
+    "download": "Descargar horas aprobadas",
+    "leave": "Algunas horas aún no se han guardado. ¿Salir de todos modos?",
+    "tooMany": "Un día tiene 24 horas como máximo. Revisa el número que escribiste."
   },
   "people": {
     "note": "Elige un grupo para ver quién está",
@@ -497,7 +500,8 @@
     "mailStopped": "Se detuvo el correo del equipo",
     "mailStarted": "Se activó otra vez el correo del equipo",
     "setting": "Cambió un ajuste",
-    "other": "Un cambio: {what}"
+    "other": "Un cambio: {what}",
+    "mailGiven": "Un correo sin dueño se entregó a alguien"
   },
   "email": {
     "choices": "Elige qué correos recibes",
@@ -662,5 +666,86 @@
       "invites": "{count, plural, one {invitación sin aceptar} other {invitaciones sin aceptar}}",
       "why": "Recibes esto solo los días en que algo te espera."
     }
+  },
+  "inbox": {
+    "mine": "Mío",
+    "shared": "{name}, compartido",
+    "new": "Nuevo",
+    "view": {
+      "sent": "Enviados",
+      "drafts": "Borradores",
+      "archive": "Archivo",
+      "spam": "Spam",
+      "unclaimed": "Sin dueño"
+    },
+    "about": {
+      "sent": "Lo enviado desde tus correos",
+      "drafts": "Solo tú puedes verlos",
+      "archive": "Guardado, nunca perdido",
+      "spam": "Aquí llega el correo nuevo de remitentes bloqueados",
+      "unclaimed": "Correo enviado a una dirección que nadie tiene"
+    },
+    "write": "Escribir un correo",
+    "search": "Buscar en tu correo",
+    "found": "Correos con “{find}”",
+    "nothingFound": "No se encontró nada. Prueba con un nombre o una palabra del correo.",
+    "nothing": "No hay nada aquí por ahora.",
+    "noSubject": "Sin asunto",
+    "noOne": "Nadie todavía",
+    "hasFile": "con archivo",
+    "hiddenCopy": "Recibido como copia oculta",
+    "to": "para {list}",
+    "empty": "Este correo no tiene texto.",
+    "hidden": "Imágenes y diseño ocultos",
+    "shown": "Ves el correo tal como fue diseñado",
+    "show": "Mostrarlos",
+    "plain": "Volver al texto simple",
+    "loading": "Cargando...",
+    "pretends": "Este correo usa el nombre de alguien de Awesoon, pero vino de {address}. Confírmalo por otro medio antes de actuar.",
+    "unsure": "No pudimos confirmar que {address} envió esto. Ten cuidado con los enlaces y archivos.",
+    "state": {
+      "queued": "en camino",
+      "sending": "en camino",
+      "sent": "enviado",
+      "delivered": "entregado",
+      "bounced": "no llegó",
+      "complained": "entregado, marcado como spam",
+      "failed": "no se envió",
+      "unknown": "no sabemos si llegó",
+      "cancelled": "no enviado, detenido"
+    },
+    "typing": "{name} está respondiendo ahora.",
+    "pausedNote": "Este correo está en pausa. Lo nuevo se guarda, pero no se puede enviar nada.",
+    "reply": "Responder",
+    "replyAll": "Responder a todos",
+    "moreFields": "Agregar copia, cambiar el asunto",
+    "makeTask": "Convertir en tarea",
+    "archive": "Archivar",
+    "moveBack": "Volver a la bandeja",
+    "isSpam": "Es spam",
+    "notSpam": "No es spam",
+    "block": "Bloquear al remitente",
+    "blockSure": "Este correo y los próximos irán a spam.",
+    "theEmail": "El correo",
+    "whichProject": "¿Para qué proyecto es?",
+    "nobodyHas": "Nadie tiene {address}. Pasa este correo a quien corresponda.",
+    "give": "¿Quién debe recibirlo?",
+    "giveNote": "Una vez entregado, solo ese correo podrá leerlo.",
+    "from": "De",
+    "toLabel": "Para",
+    "ccLabel": "Copia a",
+    "subject": "Asunto",
+    "message": "Tu mensaje",
+    "adding": "Agregando {name}...",
+    "removeFile": "Quitar {name}",
+    "badAddress": "Revisa la dirección: {address}",
+    "needAddress": "Agrega primero una dirección de correo.",
+    "tooBig": "Los archivos pueden sumar hasta 20 MB por correo.",
+    "sending": "Enviando...",
+    "send": "Enviar",
+    "attach": "Agregar un archivo",
+    "discard": "Descartar",
+    "saving": "Guardando...",
+    "saved": "Borrador guardado"
   }
 }

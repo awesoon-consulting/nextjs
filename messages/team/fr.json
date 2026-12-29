@@ -29,7 +29,8 @@
     "stopped": "L’envoi de courriels est arrêté pour l’instant. Votre brouillon est conservé.",
     "wrong_code": "Ce code n’a pas fonctionné. Vérifiez-le ou demandez-en un nouveau.",
     "expired": "Ceci n’est plus valide. Demandez-en un nouveau.",
-    "unavailable": "Nous n’avons pas pu joindre le serveur. Rien n’est perdu. Réessayez."
+    "unavailable": "Nous n’avons pas pu joindre le serveur. Rien n’est perdu. Réessayez.",
+    "has_tasks": "Cette personne a encore des tâches ouvertes ici. Confiez-les d’abord à quelqu’un d’autre."
   },
   "missing": {
     "title": "Il n’y a rien ici",
@@ -272,7 +273,9 @@
     "sendQuestion": "Envoyer la question",
     "back": "Retour",
     "already": "{count, plural, one {Une personne approuvée} other {# personnes approuvées}} ces deux dernières semaines, {hours} heures.",
-    "download": "Télécharger les heures approuvées"
+    "download": "Télécharger les heures approuvées",
+    "leave": "Des heures ne sont pas encore enregistrées. Quitter quand même?",
+    "tooMany": "Une journée compte au plus 24 heures. Vérifiez le nombre saisi."
   },
   "people": {
     "note": "Choisissez un groupe pour voir qui en fait partie",
@@ -497,7 +500,8 @@
     "mailStopped": "Les courriels de l’équipe ont été arrêtés",
     "mailStarted": "Les courriels de l’équipe ont repris",
     "setting": "Un réglage a changé",
-    "other": "Un changement : {what}"
+    "other": "Un changement : {what}",
+    "mailGiven": "Un courriel sans destinataire a été remis à une boîte"
   },
   "email": {
     "choices": "Choisissez vos courriels",
@@ -662,5 +666,86 @@
       "invites": "{count, plural, one {invitation pas encore acceptée} other {invitations pas encore acceptées}}",
       "why": "Vous recevez ceci seulement les jours où quelque chose vous attend."
     }
+  },
+  "inbox": {
+    "mine": "À moi",
+    "shared": "{name}, partagée",
+    "new": "Nouveau",
+    "view": {
+      "sent": "Envoyés",
+      "drafts": "Brouillons",
+      "archive": "Archives",
+      "spam": "Indésirables",
+      "unclaimed": "Sans destinataire"
+    },
+    "about": {
+      "sent": "Ce qui a été envoyé depuis vos boîtes",
+      "drafts": "Vous seul pouvez les voir",
+      "archive": "Rangé, jamais perdu",
+      "spam": "Les nouveaux courriels des expéditeurs bloqués arrivent ici",
+      "unclaimed": "Courriels envoyés à une adresse que personne n’a"
+    },
+    "write": "Écrire un courriel",
+    "search": "Chercher dans vos courriels",
+    "found": "Courriels contenant « {find} »",
+    "nothingFound": "Rien trouvé. Essayez un nom ou un mot du courriel.",
+    "nothing": "Rien ici pour l’instant.",
+    "noSubject": "Sans objet",
+    "noOne": "Personne pour l’instant",
+    "hasFile": "avec fichier",
+    "hiddenCopy": "Reçu en copie cachée",
+    "to": "à {list}",
+    "empty": "Ce courriel ne contient aucun texte.",
+    "hidden": "Images et mise en page masquées",
+    "shown": "Vous voyez le courriel tel que conçu",
+    "show": "Les afficher",
+    "plain": "Revenir au texte simple",
+    "loading": "Chargement...",
+    "pretends": "Ce courriel utilise le nom d’un collègue chez Awesoon, mais il vient de {address}. Vérifiez autrement avant d’agir.",
+    "unsure": "Nous n’avons pas pu confirmer que {address} a bien envoyé ceci. Attention aux liens et aux fichiers.",
+    "state": {
+      "queued": "en route",
+      "sending": "en route",
+      "sent": "envoyé",
+      "delivered": "livré",
+      "bounced": "non livré",
+      "complained": "livré, signalé comme indésirable",
+      "failed": "non envoyé",
+      "unknown": "livraison non confirmée",
+      "cancelled": "non envoyé, arrêté"
+    },
+    "typing": "{name} répond en ce moment.",
+    "pausedNote": "Cette boîte est en pause. Les nouveaux courriels sont conservés, mais rien ne peut être envoyé.",
+    "reply": "Répondre",
+    "replyAll": "Répondre à tous",
+    "moreFields": "Mettre en copie, changer l’objet",
+    "makeTask": "En faire une tâche",
+    "archive": "Archiver",
+    "moveBack": "Remettre dans la boîte",
+    "isSpam": "C’est indésirable",
+    "notSpam": "Ce n’est pas indésirable",
+    "block": "Bloquer l’expéditeur",
+    "blockSure": "Ce courriel et les prochains iront dans les indésirables.",
+    "theEmail": "Le courriel",
+    "whichProject": "C’est pour quel projet?",
+    "nobodyHas": "Personne n’a {address}. Remettez ce courriel à la bonne boîte.",
+    "give": "Qui doit le recevoir?",
+    "giveNote": "Une fois remis, seule cette boîte peut le lire.",
+    "from": "De",
+    "toLabel": "À",
+    "ccLabel": "Copie à",
+    "subject": "Objet",
+    "message": "Votre message",
+    "adding": "Ajout de {name}...",
+    "removeFile": "Retirer {name}",
+    "badAddress": "Vérifiez l’adresse : {address}",
+    "needAddress": "Ajoutez d’abord une adresse courriel.",
+    "tooBig": "Les fichiers peuvent totaliser 20 Mo par courriel.",
+    "sending": "Envoi...",
+    "send": "Envoyer",
+    "attach": "Ajouter un fichier",
+    "discard": "Supprimer",
+    "saving": "Enregistrement...",
+    "saved": "Brouillon enregistré"
   }
 }

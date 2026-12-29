@@ -28,3 +28,12 @@ export function dueLabel(t: Say, language: Language, due: string | null, now: st
 /** Quotes every cell, and disarms text a spreadsheet would run as a formula. */
 export const csv = (rows: (string | number | null)[][]) =>
   `\uFEFF${rows.map((row) => row.map((cell) => `"${String(cell ?? '').replace(/^([=+\-@\t\r])/, "'$1").replace(/"/g, '""')}"`).join(',')).join('\r\n')}\r\n`
+
+/** A time for today, a weekday for this week, a date before that. */
+export function shortTime(language: Language, date: Date, timeZone: string, now = new Date()) {
+  const days = daysBetween(today(timeZone, date), today(timeZone, now))
+  return show(language, date, days < 1 ? { hour: 'numeric', minute: '2-digit' } : days < 7 ? { weekday: 'long' } : { month: 'short', day: 'numeric', ...(days > 300 ? { year: 'numeric' } : {}) }, timeZone)
+}
+
+export const fileSize = (language: Language, bytes: number) =>
+  new Intl.NumberFormat(language, bytes < 1e6 ? { style: 'unit', unit: 'kilobyte', maximumFractionDigits: 0 } : { style: 'unit', unit: 'megabyte', maximumFractionDigits: 1 }).format(bytes < 1e6 ? Math.max(1, bytes / 1000) : bytes / 1e6)

@@ -39,9 +39,12 @@ test('who may start what', () => {
 test('no open doors: every page, file route and action checks who is asking', () => {
   for (const page of files('app/team/(desk)').filter((f) => f.endsWith('page.tsx'))) assert.match(text(page), /await (read|requireMember)\(\s*'/, page)
   for (const route of files('app/team/api')) assert.match(text(route), /download\('|loadMember\(\)/, route)
-  for (const file of ['people-actions.ts', 'work-actions.ts']) {
+  const mail = text('src/lib/team/mail-actions.ts')
+  assert.match(mail.split('export async function showDesign')[1], /^.*\n  const key = await designKey\(input\)\n  if \(!key.ok\) return key\n/)
+  assert.match(mail, /const designKey = op\('mail.read'/)
+  for (const file of ['people-actions.ts', 'work-actions.ts', 'mail-actions.ts']) {
     const source = text(`src/lib/team/${file}`)
-    for (const [, name, start] of source.matchAll(/^export (?:const|async function) (\w+)(?: = )?(.{0,3})/gm)) assert.equal(start, 'op(', `${file} ${name}`)
+    for (const [, name, start] of source.matchAll(/^export (?:const|async function) (\w+)(?: = )?(.{0,3})/gm)) if (name !== 'showDesign') assert.equal(start, 'op(', `${file} ${name}`)
   }
   const door = text('src/lib/team/door-actions.ts').split(/^export async function /m).slice(1)
   for (const part of door) if (!part.startsWith('pickDoorLanguage')) assert.match(part, /await guard\(\)/, part.slice(0, 30))

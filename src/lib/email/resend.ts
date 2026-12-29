@@ -1,6 +1,9 @@
 export type Email = {
   from: string
-  to: string
+  to: string | string[]
+  cc?: string[]
+  bcc?: string[]
+  attachments?: { filename: string; content: string; content_type?: string }[]
   subject: string
   text: string
   html?: string
@@ -18,14 +21,17 @@ export async function sendEmail(apiKey: string, email: Email, fetchImpl: typeof 
       headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json', 'Idempotency-Key': email.idempotencyKey },
       body: JSON.stringify({
         from: email.from,
-        to: [email.to],
+        to: [email.to].flat(),
+        ...(email.cc?.length ? { cc: email.cc } : {}),
+        ...(email.bcc?.length ? { bcc: email.bcc } : {}),
+        ...(email.attachments?.length ? { attachments: email.attachments } : {}),
         subject: email.subject,
         text: email.text,
         ...(email.html ? { html: email.html } : {}),
         ...(email.replyTo ? { reply_to: email.replyTo } : {}),
         ...(email.headers ? { headers: email.headers } : {}),
       }),
-      signal: AbortSignal.timeout(8000),
+      signal: AbortSignal.timeout(email.attachments?.length ? 45000 : 8000),
     })
     if (res.ok) return { ok: true, id: ((await res.json().catch(() => null)) as { id?: string } | null)?.id }
     if (res.status === 409) {
@@ -35,6 +41,7 @@ export async function sendEmail(apiKey: string, email: Email, fetchImpl: typeof 
       if (name === 'invalid_idempotent_request') return { ok: true }
       return { ok: false, error: `resend 409 ${typeof name === 'string' ? name : 'unknown'}`, definite: false }
     }
+    if (res.status === 429) return { ok: false, error: `resend 429 ${((await res.json().catch(() => null)) as { name?: string } | null)?.name ?? ''}`.trim(), definite: true }
     return { ok: false, error: `resend ${res.status}`, definite: res.status >= 400 && res.status < 500 }
   } catch (err) {
     return { ok: false, error: err instanceof Error ? err.name : 'send failed', definite: false }

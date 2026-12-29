@@ -29,7 +29,8 @@
     "stopped": "Team email is stopped right now. Your draft is safe.",
     "wrong_code": "That code did not work. Check it, or ask for a new one.",
     "expired": "This is too old to use. Ask for a new one.",
-    "unavailable": "We could not reach the server. Nothing was lost. Try again."
+    "unavailable": "We could not reach the server. Nothing was lost. Try again.",
+    "has_tasks": "They still have open tasks here. Give those to someone else first."
   },
   "missing": {
     "title": "There is nothing here",
@@ -272,7 +273,9 @@
     "sendQuestion": "Send the question",
     "back": "Go back",
     "already": "{count, plural, one {One person} other {# people}} approved in the last two weeks, {hours} hours.",
-    "download": "Download approved hours"
+    "download": "Download approved hours",
+    "leave": "Some hours are not saved yet. Leave anyway?",
+    "tooMany": "A day has 24 hours at most. Check the number you typed."
   },
   "people": {
     "note": "Pick a group to see who is in it",
@@ -497,7 +500,8 @@
     "mailStopped": "Team email was stopped",
     "mailStarted": "Team email was started again",
     "setting": "A setting changed",
-    "other": "Something changed: {what}"
+    "other": "Something changed: {what}",
+    "mailGiven": "Mail with no owner was given to an inbox"
   },
   "email": {
     "choices": "Choose which emails you get",
@@ -662,5 +666,86 @@
       "invites": "{count, plural, one {invite not accepted yet} other {invites not accepted yet}}",
       "why": "You get this only on days when something waits for you."
     }
+  },
+  "inbox": {
+    "mine": "Mine",
+    "shared": "{name}, shared",
+    "new": "New",
+    "view": {
+      "sent": "Sent",
+      "drafts": "Drafts",
+      "archive": "Archive",
+      "spam": "Spam",
+      "unclaimed": "Unclaimed"
+    },
+    "about": {
+      "sent": "What you and your team sent from your inboxes",
+      "drafts": "Only you can see these",
+      "archive": "Put away, never lost",
+      "spam": "New mail from blocked senders lands here",
+      "unclaimed": "Mail sent to an address nobody has"
+    },
+    "write": "Write an email",
+    "search": "Search your mail",
+    "found": "Mail with “{find}”",
+    "nothingFound": "Nothing found. Try a name or one word from the email.",
+    "nothing": "Nothing here right now.",
+    "noSubject": "No subject",
+    "noOne": "Nobody yet",
+    "hasFile": "has a file",
+    "hiddenCopy": "Sent to you as a hidden copy",
+    "to": "to {list}",
+    "empty": "This email has no words in it.",
+    "hidden": "Pictures and design are hidden",
+    "shown": "You see the email as it was designed",
+    "show": "Show them",
+    "plain": "Back to plain words",
+    "loading": "Loading...",
+    "pretends": "This uses the name of someone at Awesoon, but it came from {address}. Ask them another way before you act on it.",
+    "unsure": "We could not confirm that {address} really sent this. Be careful with links and files.",
+    "state": {
+      "queued": "on its way",
+      "sending": "on its way",
+      "sent": "sent",
+      "delivered": "delivered",
+      "bounced": "it did not arrive",
+      "complained": "delivered, marked as spam",
+      "failed": "it was not sent",
+      "unknown": "we do not know if it arrived",
+      "cancelled": "not sent, stopped"
+    },
+    "typing": "{name} is answering this now.",
+    "pausedNote": "This inbox is paused. New mail is kept, and nothing can be sent.",
+    "reply": "Reply",
+    "replyAll": "Reply to everyone",
+    "moreFields": "Copy someone, change the subject",
+    "makeTask": "Make it a task",
+    "archive": "Archive",
+    "moveBack": "Back to the inbox",
+    "isSpam": "It is spam",
+    "notSpam": "Not spam",
+    "block": "Block the sender",
+    "blockSure": "This email and new ones from them go to spam.",
+    "theEmail": "The email",
+    "whichProject": "Which project is it for?",
+    "nobodyHas": "Nobody has {address}. Give this email to the right inbox.",
+    "give": "Who should get it?",
+    "giveNote": "Once you give it away, only they can read it.",
+    "from": "From",
+    "toLabel": "To",
+    "ccLabel": "Copy to",
+    "subject": "Subject",
+    "message": "Your message",
+    "adding": "Adding {name}...",
+    "removeFile": "Take {name} off",
+    "badAddress": "Check the address: {address}",
+    "needAddress": "Add an email address first.",
+    "tooBig": "Files can be up to 20 MB in one email.",
+    "sending": "Sending...",
+    "send": "Send",
+    "attach": "Add a file",
+    "discard": "Throw away",
+    "saving": "Saving...",
+    "saved": "Draft saved"
   }
 }

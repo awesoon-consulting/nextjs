@@ -5,12 +5,12 @@ import { teamCopy } from '@/src/lib/team/copy'
 import { addDays, hoursOf, longDay } from '@/src/lib/team/format'
 import { read } from '@/src/lib/team/session'
 
-type Sheet = { id: string; version: number; name: string; week: string; lines: { date: string; minutes: number; work: string }[] | null }
+type Sheet = { id: string; version: number; gone: boolean; name: string; week: string; lines: { date: string; minutes: number; work: string }[] | null }
 
 export default async function Approve() {
   const { me, data } = await read('time.decide', async (t) => ({
     sheets: await t<Sheet[]>`
-      select s.id, s.version, p.full_name as name, to_char(s.week_start, 'YYYY-MM-DD') as week,
+      select s.id, s.version, p.status = 'removed' as gone, p.full_name as name, to_char(s.week_start, 'YYYY-MM-DD') as week,
         (select jsonb_agg(jsonb_build_object('date', to_char(e.work_date, 'YYYY-MM-DD'), 'minutes', e.minutes, 'work', coalesce(k.title, r.name)) order by e.work_date)
           from team.time_entry e join team.project r on r.id = e.project_id left join team.task k on k.id = e.task_id where e.timesheet_id = s.id) as lines
       from team.timesheet s join team.person p on p.id = s.person_id where s.status = 'submitted' order by s.week_start, p.full_name`,
@@ -37,7 +37,7 @@ export default async function Approve() {
                 <Heading>{s.name}</Heading>
                 <Note>{t('time.weekOf', { day: longDay(me.language, s.week) })}. {new Intl.ListFormat(me.language).format([...new Set(lines.map((l) => l.work))])}</Note>
               </div>
-              <Decide sheet={s.id} version={s.version} />
+              <Decide sheet={s.id} version={s.version} canAsk={!s.gone} />
             </Card>
           )
         })}

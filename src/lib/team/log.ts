@@ -34,6 +34,8 @@ export function logLine(t: TeamCopy, r: LogRow): string {
       return t('log.inviteSent', { person })
     case 'invite.update':
       return to('accepted_at') ? t('log.joined', { person }) : to('cancelled_at') ? t('log.inviteCancelled', { person }) : t('log.inviteAgain', { person })
+    case 'delivery.claim':
+      return t('log.mailGiven')
     case 'mailbox.insert':
       return t('log.inboxMade', { address: r.address ?? '' })
     case 'mailbox.update':

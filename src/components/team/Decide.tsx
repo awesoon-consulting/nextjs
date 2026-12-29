@@ -6,7 +6,7 @@ import { decideWeek } from '@/src/lib/team/work-actions'
 import { Button, Row } from './ui'
 import { useOp } from './useOp'
 
-export default function Decide({ sheet, version }: { sheet: string; version: number }) {
+export default function Decide({ sheet, version, canAsk }: { sheet: string; version: number; canAsk: boolean }) {
   const t = useTranslations('time')
   const { run, busy, error } = useOp()
   const [asking, setAsking] = useState(false)
@@ -18,9 +18,9 @@ export default function Decide({ sheet, version }: { sheet: string; version: num
       )}
       <Row>
         {!asking && <Button disabled={busy} onClick={() => run(() => decideWeek({ sheet, version, approve: true }))}>{t('approve')}</Button>}
-        <Button look={asking ? 'primary' : 'quiet'} disabled={busy || (asking && !question.trim())} onClick={() => (asking ? run(() => decideWeek({ sheet, version, approve: false, question }), () => setAsking(false)) : setAsking(true))}>
+        {canAsk && <Button look={asking ? 'primary' : 'quiet'} disabled={busy || (asking && !question.trim())} onClick={() => (asking ? run(() => decideWeek({ sheet, version, approve: false, question }), () => setAsking(false)) : setAsking(true))}>
           {asking ? t('sendQuestion') : t('ask')}
-        </Button>
+        </Button>}
         {asking && <Button look="quiet" onClick={() => setAsking(false)}>{t('back')}</Button>}
       </Row>
       {error && <p role="alert" className="text-[#F87171]">{error}</p>}

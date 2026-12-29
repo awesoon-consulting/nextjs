@@ -12,6 +12,8 @@ type Name =
   | 'TEAM_WORKER_DATABASE_URL'
   | 'TEAM_TOKEN_SECRET'
   | 'RESEND_API_KEY'
+  | 'RESEND_TEAM_KEY'
+  | 'RESEND_WEBHOOK_SECRET'
 
 export function need(name: Name) {
   const value = process.env[name]
@@ -19,4 +21,6 @@ export function need(name: Name) {
   return value
 }
 
+/** TEAM_MAIL is off, capture (save everything that arrives, show nothing) or on. */
 export const inboxesOn = () => process.env.TEAM_MAIL === 'on'
+export const mailRuns = () => inboxesOn() || process.env.TEAM_MAIL === 'capture'

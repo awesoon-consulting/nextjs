@@ -17,6 +17,7 @@ export type Member = {
   timeZone: string
   address: string | null
   inbox: 'none' | 'active' | 'paused'
+  mail: boolean
   claims: Claims
 }
 export type SessionState = 'ready' | 'paused' | 'second_step' | 'no_access'
@@ -43,7 +44,8 @@ export async function loadMember(): Promise<{ state: SessionState; member: Membe
     if (state !== 'ready') return { state, member: null, claims }
     await t`select team.touch_session()`
     const [p] = await t`
-      select p.id, p.full_name, p.job_title, p.role, p.language, p.time_zone, b.address, b.status
+      select p.id, p.full_name, p.job_title, p.role, p.language, p.time_zone, b.address, b.status,
+        exists (select 1 from team.mailbox_access a where a.person_id = p.id) as mail
       from team.person p left join team.mailbox b on b.holder_id = p.id
       where p.user_id = ${claims.sub}::uuid`
     const member: Member = {
@@ -56,6 +58,8 @@ export async function loadMember(): Promise<{ state: SessionState; member: Membe
       timeZone: p.time_zone,
       address: p.address,
       inbox: !p.address ? 'none' : p.status === 'paused' ? 'paused' : 'active',
+      // Owners always, because mail to an address nobody has waits for them.
+      mail: p.mail || p.role === 'owner',
       claims,
     }
     return { state, member, claims }

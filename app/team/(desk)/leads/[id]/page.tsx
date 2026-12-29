@@ -6,7 +6,9 @@ import { Back, Card, Heading, Hero, Note, Row, Title } from '@/src/components/te
 import { BUDGETS, TIMELINES } from '@/src/lib/leads/options'
 import { canMove, type LeadStatus } from '@/src/lib/leads/store'
 import { teamCopy } from '@/src/lib/team/copy'
+import { inboxesOn } from '@/src/lib/team/env'
 import { moment } from '@/src/lib/team/format'
+import { loadBoxes } from '@/src/lib/team/mail-read'
 import { read } from '@/src/lib/team/session'
 import { giveBackLead, setLeadStatus } from '@/src/lib/team/work-actions'
 
@@ -16,14 +18,15 @@ type Row_ = { id: number; created_at: Date; name: string; company: string; email
 export default async function Lead({ params }: PageProps<'/team/leads/[id]'>) {
   const id = Number((await params).id)
   if (!Number.isInteger(id) || id < 1 || id > 2147483647) notFound()
-  const { me, data } = await read('lead.read', async (t) => {
+  const { me, data } = await read('lead.read', async (t, m) => {
     const [lead] = await t<Row_[]>`select id, created_at, name, company, email, phone, company_size, timeline, budget, message, status, assignee_id from team.visible_leads() where id = ${id}`
     if (!lead) notFound()
     const people = await t<{ id: string; name: string; owner: boolean }[]>`select id, name, role = 'owner' as owner from team.directory() where status = 'active' and role in ('owner', 'staff') order by name`
-    return { lead, people }
+    const canMail = inboxesOn() && (await loadBoxes(t, m)).some((b) => b.can_send && b.status === 'active')
+    return { lead, people, canMail }
   })
   const t = teamCopy(me.language)
-  const { lead, people } = data
+  const { lead, people, canMail } = data
   const budget = BUDGETS.find((b) => b.value === lead.budget && b.value !== 'prefer-not-to-say')
   const timeline = TIMELINES.find((x) => x.value === lead.timeline)
   const facts = [
@@ -45,7 +48,7 @@ export default async function Lead({ params }: PageProps<'/team/leads/[id]'>) {
         {facts.length > 0 && <Note>{facts.join('. ')}.</Note>}
         <Note>{t('leads.cameIn', { name: lead.name, when: moment(me.language, lead.created_at, me.timeZone) })}</Note>
         <Row>
-          <a href={`mailto:${encodeURIComponent(lead.email)}`} className="inline-flex min-h-[52px] items-center rounded-full bg-[#FAFAFA] px-6 font-semibold text-[#0A0A0A]">{t('leads.write')}</a>
+          <a href={canMail ? `/team/inbox/new?to=${encodeURIComponent(lead.email)}` : `mailto:${encodeURIComponent(lead.email)}`} className="inline-flex min-h-[52px] items-center rounded-full bg-[#FAFAFA] px-6 font-semibold text-[#0A0A0A]">{t('leads.write')}</a>
           {lead.phone && <a href={`tel:${lead.phone.replace(/[^\d+]/g, '')}`} className="inline-flex min-h-[52px] items-center rounded-full border border-white/20 px-6 font-semibold">{t('leads.call', { phone: lead.phone })}</a>}
           {!owner && <Do action={giveBackLead} input={{ lead: id }} look="quiet" sure={t('leads.giveBackSure')} next="/team/leads">{t('leads.giveBack')}</Do>}
         </Row>
