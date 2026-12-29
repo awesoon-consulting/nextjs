@@ -120,7 +120,7 @@
     "note": "Cada bloque es una tarea. Los iluminados están hechos.",
     "new": "Proyecto nuevo",
     "none": "Aún no hay proyectos.",
-    "done": "{total, plural, =0 {Aún no hay tareas} other {{done} de {total} tareas hechas}}",
+    "done": "{total, plural, =0 {Aún no hay tareas} one {{done} de 1 tarea hecha} other {{done} de {total} tareas hechas}}",
     "next": "Sigue: {title}",
     "finished": "Terminado",
     "paused": "En espera",
@@ -330,7 +330,7 @@
     "roleNote": "El cambio es inmediato.",
     "saveRole": "Cambiar el nivel",
     "become": {
-      "owner": "Verá todo, podrá invitar y aprobar horas. Agregará su teléfono como segundo paso la próxima vez que entre.",
+      "owner": "Verá todo, podrá invitar y aprobar horas. Agregará su teléfono como segundo paso en su próxima visita.",
       "staff": "Verá sus proyectos, sus contactos y el equipo.",
       "subcontractor": "Solo verá sus tareas. Sus contactos y correos compartidos pasan a un propietario."
     }
@@ -464,12 +464,13 @@
   "log": {
     "system": "Awesoon",
     "someone": "Alguien",
-    "invited": "{person}: agregado como {role}",
+    "invited": "Nueva persona: {person}, {role}",
     "left": "{person} dejó el equipo",
     "paused": "Se pausó el acceso de {person}",
     "active": "{person} tiene acceso",
     "role": "Nuevo nivel de {person}: {role}",
     "login": "Cambió la entrada de {person}",
+    "details": "Cambiaron los datos de {person}",
     "inviteSent": "Se envió una invitación a {person}",
     "inviteAgain": "Se envió otra vez la invitación a {person}",
     "inviteCancelled": "Se canceló la invitación a {person}",
@@ -568,13 +569,13 @@
       "subcontractor": {
         "subject": "Cambió tu nivel en Awesoon",
         "title": "Ahora eres subcontratista, {first}",
-        "body": "Ves las tareas que son tuyas. Tu correo, tareas y horas quedan igual."
+        "body": "Ves las tareas que son tuyas. Tus tareas y horas quedan igual."
       }
     },
     "ended": {
       "subject": "Tu acceso a Awesoon terminó",
       "title": "Gracias por tu trabajo, {first}",
-      "body": "Tu entrada terminó hoy. Tu correo y tus tareas pasaron a un compañero. Las horas que anotaste se guardan y se van a pagar.",
+      "body": "Tu acceso terminó hoy y tu trabajo abierto pasó a un compañero. Las horas que anotaste se guardan y se van a pagar.",
       "why": "Este es el último correo del panel de Awesoon."
     },
     "ownerAdded": {

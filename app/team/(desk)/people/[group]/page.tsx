@@ -18,7 +18,7 @@ export default async function Group({ params }: PageProps<'/team/people/[group]'
   })
   const t = teamCopy(me.language)
   const state = (p: (typeof data)[number]) =>
-    p.status === 'invited' ? { text: t('people.notJoined'), color: '#E3A84A' } : p.status === 'paused' ? { text: t('people.paused'), color: '#E3A84A' } : p.inbox === 'paused' ? { text: t('people.inboxPaused'), color: '#E3A84A' } : p.address ? { text: t('people.inboxOn'), color: '#4ADE80' } : { text: t('people.active'), color: '#4ADE80' }
+    p.status === 'invited' ? { text: t('people.notJoined'), color: '#E3A84A' } : p.status === 'paused' ? { text: t('people.paused'), color: '#E3A84A' } : inboxesOn() && p.inbox === 'paused' ? { text: t('people.inboxPaused'), color: '#E3A84A' } : inboxesOn() && p.address ? { text: t('people.inboxOn'), color: '#4ADE80' } : { text: t('people.active'), color: '#4ADE80' }
   return (
     <>
       <Back href="/team/people">{t('nav.people')}</Back>

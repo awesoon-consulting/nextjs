@@ -120,7 +120,7 @@
     "note": "Chaque bloc est une tâche. Les blocs éclairés sont terminés.",
     "new": "Nouveau projet",
     "none": "Aucun projet pour l’instant.",
-    "done": "{total, plural, =0 {Aucune tâche} other {{done} tâches sur {total} terminées}}",
+    "done": "{total, plural, =0 {Aucune tâche} one {{done} tâche sur 1 terminée} other {{done} sur {total} tâches terminées}}",
     "next": "Ensuite : {title}",
     "finished": "Terminé",
     "paused": "En attente",
@@ -324,13 +324,13 @@
     "backIn": "{name} est de retour?",
     "backInNote": "La connexion est possible tout de suite.",
     "pause": "Mettre l’accès en pause",
-    "pauseSure": "{name} est déconnecté partout tout de suite.",
+    "pauseSure": "La session de {name} se termine partout tout de suite.",
     "unpause": "Réactiver l’accès",
     "leaving": "{name} s’en va",
     "roleNote": "Le changement est immédiat.",
     "saveRole": "Changer le niveau",
     "become": {
-      "owner": "Cette personne verra tout, pourra inviter et approuver les heures. Elle ajoutera son téléphone comme deuxième étape à sa prochaine connexion.",
+      "owner": "Cette personne verra tout, pourra inviter et approuver les heures. Elle ajoutera son téléphone comme deuxième étape à sa prochaine visite.",
       "staff": "Cette personne verra ses projets, ses demandes et l’équipe.",
       "subcontractor": "Cette personne verra seulement ses tâches. Ses demandes et boîtes partagées passent à un propriétaire."
     }
@@ -367,7 +367,7 @@
     "makeAndSend": "Créer et envoyer l’invitation",
     "send": "Envoyer l’invitation",
     "already": "Ce courriel ou cette adresse est déjà utilisé. Si la personne a déjà été invitée, ouvrez sa page et renvoyez l’invitation.",
-    "done": "{first} est invité",
+    "done": "Invitation envoyée à {first}",
     "doneInbox": "{address} est réservée pour {first}. Elle s’ouvre à son arrivée.",
     "donePlain": "{first} pourra se connecter dès que l’invitation est acceptée.",
     "chooseWork": "Choisir son travail",
@@ -378,7 +378,7 @@
     "mail": "Qui reçoit la boîte de courriel?",
     "mailNote": "Cette personne voit les anciens courriels, reçoit les nouveaux et répond en son propre nom.",
     "work": "Qui reçoit {tasks, plural, =0 {{leads, plural, one {la demande} other {les # demandes}}} one {la tâche ouverte{leads, plural, =0 {} one { et une demande} other { et # demandes}}} other {les # tâches ouvertes{leads, plural, =0 {} one { et une demande} other { et # demandes}}}}?",
-    "note": "{name} est déconnecté partout dès que vous confirmez. Les courriels, fichiers et heures sont conservés. C’est définitif.",
+    "note": "L’accès de {name} prend fin partout dès que vous confirmez. Les courriels, fichiers et heures sont conservés. C’est définitif.",
     "confirm": "Transférer et mettre fin à l’accès",
     "done": "{name} n’a plus accès",
     "gotInbox": "{name} a la boîte de courriel.",
@@ -464,12 +464,13 @@
   "log": {
     "system": "Awesoon",
     "someone": "Quelqu’un",
-    "invited": "{person} : ajout comme {role}",
+    "invited": "Nouvelle personne : {person}, {role}",
     "left": "{person} a quitté l’équipe",
     "paused": "L’accès de {person} a été mis en pause",
     "active": "{person} a accès",
     "role": "Nouveau niveau de {person} : {role}",
     "login": "La connexion de {person} a changé",
+    "details": "Les informations de {person} ont changé",
     "inviteSent": "Une invitation a été envoyée à {person}",
     "inviteAgain": "L’invitation de {person} a été renvoyée",
     "inviteCancelled": "L’invitation de {person} a été annulée",
@@ -568,13 +569,13 @@
       "subcontractor": {
         "subject": "Votre niveau chez Awesoon a changé",
         "title": "Vous êtes maintenant sous-traitant, {first}",
-        "body": "Vous voyez les tâches qui sont à vous. Votre boîte, vos tâches et vos heures ne changent pas."
+        "body": "Vous voyez les tâches qui sont à vous. Vos tâches et vos heures ne changent pas."
       }
     },
     "ended": {
       "subject": "Votre accès à Awesoon a pris fin",
       "title": "Merci pour votre travail, {first}",
-      "body": "Votre connexion a pris fin aujourd’hui. Votre boîte et vos tâches sont passées à un collègue. Les heures entrées sont conservées et seront réglées.",
+      "body": "Votre accès a pris fin aujourd’hui et votre travail ouvert est passé à un collègue. Les heures entrées sont conservées et seront réglées.",
       "why": "Ceci est le dernier courriel du tableau de bord Awesoon."
     },
     "ownerAdded": {

@@ -29,7 +29,7 @@ export function logLine(t: TeamCopy, r: LogRow): string {
       if (status === 'paused') return t('log.paused', { person })
       if (status === 'active') return t('log.active', { person })
       if (role) return t('log.role', { person, role: t(`role.${role}`) })
-      return t('log.login', { person })
+      return t('user_id' in r.detail ? 'log.login' : 'log.details', { person })
     case 'invite.insert':
       return t('log.inviteSent', { person })
     case 'invite.update':

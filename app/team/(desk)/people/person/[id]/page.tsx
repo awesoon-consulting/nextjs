@@ -60,7 +60,7 @@ export default async function Person({ params }: PageProps<'/team/people/person/
         <Face name={person.name} owner={person.role === 'owner'} size={160} />
         <div className="flex min-w-0 flex-col gap-3.5">
           <Title>{person.name}</Title>
-          {inboxesOn() && person.address && <p className="break-all font-heading text-[clamp(20px,2.4vw,28px)] font-semibold">{person.address.split('@')[0]}<span className="text-[#7D9CCB]">@awesoontechnologies.com</span></p>}
+          {inboxesOn() && person.address && <p className="break-all font-heading text-[clamp(17px,2.4vw,28px)] font-semibold">{person.address.split('@')[0]}<span className="text-[#7D9CCB]">@awesoontechnologies.com</span></p>}
           <p className="text-[#A3A3A3]">{t('people.personal', { email: person.email })}</p>
           {off && <Note tone="warn">{t('people.pausedNote', { name: first })}</Note>}
         </div>

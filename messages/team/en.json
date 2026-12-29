@@ -120,7 +120,7 @@
     "note": "Every block is a task. Lit blocks are done.",
     "new": "New project",
     "none": "No projects yet.",
-    "done": "{total, plural, =0 {No tasks yet} other {{done} of {total} tasks done}}",
+    "done": "{total, plural, =0 {No tasks yet} one {{done} of 1 task done} other {{done} of {total} tasks done}}",
     "next": "Next: {title}",
     "finished": "Finished",
     "paused": "On hold",
@@ -470,6 +470,7 @@
     "active": "{person} has access",
     "role": "{person} is now {role}",
     "login": "The sign-in of {person} changed",
+    "details": "The details of {person} changed",
     "inviteSent": "An invite was sent to {person}",
     "inviteAgain": "The invite to {person} was sent again",
     "inviteCancelled": "The invite to {person} was cancelled",
@@ -568,13 +569,13 @@
       "subcontractor": {
         "subject": "Your level at Awesoon changed",
         "title": "You are now a subcontractor, {first}",
-        "body": "You see the tasks that are yours. Your own inbox, tasks and hours stay as they are."
+        "body": "You see the tasks that are yours. Your tasks and hours stay as they are."
       }
     },
     "ended": {
       "subject": "Your Awesoon access has ended",
       "title": "Thank you for your work, {first}",
-      "body": "Your sign-in stopped today. Your inbox and tasks went to a teammate. Hours you entered are kept and will be settled.",
+      "body": "Your sign-in stopped today and your open work went to a teammate. Hours you entered are kept and will be settled.",
       "why": "This is the last email you will get from the Awesoon dashboard."
     },
     "ownerAdded": {

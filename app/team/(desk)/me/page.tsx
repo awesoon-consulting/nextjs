@@ -19,7 +19,7 @@ export default async function Me() {
         <Face name={me.name} owner={owner} size={160} />
         <div className="flex min-w-0 flex-col gap-3.5">
           <Title>{me.name}</Title>
-          {inboxesOn() && me.address && <p className="break-all font-heading text-[clamp(20px,2.4vw,28px)] font-semibold">{me.address.split('@')[0]}<span className="text-[#7D9CCB]">@awesoontechnologies.com</span></p>}
+          {inboxesOn() && me.address && <p className="break-all font-heading text-[clamp(17px,2.4vw,28px)] font-semibold">{me.address.split('@')[0]}<span className="text-[#7D9CCB]">@awesoontechnologies.com</span></p>}
           <p className="text-[#A3A3A3]">{t('me.signsIn', { email: data.email })}</p>
         </div>
       </div>
