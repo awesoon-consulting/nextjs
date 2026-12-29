@@ -27,10 +27,15 @@ language sql stable security definer set search_path = '' as $$
     select 1 from team.mailbox_access a join team.mailbox b on b.id = a.mailbox_id
     where a.mailbox_id = p_mailbox and a.person_id = team_private.me() and a.can_send and b.status = 'active')
 $$;
+-- Unclaimed means nobody here has it. Once one person does, a second address on the same email shows owners nothing.
+create function team_private.nobody_has(p_message uuid) returns boolean
+language sql stable security definer set search_path = '' as $$
+  select not exists (select 1 from team_mail.delivery where message_id = p_message and mailbox_id is not null)
+$$;
 create function team_private.can_see_message(p_message uuid) returns boolean
 language sql stable security definer set search_path = '' as $$
   select exists (select 1 from team_mail.delivery d where d.message_id = p_message
-    and case when d.mailbox_id is null then d.address <> 'not named' and team_private.my_role() = 'owner' else team_private.can_read_mail(d.mailbox_id) end)
+    and case when d.mailbox_id is null then d.address <> 'not named' and team_private.my_role() = 'owner' and team_private.nobody_has(p_message) else team_private.can_read_mail(d.mailbox_id) end)
 $$;
 
 do $$ declare t text; begin
@@ -122,7 +127,7 @@ create policy r on team.mailbox_access for select to team_app
 create policy r on team_mail.message for select to team_app using (team_private.can_see_message(id));
 create policy r on team_mail.thread for select to team_app using (team_private.can_read_mail(mailbox_id));
 create policy r on team_mail.delivery for select to team_app
-  using (case when mailbox_id is null then (select team_private.my_role()) = 'owner' else team_private.can_read_mail(mailbox_id) end);
+  using (case when mailbox_id is null then (select team_private.my_role()) = 'owner' and team_private.nobody_has(message_id) else team_private.can_read_mail(mailbox_id) end);
 create policy r on team_mail.outbox for select to team_app using (team_private.can_read_mail(mailbox_id));
 create policy r on team_mail.attachment for select to team_app
   using ((status = 'ready' and team_private.can_see_message(message_id))

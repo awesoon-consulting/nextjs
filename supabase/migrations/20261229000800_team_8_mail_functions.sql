@@ -83,7 +83,7 @@ language plpgsql security definer set search_path = '' as $$
 declare v_me uuid := team_private.as_owner(); d team_mail.delivery; v_thread uuid;
 begin
   select * into d from team_mail.delivery where id = p_delivery for update;
-  if not found or d.mailbox_id is not null then raise exception 'already given to someone' using errcode = 'TM409'; end if;
+  if not found or d.mailbox_id is not null or not team_private.nobody_has(d.message_id) then raise exception 'already given to someone' using errcode = 'TM409'; end if;
   -- A hidden copy may belong to someone who works here. An owner can pass it on to one person, but not take it, nor put it where they could add themselves later.
   if d.address = 'not named' and not exists (select 1 from team.mailbox where id = p_mailbox and kind = 'personal' and holder_id <> v_me) then perform team_private.refuse('give it to someone else'); end if;
   if not exists (select 1 from team.mailbox b join team.mailbox_access a on a.mailbox_id = b.id where b.id = p_mailbox and b.status <> 'archived') then raise exception 'no such inbox' using errcode = 'P0002'; end if;
@@ -97,7 +97,7 @@ language sql stable security definer set search_path = '' as $$
   select d.id, coalesce(m.from_name, m.from_address), case when h.hidden then '' else m.subject end, d.created_at, d.address,
     not h.hidden and exists (select 1 from team_mail.attachment a where a.message_id = m.id), h.hidden
   from team_mail.delivery d join team_mail.message m on m.id = d.message_id cross join lateral (select d.address = 'not named' as hidden) h
-  where d.mailbox_id is null and team_private.my_role() = 'owner' order by d.created_at desc
+  where d.mailbox_id is null and team_private.nobody_has(d.message_id) and team_private.my_role() = 'owner' order by d.created_at desc
 $$;
 create function team.who_is_replying(p_thread uuid) returns table (first_name text)
 language sql stable security definer set search_path = '' as $$
@@ -112,6 +112,6 @@ language sql stable security definer set search_path = '' as $$
   select team_private.sent_since(team_private.today(), null), c.daily_limit, c.mail_paused,
     (select max(done_at) from team_mail.event where kind = 'email.received'),
     (select count(*)::int from team_mail.event where state <> 'done' and created_at < now() - interval '24 hours'),
-    (select count(*)::int from team_mail.delivery where mailbox_id is null)
+    (select count(*)::int from team_mail.delivery d where d.mailbox_id is null and team_private.nobody_has(d.message_id))
   from team.setting c where team_private.my_role() = 'owner'
 $$;

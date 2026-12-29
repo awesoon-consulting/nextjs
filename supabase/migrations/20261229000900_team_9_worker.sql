@@ -108,7 +108,7 @@ $$;
 -- Original, message, files and every delivery land together, or none do.
 create function team_private.save_received(p_event uuid, p_key text, p_sha256 text, p_bytes bigint, p jsonb, p_files jsonb) returns uuid
 language plpgsql security definer set search_path = '' as $$
-declare v_event team_mail.event; v_original uuid; v uuid; v_box uuid; v_thread uuid; a text; v_refs text[]; v_any boolean := false; v_spam boolean; v_to text[]; v_known boolean;
+declare v_event team_mail.event; v_original uuid; v uuid; v_box uuid; v_thread uuid; a text; v_refs text[]; v_any boolean := false; v_spam boolean; v_to text[];
 begin
   perform pg_advisory_xact_lock_shared(hashtext('team.people'));   -- an inbox made at this moment is either seen here, or takes this mail in
   select * into v_event from team_mail.event where id = p_event for update;
@@ -124,14 +124,11 @@ begin
     select x.id, v, x.name, x.mime, x.bytes, x.sha256, coalesce(x.inline, false), 'ready' from jsonb_to_recordset(p_files) x(id uuid, name text, mime text, bytes bigint, sha256 text, inline boolean);
   -- maya+news@ is Maya.
   v_to := array(select distinct regexp_replace(lower(btrim(x)), '\+[^@]*@', '@') from jsonb_array_elements_text(coalesce(p -> 'recipients', '[]')) x where lower(btrim(x)) like '%@awesoontechnologies.com');
-  -- When someone here got it, a wrong address beside theirs does not also show it to the owners.
-  v_known := exists (select 1 from team.mailbox b join team.mailbox_access x on x.mailbox_id = b.id where b.address = any (v_to) and b.status <> 'archived');
   foreach a in array v_to loop
     v_any := true; v_thread := null;
     -- An inbox with no reader, such as one from a cancelled invite, counts as nobody's.
     select b.id into v_box from team.mailbox b where b.address = a and b.status <> 'archived'
       and exists (select 1 from team.mailbox_access x where x.mailbox_id = b.id);
-    continue when v_box is null and v_known;
     if v_box is not null then
       select d.thread_id into v_thread from team_mail.delivery d join team_mail.message m on m.id = d.message_id
         where d.mailbox_id = v_box and m.rfc_message_id = any (v_refs || (p ->> 'in_reply_to')) order by m.created_at desc limit 1;
@@ -357,7 +354,7 @@ begin
     if extract(hour from r.t) between 8 and 11 then
       perform team_private.add_notice(r.id, 'task_due', 'W', 'due:' || k.id || ':' || r.id || ':' || k.due_on, now(), k.id::text)
         from team.task k where k.assignee_id = r.id and k.status not in ('done', 'cancelled') and k.due_on > r.t::date and k.due_on <= team_private.next_workday(r.t::date);
-      if r.role = 'owner' and (exists (select 1 from team.timesheet where status = 'submitted') or (p_mail and exists (select 1 from team_mail.delivery where mailbox_id is null and folder = 'inbox'))
+      if r.role = 'owner' and (exists (select 1 from team.timesheet where status = 'submitted') or (p_mail and exists (select 1 from team_mail.delivery d where d.mailbox_id is null and d.folder = 'inbox' and team_private.nobody_has(d.message_id)))
           or exists (select 1 from team.invite where accepted_at is null and cancelled_at is null)) then
         perform team_private.add_notice(r.id, 'owner_morning', 'O', 'morning:' || r.id || ':' || r.t::date, now(), case when not p_mail then 'no_mail' end);
       end if;
@@ -471,7 +468,7 @@ begin
     if f ->> 'count' = '0' then return null; end if;
   when n.kind = 'owner_morning' then
     f := f || jsonb_build_object('minutes', (select coalesce(sum(e.minutes), 0) from team.time_entry e join team.timesheet s on s.id = e.timesheet_id where s.status = 'submitted'),
-      'unclaimed', (select count(*) from team_mail.delivery where mailbox_id is null and folder = 'inbox' and not 'no_mail' = any (n.items)),
+      'unclaimed', (select count(*) from team_mail.delivery d where d.mailbox_id is null and d.folder = 'inbox' and team_private.nobody_has(d.message_id) and not 'no_mail' = any (n.items)),
       'invites', (select count(*) from team.invite where accepted_at is null and cancelled_at is null));
     if f ->> 'minutes' = '0' and f ->> 'unclaimed' = '0' and f ->> 'invites' = '0' then return null; end if;
   when n.kind = 'sending_paused' then
@@ -485,7 +482,7 @@ end $$;
 revoke execute on all functions in schema team, team_mail, team_private from public, anon, authenticated, service_role;
 grant execute on all functions in schema team to team_app;
 grant execute on function team_private.claim(text), team_private.me(), team_private.my_role(), team_private.is_member(uuid), team_private.can_see_task(uuid),
-  team_private.can_use(uuid, uuid), team_private.can_read_mail(uuid), team_private.can_send_mail(uuid), team_private.can_see_message(uuid) to team_app;
+  team_private.can_use(uuid, uuid), team_private.can_read_mail(uuid), team_private.can_send_mail(uuid), team_private.can_see_message(uuid), team_private.nobody_has(uuid) to team_app;
 grant execute on function team_private.hit(text, integer, integer), team_private.start_code(text, uuid), team_private.invite_email(bytea), team_private.invite_card(bytea), team_private.notice_facts(uuid),
   team_private.start_session(uuid, uuid, bytea), team_private.accept_invite(bytea, uuid, uuid, bytea), team_private.finish_upload(uuid, boolean, text),
   team_private.add_event(text, text, text, jsonb), team_private.next_event(), team_private.fail_event(uuid, text),
