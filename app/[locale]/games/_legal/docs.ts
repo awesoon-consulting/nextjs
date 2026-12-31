@@ -18,7 +18,7 @@ export type LegalDoc = {
 
 export const privacyPolicy: LegalDoc = {
   title: 'Privacy policy, Awesoon games and the Multiverse ID',
-  updated: 'Version 5.2. Effective 29 December 2026. It adds Unity Ads and the 13 and over audience of five games, and replaces version 5.1. Version 1 stays posted.',
+  updated: 'Version 5.3. Effective 31 December 2026. It adds Putt Run and replaces version 5.2. Version 1 stays posted.',
   lead: 'This policy explains what Awesoon collects, saves, shares and sells when you play our games, use a Multiverse ID or use our games pages, why we do it, how long we keep it, and the choices and rights you have.',
   short: [
     'What leaves your phone depends on the game version and the features you use. The table below shows each version. Some versions send nothing at all.',
@@ -77,6 +77,11 @@ export const privacyPolicy: LegalDoc = {
             'Your progress, scores, settings and age group. Reminders, if you turn them on, are set on the phone.',
           ],
           [
+            'Putt Run 1.0.0 (iPhone, Android)',
+            'Ads through Unity Ads, only for players who say they are 13 or over; no sign-in, no crash reports, no play stats and no Awesoon server. Players under 13 get no ads, and no ad, consent or tracking software starts for them.',
+            'Your progress, scores, settings and your age group (under 13, 13 to 17, or 18 and over). Putt Run asks for your birth month and year once and keeps only the age group, never the date, and never sends it.',
+          ],
+          [
             'Tower Draft 2.0.0 (iPhone, iPad, Android)',
             'Nothing. This version has no sign-in, server, analytics or ad software. When you tap Privacy or Update, your phone opens our website in its browser.',
             'Your progress, town, builders, coins, settings and your age group. Reminders are set on the phone. Awesoon games on the same phone can share your town folder.',
@@ -131,7 +136,7 @@ export const privacyPolicy: LegalDoc = {
       p: [
         'To run the games and the features you choose, such as your Multiverse ID, backup, friends, the map, stamps and help jobs. Legal reason: our agreement with you.',
         'To keep players safe, handle reports and appeals, stop cheating, fraud and fake accounts, secure our systems and fix problems. Legal reason: our legitimate interest in a safe, working service, and our legal duties.',
-        'To show ads. Players under 13 get child-safe ads only, and players 13 to 17 get ads that are not personalised. For players 18 and over, and players who have not given an age, in the European Economic Area, the UK and Switzerland, Google\'s consent form asks first and personalised ads need your yes. On iPhone, personalised ads also need your yes at Apple\'s tracking prompt. On Android outside those regions, ads are personalised unless you opt out: in US states with a privacy law, Settings, Ad choices in the game, and everywhere, ad personalisation or your advertising ID in your phone\'s settings. Ads that are not personalised rely on our legitimate interest in funding free games. Unity ads are never personalised. We do not show Unity ads to players who told a game they are under 13, or on phones set to the European Economic Area, the UK or Switzerland. Personalised ads rely on your consent where the law asks for it, and you can withdraw it at any time.',
+        'To show ads. Players under 13 get child-safe ads only, and players 13 to 17 get ads that are not personalised. For players 18 and over, and players who have not given an age, in the European Economic Area, the UK and Switzerland, Google\'s consent form asks first and personalised ads need your yes. On iPhone, personalised ads also need your yes at Apple\'s tracking prompt. On Android outside those regions, ads are personalised unless you opt out: in US states with a privacy law, Settings, Ad choices in the game, and everywhere, ad personalisation or your advertising ID in your phone\'s settings. Ads that are not personalised rely on our legitimate interest in funding free games. Unity ads are never personalised. We do not show Unity ads to players who told a game they are under 13, or on phones set to the European Economic Area, the UK or Switzerland. In Putt Run, players under 13 get no ads at all: no ad software starts for them. Personalised ads rely on your consent where the law asks for it, and you can withdraw it at any time.',
         'To fix and improve the games. Crash reports rely on our legitimate interest in games that work. Play stats rely on your consent in the European Economic Area, the UK and Switzerland, and elsewhere on our legitimate interest in improving the games. "Share crash reports and play stats" in Settings turns both off. Training Awesoon\'s own models relies on your consent, asked separately. Models serve Awesoon games and our game engine only.',
         'To make de-identified and aggregate data and engine-made towns, and to sell or license them, as explained below. Legal reason: our legitimate interest; where the law needs consent, we ask for it first.',
         'To write to you about your account, a change to these terms or this policy, or, if you asked, the launch email. Legal reason: our agreement with you or your consent.',
@@ -169,6 +174,7 @@ export const privacyPolicy: LegalDoc = {
       h: 'Children and age groups',
       p: [
         'Amber Drawers, Livery Lanes, Chasework, Ringline and Corbel are made for players 13 and over. They are not directed to children under 13. You can play every game in full without an account.',
+        'Putt Run is made for everyone, including children. If you tell Putt Run you are under 13, it shows no ads and starts no ad, consent or tracking software, and nothing about you leaves your phone. You still get the whole game.',
         'If a player told an earlier version of a game that they are under 13, we keep that answer on the phone and keep protecting them. Players under 13 keep everything on their phone, apart from the crash reports and child-safe ad requests described above. They cannot make a Multiverse ID, add friends, appear on the map by name, send stamps or join help jobs. Reminders are set on the phone only. In versions with ads, they get child-safe ads only, with no advertising ID.',
         'A Multiverse ID is open only from the digital consent age where you live: 13 in the United States and the United Kingdom, 14 in Canada, Italy and Spain, 15 in France, 16 in many other countries and wherever we are not sure, and 18 in India. We go by the country of your app store. We do not ask a parent to consent in a younger player\'s place.',
         'Every Multiverse ID holds one age group: 13 to 15, 16 to 17, or 18 and over. Friends, neighbours, visits, offers and help jobs come only from players in the same age group. A player moves up a group on their birthday and never down.',

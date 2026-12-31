@@ -2,7 +2,7 @@ import type { LegalDoc } from './docs'
 
 export const privacyPolicy: LegalDoc = {
   title: "Política de privacidad, juegos de Awesoon y Multiverse ID",
-  updated: "Versión 5.2. Vigente desde el 29 de diciembre de 2026. Añade Unity Ads y el público de 13 años o más de cinco juegos, y sustituye a la versión 5.1. La versión 1 sigue publicada.",
+  updated: "Versión 5.3. Vigente desde el 31 de diciembre de 2026. Añade Putt Run y sustituye a la versión 5.2. La versión 1 sigue publicada.",
   lead: "Esta política explica qué recoge, guarda, comparte y vende Awesoon cuando juegas a nuestros juegos, usas un Multiverse ID o usas nuestras páginas de juegos, por qué lo hacemos, cuánto tiempo lo guardamos y qué opciones y derechos tienes.",
   short: [
     "Lo que sale de tu teléfono depende de la versión del juego y de las funciones que uses. La tabla de abajo muestra cada versión. Algunas versiones no envían nada.",
@@ -59,6 +59,11 @@ export const privacyPolicy: LegalDoc = {
             "Amber Drawers, Livery Lanes, Chasework, Ringline y Corbel 2.0.0 (iPhone, Android)",
             "Informes de fallos y estadísticas de juego a través de Google, y anuncios a través de Google y Unity; sin inicio de sesión y sin servidor de Awesoon. Los informes de fallos (Firebase Crashlytics) se envían de todos los jugadores hasta que desactivas «Share crash reports and play stats» en Ajustes. Las estadísticas de juego (Google Analytics for Firebase) llegan solo de jugadores de 18 años o más o que no han dado su edad: en el Espacio Económico Europeo, el Reino Unido y Suiza solo si dices que sí en el formulario de consentimiento de Google, y en otros lugares hasta que desactivas ese mismo interruptor. Los anuncios vienen de Google AdMob y Unity Ads, como se explica más abajo.",
             "Tu progreso, puntuaciones, ajustes y grupo de edad. Los recordatorios, si los activas, se programan en el teléfono.",
+          ],
+          [
+            "Putt Run 1.0.0 (iPhone, Android)",
+            "Anuncios a través de Unity Ads, solo para jugadores que dicen tener 13 años o más; sin inicio de sesión, sin informes de fallos, sin estadísticas de juego y sin servidor de Awesoon. Los jugadores menores de 13 años no reciben anuncios, y no se inicia para ellos ningún software de anuncios, consentimiento o rastreo.",
+            "Tu progreso, puntuaciones, ajustes y tu grupo de edad (menor de 13, de 13 a 17, o 18 o más). Putt Run pregunta tu mes y año de nacimiento una vez y solo guarda el grupo de edad, nunca la fecha, y nunca lo envía.",
           ],
           [
             "Tower Draft 2.0.0 (iPhone, iPad, Android)",
@@ -153,6 +158,7 @@ export const privacyPolicy: LegalDoc = {
       h: "Niños y grupos de edad",
       p: [
         "Amber Drawers, Livery Lanes, Chasework, Ringline y Corbel están hechos para jugadores de 13 años o más. No están dirigidos a niños menores de 13 años. Puedes jugar a todos los juegos completos sin cuenta.",
+        "Putt Run está hecho para todos, también para niños. Si le dices a Putt Run que tienes menos de 13 años, no muestra anuncios ni inicia ningún software de anuncios, consentimiento o rastreo, y nada sobre ti sale de tu teléfono. Igualmente tienes el juego completo.",
         "Si un jugador dijo a una versión anterior de un juego que tiene menos de 13 años, guardamos esa respuesta en el teléfono y seguimos protegiéndolo. Los jugadores menores de 13 años guardan todo en su teléfono, salvo los informes de fallos y las solicitudes de anuncios aptos para niños descritos más arriba. No pueden crear un Multiverse ID, añadir amigos, aparecer en el mapa con su nombre, enviar sellos ni unirse a trabajos de ayuda. Los recordatorios se programan solo en el teléfono. En las versiones con anuncios, solo reciben anuncios aptos para niños, sin identificador de publicidad.",
         "Un Multiverse ID solo está disponible a partir de la edad de consentimiento digital del lugar donde vives: 13 años en Estados Unidos y el Reino Unido, 14 en Canadá, Italia y España, 15 en Francia, 16 en muchos otros países y siempre que no estemos seguros, y 18 en la India. Nos guiamos por el país de tu tienda de aplicaciones. No pedimos a un padre o madre que dé su consentimiento en lugar de un jugador más joven.",
         "Cada Multiverse ID tiene un grupo de edad: de 13 a 15, de 16 a 17, o de 18 en adelante. Los amigos, vecinos, visitas, ofertas y trabajos de ayuda solo vienen de jugadores del mismo grupo de edad. Un jugador sube de grupo en su cumpleaños y nunca baja.",
