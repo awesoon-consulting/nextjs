@@ -61,8 +61,8 @@
     "join": "Unirme al equipo",
     "joinHint": "Primero te enviamos un código, para saber que eres tú.",
     "oldInvite": "Esta invitación ya no sirve",
-    "oldInviteBody": "Ya se usó, se reemplazó o venció a los 7 días. Pide a quien te invitó que la envíe otra vez.",
-    "toSignIn": "Ya me uní, quiero entrar",
+    "oldInviteBody": "Ya se usó, se reemplazó por una más nueva o venció a los 7 días. Si se usó o se reemplazó, entra con el correo que la recibió. Si venció, pide a quien te invitó que la envíe otra vez.",
+    "toSignIn": "Entrar con mi correo",
     "appTitle": "Agrega tu teléfono",
     "appBody": "Los propietarios usan un segundo código de una app de autenticación, como Google Authenticator o 1Password. Escanea esto con la app y escribe los seis números que muestra.",
     "qr": "Imagen para escanear con tu app de autenticación",
@@ -518,6 +518,7 @@
       "why": "Si no lo pediste, ignóralo. Nadie puede entrar sin el código."
     },
     "invite": {
+      "updated": "{by} te envía una invitación actualizada de Awesoon. Reemplaza las anteriores",
       "inbox": "{by} creó un correo de trabajo para ti. Se abre en cuanto te unas.",
       "staff": {
         "subject": "{by} te invita a unirte a Awesoon",
