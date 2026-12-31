@@ -36,10 +36,11 @@ export async function sendNotices({ plan = false, max = 40, inboxes = inboxesOn(
     if (!notice) break
     const id = notice.notice_id as string
     const [{ facts }] = await deps.work((t) => t<{ facts: Facts | null }[]>`select team_private.notice_facts(${id}::uuid) as facts`)
-    const link = facts?.person_id ? `/join?t=${inviteToken(facts.person_id, Number(notice.items[0]))}` : null
+    const count = facts?.person_id ? Number(notice.items[0]) : undefined
+    const link = facts?.person_id && count ? `/join?t=${inviteToken(facts.person_id, count)}` : null
     let mail: Rendered | null = null
     try {
-      mail = facts && noticeEmail(notice.kind, notice.language as Language, { ...facts, role: facts.role ?? notice.role }, link)
+      mail = facts && noticeEmail(notice.kind, notice.language as Language, { ...facts, role: facts.role ?? notice.role, sent_count: count }, link)
     } catch (error) {
       // One email that cannot be written must not hold up everyone else's.
       console.error('team notice could not be written', notice.kind, (error as Error).name)

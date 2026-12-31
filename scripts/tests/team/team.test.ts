@@ -113,3 +113,16 @@ test('a busy mail service means try again, a bad address means stop', async () =
   await sendNotices({}, f.deps)
   assert.deepEqual(f.done.map((d) => d[1]), ['unknown', 'refused'])
 })
+
+test('an invite sent again says it replaces the earlier ones, in every language', async () => {
+  const words = { en: /updated.*replaces/, fr: /à jour.*remplace/, es: /actualizada.*Reemplaza/ }
+  for (const language of ['en', 'fr', 'es'] as const) {
+    for (const role of ['owner', 'staff', 'subcontractor']) {
+      const again = { language, role, facts: { ...facts, role: undefined, person_id: 'p' } }
+      const f = fakes([notice('a', 'invite', again), notice('b', 'invite', { ...again, items: ['2'] })], () => ({ ok: true, id: 'r' }))
+      await sendNotices({}, f.deps)
+      assert.doesNotMatch(f.sent[0].subject, words[language])
+      assert.match(f.sent[1].subject, words[language])
+    }
+  }
+})

@@ -61,8 +61,8 @@
     "join": "Join the team",
     "joinHint": "We email you a code first, to be sure it is you.",
     "oldInvite": "This invite no longer works",
-    "oldInviteBody": "It was used, replaced by a newer one, or it ran out after 7 days. Ask the person who invited you to send it again.",
-    "toSignIn": "I already joined, sign me in",
+    "oldInviteBody": "It was used, replaced by a newer one, or it ran out after 7 days. If it was used or replaced, sign in with the email it came to. If it ran out, ask the person who invited you to send it again.",
+    "toSignIn": "Sign in with my email",
     "appTitle": "Add your phone",
     "appBody": "Owners use a second code from an authenticator app, such as Google Authenticator or 1Password. Scan this with the app, then type the six digits it shows.",
     "qr": "Picture to scan with your authenticator app",
@@ -518,6 +518,7 @@
       "why": "If you did not ask for this, ignore it. Nobody can get in without the code."
     },
     "invite": {
+      "updated": "{by} sent you an updated Awesoon invite. It replaces earlier ones",
       "inbox": "{by} made you a work inbox. It opens as soon as you join.",
       "staff": {
         "subject": "{by} invited you to join Awesoon",

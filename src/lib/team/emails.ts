@@ -25,6 +25,7 @@ export type Facts = {
   person_id?: string
   invited_by?: string
   expires_at?: string
+  sent_count?: number
   address?: string | null
   role?: 'owner' | 'staff' | 'subcontractor'
   new_owner?: string
@@ -105,7 +106,7 @@ export function noticeEmail(kind: string, language: Language, f: Facts, inviteLi
       const by = f.invited_by ?? 'Awesoon'
       const v = { first: f.first_name, by }
       return make({
-        subject: t(`email.invite.${f.role}.subject`, v),
+        subject: (f.sent_count ?? 1) > 1 ? t('email.invite.updated', v) : t(`email.invite.${f.role}.subject`, v),
         art: `invite-${f.role}`,
         title: t(`email.invite.${f.role}.title`, v),
         body: [t(`email.invite.${f.role}.body`, v), ...(f.address ? [t('email.invite.inbox', v)] : [])],
