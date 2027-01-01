@@ -54,8 +54,8 @@ test('marketing only: Ads conversions fire, analytics events do not', () => {
   )
 })
 
-test('a choice saved before Google Ads was named is asked again', () => {
-  store.set(CONSENT_KEY, JSON.stringify({ necessary: true, analytics: true, marketing: true }))
+test('a choice saved before AdSense was named is asked again', () => {
+  store.set(CONSENT_KEY, JSON.stringify({ necessary: true, analytics: true, marketing: true, version: 2 }))
   assert.equal(getConsent(), null)
   assert.equal(hasConsent(), false)
   trackLeadFormConversion()

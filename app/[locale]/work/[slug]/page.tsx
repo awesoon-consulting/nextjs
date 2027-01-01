@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation'
 import { setRequestLocale } from 'next-intl/server'
 import ClosingBand from '@/src/components/sections/ClosingBand'
 import FounderBand from '@/src/components/sections/FounderBand'
+import AdSenseScript from '@/src/components/ads/AdSenseScript'
 import { siteConfig } from '@/src/config/site'
 import { getLocalizedGames } from '@/src/data/games'
 import { getAllCaseStudies, getCaseStudy, projects, tr, workCopy as c } from '@/src/data/work'
@@ -54,6 +55,7 @@ export default async function CaseStudyPage({ params }: { params: Params }) {
 
   return (
     <>
+      <AdSenseScript />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       <section className="relative w-full overflow-hidden bg-[#0A0A0A] pt-28 pb-14 sm:pt-36" aria-labelledby="cs-title">

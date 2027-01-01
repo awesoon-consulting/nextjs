@@ -1,6 +1,7 @@
 import type { NextConfig } from 'next'
 import createNextIntlPlugin from 'next-intl/plugin'
 import { solutionRedirects } from './src/data/redirects'
+import { AD_ROUTE_SOURCE } from './src/lib/adsense'
 
 const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts')
 
@@ -47,6 +48,19 @@ const siteCsp: Csp = {
   'form-action': ["'self'"],
   'frame-ancestors': ["'none'"],
   'upgrade-insecure-requests': [],
+}
+
+// AdSense serves from domains that change, so Google does not support a host list. Any https source is allowed,
+// on ad pages only. A nonce policy would be tighter but would stop these pages being cached.
+const adCsp: Csp = {
+  ...siteCsp,
+  'script-src': ["'self'", "'unsafe-inline'", "'unsafe-eval'", 'https:'],
+  'style-src': ["'self'", "'unsafe-inline'", 'https:'],
+  'img-src': ["'self'", 'data:', 'blob:', 'https:'],
+  'font-src': ["'self'", 'data:', 'https:'],
+  'connect-src': ["'self'", 'https:'],
+  'media-src': ["'self'", 'https:'],
+  'frame-src': ["'self'", 'https:'],
 }
 
 // The game builds are Expo web exports that compile WebAssembly and load their own fonts.
@@ -110,6 +124,10 @@ const nextConfig: NextConfig = {
             value: 'camera=(), microphone=(), geolocation=()',
           },
         ],
+      },
+      {
+        source: AD_ROUTE_SOURCE,
+        headers: [{ key: 'Content-Security-Policy', value: csp(adCsp) }],
       },
       {
         // The TapBody demo is framed by the TapBody page on this same site.

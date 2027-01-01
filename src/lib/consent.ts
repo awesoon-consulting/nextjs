@@ -12,8 +12,9 @@ export type ConsentCategories = {
 
 export const CONSENT_KEY = 'awesoon_consent'
 
-// Version 1 choices were made before the banner named Google Ads, so they are asked again.
-export const CONSENT_VERSION = 2
+// Raised when marketing covers something new, so older choices are asked again: 2 named Google Ads, 3 adds
+// other companies' ads from Google AdSense.
+export const CONSENT_VERSION = 3
 
 /**
  * Read consent from localStorage. Returns null if not yet set.

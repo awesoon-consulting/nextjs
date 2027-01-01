@@ -418,7 +418,7 @@
     "banner": {
       "title": "Usamos cookies",
       "ariaLabel": "Opciones de cookies",
-      "description": "Las cookies necesarias hacen funcionar el sitio. Si aceptas, Google Analytics cuenta las visitas, y Google Ads mide nuestros anuncios y puede volver a mostrártelos. Nada se activa hasta que elijas.",
+      "description": "Las cookies necesarias hacen funcionar el sitio. Si aceptas, Google Analytics cuenta las visitas, Google Ads mide nuestros anuncios y puede volver a mostrártelos, y Google AdSense muestra anuncios en nuestros artículos. Nada se activa hasta que elijas.",
       "acceptAll": "Aceptar todo",
       "rejectAll": "Rechazar todo",
       "manage": "Gestionar preferencias",
@@ -439,7 +439,7 @@
         },
         "marketing": {
           "title": "Cookies de marketing",
-          "description": "Google Ads mide qué anuncios nuestros traen visitas y consultas, y puede volver a mostrarte nuestros anuncios en otros sitios."
+          "description": "Google Ads mide qué anuncios nuestros traen visitas y consultas, y puede volver a mostrarte nuestros anuncios en otros sitios. Google AdSense muestra anuncios de otras empresas en nuestros artículos, que pueden basarse en los sitios que has visitado."
         }
       }
     }
@@ -948,7 +948,7 @@
     "platforms": "Plataformas",
     "platformsValue": "iPhone y Android",
     "comingSoon": "Próximamente en App Store y Google Play",
-    "privacyNote": "Tu progreso se queda en tu dispositivo. La versión 2.0 añade anuncios de Google AdMob, informes de fallos y estadísticas de juego. La política de privacidad explica qué envía cada uno y las opciones que tienes en el juego. Este sitio usa Google Analytics y Google Ads, y sus ajustes de cookies te permiten elegir qué pueden almacenar.",
+    "privacyNote": "Tu progreso se queda en tu dispositivo. La versión 2.0 añade anuncios de Google AdMob, informes de fallos y estadísticas de juego. La política de privacidad explica qué envía cada uno y las opciones que tienes en el juego. Este sitio usa Google Analytics, Google Ads y Google AdSense, y sus ajustes de cookies te permiten elegir qué pueden almacenar.",
     "privacyLink": "Política de privacidad",
     "supportLink": "Soporte",
     "viewGame": "Ver el juego",

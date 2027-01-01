@@ -418,7 +418,7 @@
     "banner": {
       "title": "Nous utilisons des témoins",
       "ariaLabel": "Choix des témoins",
-      "description": "Les témoins nécessaires font fonctionner le site. Si vous acceptez, Google Analytics compte les visites, et Google Ads mesure nos publicités et peut vous les montrer de nouveau. Rien ne s'active avant votre choix.",
+      "description": "Les témoins nécessaires font fonctionner le site. Si vous acceptez, Google Analytics compte les visites, Google Ads mesure nos publicités et peut vous les montrer de nouveau, et Google AdSense affiche des publicités dans nos articles. Rien ne s'active avant votre choix.",
       "acceptAll": "Tout accepter",
       "rejectAll": "Tout refuser",
       "manage": "Gérer les préférences",
@@ -439,7 +439,7 @@
         },
         "marketing": {
           "title": "Témoins marketing",
-          "description": "Google Ads mesure lesquelles de nos publicités amènent des visiteurs et des demandes, et peut vous montrer nos publicités de nouveau sur d'autres sites."
+          "description": "Google Ads mesure lesquelles de nos publicités amènent des visiteurs et des demandes, et peut vous montrer nos publicités de nouveau sur d'autres sites. Google AdSense affiche dans nos articles les publicités d'autres entreprises, parfois choisies selon les sites que vous avez visités."
         }
       }
     }
@@ -948,7 +948,7 @@
     "platforms": "Plateformes",
     "platformsValue": "iPhone et Android",
     "comingSoon": "Bientôt sur l'App Store et Google Play",
-    "privacyNote": "Votre progression reste sur votre appareil. La version 2.0 ajoute des publicités de Google AdMob, des rapports de plantage et des statistiques de jeu. La politique de confidentialité explique ce que chacun envoie et les choix que vous avez dans le jeu. Ce site utilise Google Analytics et Google Ads, et ses réglages de cookies vous laissent choisir ce qu'ils peuvent stocker.",
+    "privacyNote": "Votre progression reste sur votre appareil. La version 2.0 ajoute des publicités de Google AdMob, des rapports de plantage et des statistiques de jeu. La politique de confidentialité explique ce que chacun envoie et les choix que vous avez dans le jeu. Ce site utilise Google Analytics, Google Ads et Google AdSense, et ses réglages de cookies vous laissent choisir ce qu'ils peuvent stocker.",
     "privacyLink": "Politique de confidentialité",
     "supportLink": "Assistance",
     "viewGame": "Voir le jeu",

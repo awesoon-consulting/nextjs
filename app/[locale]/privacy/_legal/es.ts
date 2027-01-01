@@ -3,7 +3,7 @@ import type { SiteLegalSet } from './types'
 export const es: SiteLegalSet = {
   privacy: {
     title: "Política de privacidad",
-    updated: "Vigente desde el 29 de diciembre de 2026. Sustituye a la versión del 9 de diciembre de 2026.",
+    updated: "Vigente desde el 31 de diciembre de 2026. Sustituye a la versión del 29 de diciembre de 2026.",
     lead: "Esta política explica qué recoge el sitio web de Awesoon, para qué, quién nos ayuda a gestionarlo, cuánto tiempo lo guardamos y qué opciones y derechos tienes.",
     sections: [
       {
@@ -34,6 +34,7 @@ export const es: SiteLegalSet = {
           "Correos. Si nos escribes, guardamos tu mensaje, los archivos que adjuntes y nuestra respuesta.",
           "Analítica, solo con tu consentimiento de analítica. Google Analytics registra las páginas que visitas, cuánto tiempo te quedas, tu dispositivo y navegador, y una ubicación aproximada calculada a partir de tu dirección IP.",
           "Anuncios, solo con tu consentimiento de marketing. Google Ads registra si llegaste al sitio desde uno de nuestros anuncios y si después enviaste el formulario de contacto o hiciste clic en nuestro enlace de correo. Con el mismo consentimiento, Google puede añadir tu navegador a una lista para que nuestros anuncios se te muestren de nuevo en otros sitios.",
+          "Anuncios de otras empresas, solo con tu consentimiento de marketing. Google AdSense puede mostrar anuncios en nuestros artículos, comparativas y páginas de trabajos. Proveedores externos, incluido Google, usan cookies para mostrar anuncios según tus visitas anteriores a este sitio o a otros sitios. Las cookies publicitarias de Google permiten que Google y sus socios te muestren anuncios según tus visitas a este sitio y a otros sitios de internet. Antes de cargar AdSense, nuestro servidor comprueba de qué país viene tu solicitud. No guardamos el país, y no cargamos AdSense para visitantes del Espacio Económico Europeo, el Reino Unido o Suiza.",
           "Tu elección de cookies. La guardamos en el almacenamiento local de tu navegador con el nombre awesoon_consent, para no volver a preguntarte en cada página.",
         ],
       },
@@ -46,6 +47,7 @@ export const es: SiteLegalSet = {
           "Para entender, en conjunto, qué tipos de empresas nos contactan y qué necesitan.",
           "Para ver cómo se usa el sitio y mejorarlo, con tu consentimiento de analítica.",
           "Para medir y mostrar nuestros anuncios, con tu consentimiento de marketing.",
+          "Para mostrar anuncios de otras empresas en nuestros artículos, lo que ayuda a pagar el sitio, con tu consentimiento de marketing.",
           "Para proteger el sitio y el formulario del spam y los abusos, y para cumplir nuestras obligaciones legales.",
         ],
         after: [
@@ -64,9 +66,11 @@ export const es: SiteLegalSet = {
             ["Vercel", "Aloja el sitio web. Gestiona cada solicitud de página, incluida tu dirección IP, para entregar la página y mantener el sitio seguro.", "En cada visita"],
             ["Google Analytics", "Mide cómo se usa el sitio.", "Solo con consentimiento de analítica"],
             ["Google Ads", "Mide qué anuncios traen visitas y consultas, y puede volver a mostrar nuestros anuncios a quienes ya visitaron el sitio.", "Solo con consentimiento de marketing"],
+            ["Google AdSense", "Muestra anuncios de Google y sus socios publicitarios en nuestros artículos, comparativas y páginas de trabajos.", "Solo con consentimiento de marketing, y nunca en el Espacio Económico Europeo, el Reino Unido o Suiza"],
           ],
         },
         after: [
+          "Para desactivar los anuncios personalizados de Google, visita la [configuración de anuncios de Google](https://www.google.com/settings/ads). Para rechazar los anuncios personalizados de otros proveedores, visita [aboutads.info](https://www.aboutads.info/choices/). Otros proveedores y redes publicitarias también pueden mostrar anuncios a través de AdSense. Google los enumera, con enlaces a sus políticas, en su [página de proveedores de tecnología publicitaria](https://support.google.com/adsense/answer/9012903).",
           "Google usa los datos según su propia política en [policies.google.com/privacy](https://policies.google.com/privacy). Las políticas de las demás empresas están en [supabase.com/privacy](https://supabase.com/privacy), [resend.com/legal/privacy-policy](https://resend.com/legal/privacy-policy) y [vercel.com/legal/privacy-policy](https://vercel.com/legal/privacy-policy).",
           "No usamos un CRM ni una plataforma de automatización de marketing. También podemos compartir información cuando la ley lo exige, para proteger la seguridad de alguien o nuestros derechos, o con un comprador si se vende nuestro negocio, en cuyo caso te avisamos primero.",
         ],
@@ -218,7 +222,7 @@ export const es: SiteLegalSet = {
   },
   cookies: {
     title: "Política de cookies",
-    updated: "Vigente desde el 9 de diciembre de 2026. Sustituye a la versión del 21 de marzo de 2026.",
+    updated: "Vigente desde el 31 de diciembre de 2026. Sustituye a la versión del 9 de diciembre de 2026.",
     lead: "Esta página enumera cada cookie y elemento similar que usa el sitio web de Awesoon, para qué sirve cada uno y cómo cambiar tu elección.",
     sections: [
       {
@@ -256,15 +260,20 @@ export const es: SiteLegalSet = {
       {
         id: 'marketing',
         h: "Marketing: solo si estás de acuerdo",
-        p: ["Las coloca Google Ads para medir qué anuncios nuestros traen visitas y consultas, y para volver a mostrar nuestros anuncios a quienes visitaron el sitio."],
+        p: ["Las coloca Google Ads para medir qué anuncios nuestros traen visitas y consultas, y para volver a mostrar nuestros anuncios a quienes visitaron el sitio. También las coloca Google AdSense, que muestra anuncios de otras empresas en nuestros artículos, comparativas y páginas de trabajos."],
         table: {
           head: ["Nombre", "Proveedor", "Qué hace", "Duración"],
           rows: [
             ['_gcl_au', 'Google', "Vincula una visita con el anuncio que la trajo, para poder contar una consulta posterior.", "90 días"],
             ['test_cookie', 'Google (doubleclick.net)', "Comprueba si tu navegador acepta cookies.", "15 minutos"],
+            ['__gads', 'Google AdSense', "Mide los anuncios que se muestran en este sitio y limita cuántas veces ves el mismo.", "13 meses"],
+            ['__gpi', 'Google AdSense', "Ayuda a elegir y medir anuncios según tus visitas a este sitio.", "13 meses"],
+            ['__eoi', 'Google AdSense', "Ayuda a detectar fraude y abusos publicitarios.", "6 meses"],
+            ['IDE', 'Google (doubleclick.net)', "Permite que Google y sus socios muestren y midan anuncios según los sitios que has visitado.", "Hasta 24 meses"],
           ],
         },
         after: [
+          "Puedes desactivar los anuncios personalizados de Google en la [configuración de anuncios de Google](https://www.google.com/settings/ads), y los de otros proveedores en [aboutads.info](https://www.aboutads.info/choices/). AdSense no se carga para visitantes del Espacio Económico Europeo, el Reino Unido o Suiza.",
           "Con consentimiento de marketing, Google también puede leer o colocar sus propias cookies en sus dominios, como google.com y doubleclick.net, para mostrar y medir anuncios. Google las explica en [policies.google.com/technologies/cookies](https://policies.google.com/technologies/cookies).",
         ],
       },

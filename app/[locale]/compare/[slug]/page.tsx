@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
+import AdSenseScript from '@/src/components/ads/AdSenseScript'
 import { siteConfig } from '@/src/config/site'
 import { COMPARISONS, getAllComparisonSlugs, getComparison } from '@/src/data/compare'
 import { asLocale, getTerm } from '@/src/data/glossary'
@@ -74,6 +75,7 @@ export default async function ComparisonPage({ params }: Props) {
 
   return (
     <div className="bg-[#0A0A0A]">
+      <AdSenseScript />
       <JsonLd data={jsonLd} />
       <Hero
         crumbs={<Crumbs items={[{ label: t('crumbHome'), href: `/${locale}` }, { label: t('crumbCompare'), href: `/${locale}/compare` }, { label: `${c.a} vs ${c.b}` }]} />}

@@ -10,6 +10,8 @@ import Footer from '@/src/components/layout/Footer'
 import FloatingCTA from '@/src/components/layout/FloatingCTA'
 import UtmCapture from '@/src/components/layout/UtmCapture'
 import ScrollRevealRoot from '@/src/components/ui/ScrollRevealRoot'
+import AdRouteBoundary from '@/src/components/ads/AdRouteBoundary'
+import { ADSENSE_CLIENT } from '@/src/lib/adsense'
 import { siteConfig } from '@/src/config/site'
 import { OG_IMAGE, ORG_NAME, baseUrl } from '@/src/lib/seo'
 import '@/app/globals.css'
@@ -59,6 +61,7 @@ export async function generateMetadata({
     authors: [{ name: 'Awesoon Technologies Inc.' }],
     creator: ORG_NAME,
     metadataBase: new URL(baseUrl()),
+    other: { 'google-adsense-account': ADSENSE_CLIENT },
     openGraph: {
       type: 'website',
       siteName: siteConfig.name,
@@ -121,12 +124,6 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
             __html: `document.documentElement.classList.add('js-ready')`,
           }}
         />
-        {/* Plain tag, not next/script: AdSense rejects the data-nscript attribute next/script adds. */}
-        <script
-          async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5950534406266058"
-          crossOrigin="anonymous"
-        />
       </head>
       <body className="font-body bg-surface dark:bg-primary text-text-primary dark:text-white antialiased transition-colors duration-200">
         <NextIntlClientProvider messages={messages} locale={locale}>
@@ -151,6 +148,7 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
               {/* Floating conversion CTA, shows after scrolling past hero */}
               <FloatingCTA />
               <UtmCapture />
+              <AdRouteBoundary />
               {/* Single page-level IntersectionObserver that reveals any
                   element with the `.reveal` class (emitted by AnimateIn).
                   Replaces ~20 per-element observers previously created by

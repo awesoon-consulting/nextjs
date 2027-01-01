@@ -417,7 +417,7 @@
     "banner": {
       "title": "We use cookies",
       "ariaLabel": "Cookie choices",
-      "description": "Necessary cookies keep the site working. If you agree, Google Analytics counts visits, and Google Ads measures our ads and can show them to you again. Nothing runs until you choose.",
+      "description": "Necessary cookies keep the site working. If you agree, Google Analytics counts visits, Google Ads measures our ads and can show them to you again, and Google AdSense shows ads on our articles. Nothing runs until you choose.",
       "acceptAll": "Accept all",
       "rejectAll": "Reject all",
       "manage": "Manage preferences",
@@ -438,7 +438,7 @@
         },
         "marketing": {
           "title": "Marketing cookies",
-          "description": "Google Ads measures which of our ads bring visitors and inquiries, and can show our ads to you again on other sites."
+          "description": "Google Ads measures which of our ads bring visitors and inquiries, and can show our ads to you again on other sites. Google AdSense shows other companies' ads on our articles, which may be based on sites you have visited."
         }
       }
     }
@@ -947,7 +947,7 @@
     "platforms": "Platforms",
     "platformsValue": "iPhone and Android",
     "comingSoon": "Coming soon to the App Store and Google Play",
-    "privacyNote": "Your progress stays on your device. Version 2.0 adds ads from Google AdMob, crash reports and play stats. The privacy policy explains what each one sends and the choices you have in the game. This website uses Google Analytics and Google Ads, and its cookie settings let you choose what they may store.",
+    "privacyNote": "Your progress stays on your device. Version 2.0 adds ads from Google AdMob, crash reports and play stats. The privacy policy explains what each one sends and the choices you have in the game. This website uses Google Analytics, Google Ads and Google AdSense, and its cookie settings let you choose what they may store.",
     "privacyLink": "Privacy policy",
     "supportLink": "Support",
     "viewGame": "View game",

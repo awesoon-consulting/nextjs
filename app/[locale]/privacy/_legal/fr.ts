@@ -3,7 +3,7 @@ import type { SiteLegalSet } from './types'
 export const fr: SiteLegalSet = {
   privacy: {
     title: "Politique de confidentialité",
-    updated: "En vigueur le 29 décembre 2026. Remplace la version du 9 décembre 2026.",
+    updated: "En vigueur le 31 décembre 2026. Remplace la version du 29 décembre 2026.",
     lead: "Cette politique explique ce que le site Web d'Awesoon recueille, pourquoi, qui nous aide à le traiter, combien de temps nous le conservons, ainsi que les choix et les droits dont vous disposez.",
     sections: [
       {
@@ -34,6 +34,7 @@ export const fr: SiteLegalSet = {
           "Courriels. Si vous nous écrivez, nous conservons votre message, les fichiers joints et notre réponse.",
           "Analyse, seulement avec votre consentement à l'analyse. Google Analytics enregistre les pages que vous visitez, le temps que vous y passez, votre appareil et votre navigateur, ainsi qu'un emplacement approximatif déduit de votre adresse IP.",
           "Publicité, seulement avec votre consentement au marketing. Google Ads enregistre si vous êtes arrivé sur le site par l'une de nos publicités, et si vous avez ensuite envoyé le formulaire de contact ou cliqué sur notre lien courriel. Avec ce même consentement, Google peut ajouter votre navigateur à une liste afin que nos publicités puissent vous être présentées de nouveau sur d'autres sites.",
+          "Publicités d'autres entreprises, seulement avec votre consentement au marketing. Google AdSense peut afficher des publicités dans nos articles, nos comparatifs et nos pages de réalisations. Des fournisseurs tiers, dont Google, utilisent des témoins pour diffuser des publicités selon vos visites antérieures sur ce site ou sur d'autres sites. Les témoins publicitaires de Google permettent à Google et à ses partenaires de vous présenter des publicités selon vos visites sur ce site et sur d'autres sites Internet. Avant de charger AdSense, notre serveur vérifie de quel pays provient votre requête. Nous ne conservons pas ce pays, et nous ne chargeons pas AdSense pour les visiteurs de l'Espace économique européen, du Royaume-Uni ou de la Suisse.",
           "Votre choix relatif aux témoins. Nous l'enregistrons dans le stockage local de votre navigateur sous le nom awesoon_consent, pour ne pas vous le redemander à chaque page.",
         ],
       },
@@ -46,6 +47,7 @@ export const fr: SiteLegalSet = {
           "Pour comprendre, de façon globale, quels types d'entreprises communiquent avec nous et ce dont elles ont besoin.",
           "Pour voir comment le site est utilisé et l'améliorer, avec votre consentement à l'analyse.",
           "Pour mesurer et diffuser nos publicités, avec votre consentement au marketing.",
+          "Pour afficher dans nos articles les publicités d'autres entreprises, ce qui aide à financer le site, avec votre consentement au marketing.",
           "Pour protéger le site et le formulaire contre le pourriel et les abus, et pour respecter nos obligations légales.",
         ],
         after: [
@@ -64,9 +66,11 @@ export const fr: SiteLegalSet = {
             ['Vercel', "Héberge le site Web. Elle traite chaque demande de page, y compris votre adresse IP, pour afficher la page et assurer la sécurité du site.", "À chaque visite"],
             ['Google Analytics', "Mesure l'utilisation du site.", "Seulement avec le consentement à l'analyse"],
             ['Google Ads', "Mesure quelles publicités amènent des visiteurs et des demandes, et peut présenter de nouveau nos publicités aux anciens visiteurs.", "Seulement avec le consentement au marketing"],
+            ['Google AdSense', "Affiche les publicités de Google et de ses partenaires publicitaires dans nos articles, nos comparatifs et nos pages de réalisations.", "Seulement avec le consentement au marketing, et jamais dans l'Espace économique européen, au Royaume-Uni ou en Suisse"],
           ],
         },
         after: [
+          "Pour désactiver les publicités personnalisées de Google, consultez les [paramètres des annonces de Google](https://www.google.com/settings/ads). Pour refuser les publicités personnalisées d'autres fournisseurs, consultez [aboutads.info](https://www.aboutads.info/choices/). D'autres fournisseurs et réseaux publicitaires peuvent aussi diffuser des publicités par l'entremise d'AdSense. Google en publie la liste, avec des liens vers leurs politiques, sur sa [page des fournisseurs de technologie publicitaire](https://support.google.com/adsense/answer/9012903).",
           "Google utilise les données selon sa propre politique, à [policies.google.com/privacy](https://policies.google.com/privacy). Les politiques des autres entreprises se trouvent à [supabase.com/privacy](https://supabase.com/privacy), [resend.com/legal/privacy-policy](https://resend.com/legal/privacy-policy) et [vercel.com/legal/privacy-policy](https://vercel.com/legal/privacy-policy).",
           "Nous n'utilisons pas de logiciel de gestion de la relation client (CRM) ni de plateforme d'automatisation du marketing. Nous pouvons aussi communiquer des renseignements lorsque la loi l'exige, pour protéger la sécurité d'une personne ou nos droits, ou à un acheteur si notre entreprise est vendue, auquel cas nous vous en informons d'abord.",
         ],
@@ -218,7 +222,7 @@ export const fr: SiteLegalSet = {
   },
   cookies: {
     title: "Politique des témoins",
-    updated: "En vigueur le 9 décembre 2026. Remplace la version du 21 mars 2026.",
+    updated: "En vigueur le 31 décembre 2026. Remplace la version du 9 décembre 2026.",
     lead: "Cette page énumère chaque témoin et élément semblable qu'utilise le site Web d'Awesoon, à quoi chacun sert, et comment modifier votre choix.",
     sections: [
       {
@@ -256,15 +260,20 @@ export const fr: SiteLegalSet = {
       {
         id: 'marketing',
         h: "Marketing : seulement si vous y consentez",
-        p: ["Déposés par Google Ads pour mesurer quelles publicités amènent des visiteurs et des demandes, et pour présenter de nouveau nos publicités aux personnes qui ont visité le site."],
+        p: ["Déposés par Google Ads pour mesurer quelles publicités amènent des visiteurs et des demandes, et pour présenter de nouveau nos publicités aux personnes qui ont visité le site. Aussi déposés par Google AdSense, qui affiche les publicités d'autres entreprises dans nos articles, nos comparatifs et nos pages de réalisations."],
         table: {
           head: ["Nom", "Fournisseur", "Ce qu'il fait", "Durée"],
           rows: [
             ['_gcl_au', 'Google', "Relie une visite à la publicité qui l'a amenée, afin qu'une demande ultérieure puisse être comptée.", "90 jours"],
             ['test_cookie', 'Google (doubleclick.net)', "Vérifie si votre navigateur accepte les témoins.", "15 minutes"],
+            ['__gads', 'Google AdSense', "Mesure les publicités affichées sur ce site et limite la répétition d'une même publicité.", "13 mois"],
+            ['__gpi', 'Google AdSense', "Aide à choisir et à mesurer les publicités selon vos visites sur ce site.", "13 mois"],
+            ['__eoi', 'Google AdSense', "Aide à détecter la fraude et les abus publicitaires.", "6 mois"],
+            ['IDE', 'Google (doubleclick.net)', "Permet à Google et à ses partenaires de diffuser et de mesurer des publicités selon les sites que vous avez visités.", "Jusqu'à 24 mois"],
           ],
         },
         after: [
+          "Vous pouvez désactiver les publicités personnalisées de Google dans les [paramètres des annonces de Google](https://www.google.com/settings/ads), et celles d'autres fournisseurs à [aboutads.info](https://www.aboutads.info/choices/). AdSense ne se charge pas pour les visiteurs de l'Espace économique européen, du Royaume-Uni ou de la Suisse.",
           "Avec le consentement au marketing, Google peut aussi lire ou déposer ses propres témoins sur ses domaines, comme google.com et doubleclick.net, pour diffuser et mesurer des publicités. Google les explique à [policies.google.com/technologies/cookies](https://policies.google.com/technologies/cookies).",
         ],
       },

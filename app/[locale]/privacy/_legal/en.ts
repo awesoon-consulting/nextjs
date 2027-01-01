@@ -3,7 +3,7 @@ import type { SiteLegalSet } from './types'
 export const en: SiteLegalSet = {
   privacy: {
     title: 'Privacy policy',
-    updated: 'Effective 29 December 2026. Replaces the version of 9 December 2026.',
+    updated: 'Effective 31 December 2026. Replaces the version of 29 December 2026.',
     lead: 'This policy explains what the Awesoon website collects, why, who helps us handle it, how long we keep it, and the choices and rights you have.',
     sections: [
       {
@@ -34,6 +34,7 @@ export const en: SiteLegalSet = {
           'Emails. If you write to us, we keep your message, any files you attach, and our reply.',
           'Analytics, only with your analytics consent. Google Analytics records the pages you visit, how long you stay, your device and browser, and an approximate location worked out from your IP address.',
           'Ads, only with your marketing consent. Google Ads records whether you reached the site from one of our ads, and whether you then sent the contact form or clicked our email link. With the same consent, Google can add your browser to a list so our ads may be shown to you again on other sites.',
+          'Ads from other companies, only with your marketing consent. Google AdSense can show ads on our articles, comparisons and work pages. Third-party vendors, including Google, use cookies to serve ads based on your earlier visits to this site or other sites. Google\'s advertising cookies let Google and its partners show you ads based on your visits to this site and other sites on the internet. Before we load AdSense, our server checks which country your request comes from. We do not save the country, and we do not load AdSense for visitors in the European Economic Area, the UK or Switzerland.',
           'Your cookie choice. We save it in your browser\'s local storage under the name awesoon_consent, so we do not ask again on every page.',
         ],
       },
@@ -46,6 +47,7 @@ export const en: SiteLegalSet = {
           'To understand, in totals, what kinds of businesses contact us and what they need.',
           'To see how the site is used and improve it, with your analytics consent.',
           'To measure and show our ads, with your marketing consent.',
+          'To show other companies\' ads on our articles, which helps pay for the site, with your marketing consent.',
           'To keep the site and the form safe from spam and abuse, and to meet our legal duties.',
         ],
         after: [
@@ -64,9 +66,11 @@ export const en: SiteLegalSet = {
             ['Vercel', 'Hosts the website. It handles every page request, including your IP address, to deliver the page and keep the site secure.', 'Every visit'],
             ['Google Analytics', 'Measures how the site is used.', 'Only with analytics consent'],
             ['Google Ads', 'Measures which ads bring visitors and inquiries, and can show our ads again to past visitors.', 'Only with marketing consent'],
+            ['Google AdSense', 'Shows ads from Google and its advertising partners on our articles, comparisons and work pages.', 'Only with marketing consent, and not in the European Economic Area, the UK or Switzerland'],
           ],
         },
         after: [
+          'To turn off personalized ads from Google, visit [Google\'s ad settings](https://www.google.com/settings/ads). To opt out of personalized ads from other vendors, visit [aboutads.info](https://www.aboutads.info/choices/). Other ad vendors and networks may also serve ads through AdSense. Google lists them, with links to their policies, on its [ad technology providers page](https://support.google.com/adsense/answer/9012903).',
           'Google uses data under its own policy at [policies.google.com/privacy](https://policies.google.com/privacy). The other companies\' policies are at [supabase.com/privacy](https://supabase.com/privacy), [resend.com/legal/privacy-policy](https://resend.com/legal/privacy-policy) and [vercel.com/legal/privacy-policy](https://vercel.com/legal/privacy-policy).',
           'We do not use a CRM or marketing automation platform. We may also share information when the law requires it, to protect someone\'s safety or our rights, or with a buyer if our business is sold, in which case we tell you first.',
         ],
@@ -218,7 +222,7 @@ export const en: SiteLegalSet = {
   },
   cookies: {
     title: 'Cookie policy',
-    updated: 'Effective 9 December 2026. Replaces the version of 21 March 2026.',
+    updated: 'Effective 31 December 2026. Replaces the version of 9 December 2026.',
     lead: 'This page lists every cookie and similar item the Awesoon website uses, what each one is for, and how to change your choice.',
     sections: [
       {
@@ -256,15 +260,20 @@ export const en: SiteLegalSet = {
       {
         id: 'marketing',
         h: 'Marketing: only if you agree',
-        p: ['Set by Google Ads to measure which of our ads bring visitors and inquiries, and to show our ads again to people who visited the site.'],
+        p: ['Set by Google Ads to measure which of our ads bring visitors and inquiries, and to show our ads again to people who visited the site. Also set by Google AdSense, which shows other companies\' ads on our articles, comparisons and work pages.'],
         table: {
           head: ['Name', 'Provider', 'What it does', 'How long'],
           rows: [
             ['_gcl_au', 'Google', 'Links a visit to the ad that brought it, so a later inquiry can be counted.', '90 days'],
             ['test_cookie', 'Google (doubleclick.net)', 'Checks whether your browser accepts cookies.', '15 minutes'],
+            ['__gads', 'Google AdSense', 'Measures the ads shown on this site and limits how often you see the same one.', '13 months'],
+            ['__gpi', 'Google AdSense', 'Helps choose and measure ads using your visits to this site.', '13 months'],
+            ['__eoi', 'Google AdSense', 'Helps detect fraud and abuse of ads.', '6 months'],
+            ['IDE', 'Google (doubleclick.net)', 'Lets Google and its partners show and measure ads based on sites you have visited.', 'Up to 24 months'],
           ],
         },
         after: [
+          'You can turn off personalized ads from Google in [Google\'s ad settings](https://www.google.com/settings/ads), and from other vendors at [aboutads.info](https://www.aboutads.info/choices/). AdSense does not load for visitors in the European Economic Area, the UK or Switzerland.',
           'With marketing consent, Google may also read or set its own cookies on its domains, such as google.com and doubleclick.net, to show and measure ads. Google explains these at [policies.google.com/technologies/cookies](https://policies.google.com/technologies/cookies).',
         ],
       },

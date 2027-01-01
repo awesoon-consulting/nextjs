@@ -3,6 +3,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { getInsightBySlug, getAllInsightSlugs } from '@/src/data/insights'
+import AdSenseScript from '@/src/components/ads/AdSenseScript'
 import { siteConfig } from '@/src/config/site'
 import Badge from '@/src/components/ui/Badge'
 import ClosingBand from '@/src/components/sections/ClosingBand'
@@ -56,6 +57,7 @@ export default async function InsightPage({ params }: InsightPageProps) {
 
   return (
     <>
+      <AdSenseScript />
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(articleLd)} />
       <section className="border-b border-neutral-200 bg-white pt-32 pb-16 dark:border-white/10 dark:bg-primary">
         <AnimateIn variant="slide-up" threshold={0.08}>
