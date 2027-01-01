@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { appStoreUrl, getLocalizedGames, googlePlayUrl } from '@/src/data/games'
 import { siteConfig } from '@/src/config/site'
+import { baseUrl as siteBase } from '@/src/lib/seo'
 
 interface AppsPageProps {
   params: Promise<{ locale: string }>
@@ -16,7 +17,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: AppsPageProps): Promise<Metadata> {
   const { locale } = await params
   const t = await getTranslations({ locale, namespace: 'games' })
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL ?? siteConfig.url
+  const baseUrl = siteBase()
   return {
     title: t('title'),
     description: t('subtitle'),

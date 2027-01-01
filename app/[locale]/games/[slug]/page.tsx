@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { getAllGameSlugs, getLocalizedGameBySlug } from '@/src/data/games'
 import { siteConfig } from '@/src/config/site'
+import { baseUrl as siteBase } from '@/src/lib/seo'
 import Badge from '@/src/components/ui/Badge'
 import PhoneFrame from '@/src/components/ui/PhoneFrame'
 import GameActions from '../_components/GameActions'
@@ -23,7 +24,7 @@ export async function generateMetadata({ params }: GamePageProps): Promise<Metad
   const game = getLocalizedGameBySlug(slug, locale)
   if (!game) return {}
 
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL ?? siteConfig.url
+  const baseUrl = siteBase()
 
   return {
     title: `${game.name}, ${game.tagline}`,
@@ -51,7 +52,7 @@ export default async function GamePage({ params }: GamePageProps) {
   if (!game) notFound()
 
   const t = await getTranslations({ locale, namespace: 'games' })
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL ?? siteConfig.url
+  const baseUrl = siteBase()
 
   const details = [
     { label: t('category'), value: game.category },

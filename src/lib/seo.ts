@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { siteConfig } from '@/src/config/site'
 
 // The apex host is canonical; www only redirects to it.
-export const baseUrl = () => (process.env.NEXT_PUBLIC_SITE_URL ?? siteConfig.url).replace('://www.', '://')
+export const baseUrl = () => (process.env.NEXT_PUBLIC_SITE_URL ?? siteConfig.url).replace('://www.', '://').replace(/\/$/, '')
 
 export const OG_IMAGE = { url: '/images/og-image.png', width: 1200, height: 630 }
 

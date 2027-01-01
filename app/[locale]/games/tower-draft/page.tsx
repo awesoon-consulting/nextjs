@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { Unbounded, Manrope } from 'next/font/google'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { siteConfig } from '@/src/config/site'
+import { baseUrl as siteBase } from '@/src/lib/seo'
 import { towerDraftPlayPath, towerDraftShots, towerDraftStores } from '@/src/data/tower-draft'
 import TeaserVideo from '@/src/components/games/tower-draft/TeaserVideo'
 import PlayInBrowser from '@/src/components/games/tower-draft/PlayInBrowser'
@@ -23,7 +24,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { locale } = await params
   const t = await getTranslations({ locale, namespace: 'towerDraft' })
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL ?? siteConfig.url
+  const baseUrl = siteBase()
   return {
     title: t('metaTitle'),
     description: t('metaDescription'),
@@ -64,7 +65,7 @@ export default async function TowerDraftPage({ params }: PageProps) {
   const facts = t.raw('facts') as string[]
   const steps = t.raw('steps') as { title: string; body: string }[]
   const shotAlts = t.raw('shots') as string[]
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL ?? siteConfig.url
+  const baseUrl = siteBase()
 
   const schema = {
     '@context': 'https://schema.org',
