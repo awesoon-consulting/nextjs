@@ -18,7 +18,7 @@ export interface InsightPost {
 
 export type InsightTranslation = Pick<InsightPost, 'title' | 'excerpt' | 'content' | 'tags'>
 
-const posts: InsightPost[] = [
+const posts: Omit<InsightPost, 'readingTime'>[] = [
   {
     slug: 'why-erp-projects-fail',
     title: 'Why most ERP projects fail, and how to avoid it',
@@ -65,7 +65,6 @@ The projects that succeed are the ones where the client owns the outcome,  where
     author: 'Awesoon',
     publishedAt: '2026-02-15',
     updatedAt: '2026-12-09',
-    readingTime: 7,
     tags: ['ERP', 'Implementation', 'Operations', 'Change Management'],
     relatedSlugs: ['spreadsheet-to-erp-migration', 'vendor-selection-process'],
     relatedSolutionSlugs: ['erp-implementation', 'systems-audit', 'vendor-management'],
@@ -128,7 +127,6 @@ Moving off spreadsheets successfully requires an honest audit, risk-based priori
     author: 'Awesoon',
     publishedAt: '2026-01-28',
     updatedAt: '2026-12-09',
-    readingTime: 8,
     tags: ['Spreadsheets', 'Operations', 'ERP', 'Process Improvement'],
     relatedSlugs: ['why-erp-projects-fail', 'vendor-selection-process'],
     relatedSolutionSlugs: ['spreadsheet-operations', 'erp-implementation', 'ops-outgrown-tools'],
@@ -188,7 +186,6 @@ Software vendor selection should be a structured, objective process driven by yo
     author: 'Awesoon',
     publishedAt: '2026-01-10',
     updatedAt: '2026-12-09',
-    readingTime: 6,
     tags: ['Vendor Selection', 'Software', 'Strategy', 'ERP'],
     relatedSlugs: ['why-erp-projects-fail', 'system-integration-guide'],
     relatedSolutionSlugs: ['vendor-management', 'erp-implementation', 'crm-implementation'],
@@ -247,7 +244,6 @@ Start with a map. Prioritize by impact. Choose the simplest approach that meets 
     author: 'Awesoon',
     publishedAt: '2025-12-18',
     updatedAt: '2026-12-09',
-    readingTime: 9,
     tags: ['Integration', 'API', 'Tech Stack', 'Operations'],
     relatedSlugs: ['why-erp-projects-fail', 'vendor-selection-process'],
     relatedSolutionSlugs: ['system-integration', 'api-integrations', 'ops-outgrown-tools'],
@@ -314,7 +310,6 @@ The right AI strategy starts with operational clarity. Fix data flow issues. Cle
     author: 'Awesoon',
     publishedAt: '2026-03-22',
     updatedAt: '2026-12-09',
-    readingTime: 8,
     tags: ['AI', 'RAG', 'Operations', 'Governance'],
     relatedSlugs: ['building-rag-agents-for-operations', 'system-integration-guide'],
     relatedSolutionSlugs: ['systems-audit', 'ops-outgrown-tools', 'vendor-management'],
@@ -395,7 +390,6 @@ RAG is usually the first practical layer. Agentic workflows come next when the p
     author: 'Awesoon',
     publishedAt: '2026-03-22',
     updatedAt: '2026-12-09',
-    readingTime: 9,
     tags: ['AI', 'RAG', 'Agents', 'Integration'],
     relatedSlugs: ['ai-operations-readiness', 'system-integration-guide'],
     relatedSolutionSlugs: ['api-integrations', 'system-integration', 'crm-implementation'],
@@ -489,7 +483,6 @@ Retiring spreadsheets safely is less about software and more about operational d
     author: 'Awesoon',
     publishedAt: '2026-03-22',
     updatedAt: '2026-12-09',
-    readingTime: 9,
     tags: ['Spreadsheets', 'Migration', 'Operations', 'Systems'],
     relatedSlugs: ['spreadsheet-to-erp-migration', 'system-integration-guide', 'ai-operations-readiness'],
     relatedSolutionSlugs: ['spreadsheet-operations', 'system-integration', 'erp-implementation', 'ops-outgrown-tools'],
@@ -583,7 +576,6 @@ Strong vendor selection gets harder when software categories overlap and every p
     author: 'Awesoon',
     publishedAt: '2026-03-22',
     updatedAt: '2026-12-09',
-    readingTime: 8,
     tags: ['Vendor Selection', 'AI', 'Integration', 'Procurement'],
     relatedSlugs: ['vendor-selection-process', 'ai-operations-readiness', 'why-erp-projects-fail'],
     relatedSolutionSlugs: ['vendor-management', 'erp-implementation', 'system-integration', 'ai-operations'],
@@ -608,12 +600,15 @@ Strong vendor selection gets harder when software categories overlap and every p
   },
 ]
 
-function localize(post: InsightPost, locale: string): InsightPost {
+const WORDS_PER_MINUTE = 220
+
+function localize(post: Omit<InsightPost, 'readingTime'>, locale: string): InsightPost {
   const t = locale === 'fr' || locale === 'es' ? insightTranslations[locale][post.slug] : undefined
-  return t ? { ...post, ...t } : post
+  const text = { ...post, ...t }
+  return { ...text, readingTime: Math.ceil(text.content.trim().split(/\s+/).length / WORDS_PER_MINUTE) }
 }
 
-export const insights: InsightPost[] = [...posts].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt) || b.publishedAt.localeCompare(a.publishedAt))
+export const insights: InsightPost[] = posts.map((p) => localize(p, 'en')).sort((a, b) => b.updatedAt.localeCompare(a.updatedAt) || b.publishedAt.localeCompare(a.publishedAt))
 
 export function getInsights(locale: string): InsightPost[] {
   return insights.map((p) => localize(p, locale))
