@@ -1,3 +1,4 @@
+import { OWN } from './spokes-own'
 import { getLocalizedSolutionBySlug } from './solutions'
 import { getNewSpoke, type FaqItem, type Lang } from './spokes'
 import { HUB_SPOKES, RENAMED, hubOf, type HubId } from './hub-map'
@@ -70,10 +71,10 @@ export interface SpokeView {
   headline?: string
   problem: string[]
   whatWeDo: string[]
-  howItRuns?: string[]
-  keep?: string[]
+  howItRuns: string[]
+  keep: string[]
   outcomes?: string[]
-  faq?: FaqItem[]
+  faq: FaqItem[]
   portalCategory?: string
   related: string[]
   insights: string[]
@@ -112,6 +113,7 @@ export function getSpokeView(slug: string, locale: string, t: Translator): Spoke
     problem: s.painPoints,
     whatWeDo: s.whatWeDo,
     outcomes: s.outcomes,
+    ...OWN[slug][lang],
     portalCategory: PORTAL[slug],
     related: [...s.relatedSlugs.map((r) => RENAMED[r] ?? r).filter((r) => hubOf(r) === hub && r !== slug), ...siblings].filter((v, i, a) => a.indexOf(v) === i).slice(0, 3),
     insights: s.relatedInsightSlugs,

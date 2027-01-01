@@ -503,7 +503,9 @@
     "keepReading": "Keep reading",
     "sources": "Sources",
     "allInsights": "All insights",
-    "published": "Published"
+    "published": "Published",
+    "aboutAuthor": "About the author",
+    "authorBio": "Ray Rasouli is the founder of Awesoon Technologies Inc., a systems firm in Vancouver, BC. This article describes a system Awesoon built and runs for itself."
   },
   "common": {
     "loading": "Loading...",
@@ -704,7 +706,20 @@
           "q": "Is this what automation would save?",
           "a": "No. It is what the manual work costs today. How much of it can be removed depends on your systems, and that is what a discovery call works out."
         }
-      ]
+      ],
+      "method": {
+        "title": "How the number is worked out",
+        "steps": [
+          "We take the published wage for your region and role. Where the source gives a yearly or weekly figure, we turn it into an hourly one.",
+          "We multiply hours per week by people by 52 weeks.",
+          "If you pick several roles, the hours are split evenly between them.",
+          "Benefits, payroll taxes, overhead and the cost of fixing mistakes are left out, so the real cost is higher."
+        ],
+        "exTitle": "A worked example",
+        "ex": "Two people in {region} each spend 10 hours a week typing orders from email into another system. That is 2 × 10 × 52 = {hours} hours a year. At the published median of {wage} an hour, it comes to {cost} a year in wages.",
+        "useTitle": "How to use the result",
+        "use": "Treat it as a ceiling on what the problem is worth, not as savings. Most fixes remove part of the work, not all of it. Halve the number, compare it with the cost of the fix, and ask whether those hours would really go to something better."
+      }
     },
     "finder": {
       "meta": {
@@ -786,7 +801,20 @@
           "q": "Why only IT, design and advertising codes?",
           "a": "This finder is built for the services Awesoon works in, which keeps it small and fast. Other families may come later."
         }
-      ]
+      ],
+      "method": {
+        "title": "How the finder works",
+        "steps": [
+          "It searches the official titles in four lists: UNSPSC, GSIN, PSC and CPV.",
+          "Rare words count for more than common ones, so \"graphic design\" ranks titles about graphics above titles about services in general.",
+          "It also tries close words. \"Website\" finds titles that say \"internet\", and \"branding\" finds titles that say \"advertising\".",
+          "For Canadian codes it shows the matching UNSPSC or GSIN code where the official table links the two."
+        ],
+        "exTitle": "A worked example",
+        "ex": "A small studio wants government design work in Canada and the UK. It searches \"graphic design\", notes the UNSPSC code for Canadian federal tenders and the CPV code for UK notices, then sets up one alert per portal with each code. Before bidding it opens the tender, because the buyer may have filed the same work under a code for printing or advertising.",
+        "useTitle": "What to watch for",
+        "use": "Buyers choose codes by hand and do not always choose the best one. Search the portal by keyword as well as by code, and keep two or three neighbouring codes in your alerts."
+      }
     },
     "closing": {
       "title": "Want help acting on this result?",
@@ -2161,32 +2189,7 @@
         "platformsSubtitle": "We are platform neutral. Tap any logo to see where it fits best.",
         "platformsTapHint": "Tap a platform above to learn when it is the right fit.",
         "closingTitle": "Talk it through with us",
-        "closingText": "A 30-minute discovery call. You leave with a clear first step, whether or not we work together.",
-        "sharedHow": [
-          "A 30-minute discovery call with us about how the work runs today",
-          "A short written plan of what we will change first and why",
-          "The work, in steps you review, then a handover your team can run"
-        ],
-        "sharedKeep": [
-          "Documentation written for your team",
-          "Accounts, settings and code in your name",
-          "A clear record of every change we made"
-        ],
-        "sharedFaq": [
-          {
-            "q": "Who does the work?",
-            "a": "Awesoon leads every engagement directly. When a specialist is needed, we tell you who and why before they start."
-          },
-          {
-            "q": "Do you take commissions from software vendors?",
-            "a": "No. Awesoon is vendor neutral and takes no commissions or referral fees, so our advice is about what fits you."
-          },
-          {
-            "q": "What does it cost?",
-            "a": "It depends on scope. After the discovery call you get a written scope and a quote before any work starts."
-          }
-        ],
-        "includesQ": "What does {title} include?"
+        "closingText": "A 30-minute discovery call. You leave with a clear first step, whether or not we work together."
       },
       "index": {
         "title": "Services",
@@ -2453,7 +2456,7 @@
     "about": [
       {
         "q": "Who writes these definitions?",
-        "a": "Our team writes and reviews every entry by hand. Each one is checked against how the term is used in real projects."
+        "a": "Awesoon writes and maintains them for people who run operations. Each one says what the term means and where it tends to break."
       },
       {
         "q": "Why does each term say where it breaks?",
@@ -2489,14 +2492,16 @@
       "glossaryKind": "Glossary",
       "backToGlossary": "All glossary terms",
       "sideTitle": "{term} keeps slowing you down?",
-      "sideBody": "We can look at how your team handles it today and what to fix first.",
+      "sideBody": "Tell us how you handle it today.",
       "closeTitle": "Make {term} work without the manual chasing.",
-      "closeBody": "A 30-minute discovery call with us, then a clear list of what to fix first. No obligation.",
+      "closeBody": "A 30-minute call. No obligation.",
       "tocWhat": "Definition",
       "tocHow": "How it works",
       "tocBreaks": "Why it breaks",
       "tocRelated": "Related terms",
-      "tocFaq": "Questions"
+      "tocFaq": "Questions",
+      "exampleTitle": "A worked example",
+      "checkTitle": "Check your own"
     },
     "hubs": {
       "/automation": "Automation and integration",
@@ -2585,7 +2590,7 @@
       "compare1": "We have one warehouse and 15 users",
       "compare2": "We run three entities in two currencies"
     },
-    "disclaimer": "A scripted guide for now. It does not store what you type.",
+    "disclaimer": "Scripted guide. Nothing you type is stored.",
     "greetCompareAny": "Tell me about your setup: users, warehouses, entities and the tools you run today. I will say what to weigh."
   },
   "costPlatform": {
@@ -2785,7 +2790,7 @@
       "read": "Read the notice",
       "count": "{count, plural, one {# change} other {# changes}}",
       "subTitle": "Get change alerts",
-      "subText": "A short email when a platform you pick posts a change. Until our signup store is live, this opens an email to us with your request.",
+      "subText": "A short email when a platform you pick posts a change. The button opens an email to us with your request.",
       "subConsent": "Yes, email me API change alerts. I can unsubscribe any time. See the",
       "privacy": "privacy notice",
       "subButton": "Request alerts by email",

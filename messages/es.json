@@ -504,7 +504,9 @@
     "keepReading": "Siga leyendo",
     "sources": "Fuentes",
     "allInsights": "Todos los artículos",
-    "published": "Publicado el"
+    "published": "Publicado el",
+    "aboutAuthor": "Sobre el autor",
+    "authorBio": "Ray Rasouli fundó Awesoon Technologies Inc., una firma de sistemas en Vancouver, Columbia Británica. Este artículo describe un sistema que Awesoon construyó y opera para sí misma."
   },
   "common": {
     "loading": "Cargando...",
@@ -705,7 +707,20 @@
           "q": "¿Esto es lo que ahorraría la automatización?",
           "a": "No. Es lo que cuesta hoy el trabajo manual. Cuánto se puede eliminar depende de sus sistemas, y eso es lo que se define en una llamada de descubrimiento."
         }
-      ]
+      ],
+      "method": {
+        "title": "Cómo se calcula el número",
+        "steps": [
+          "Tomamos el salario publicado para su región y puesto. Cuando la fuente da una cifra anual o semanal, la convertimos en una por hora.",
+          "Multiplicamos las horas por semana por las personas y por 52 semanas.",
+          "Si elige varios puestos, las horas se reparten por igual entre ellos.",
+          "No se cuentan prestaciones, impuestos sobre la nómina, gastos generales ni el costo de corregir errores, así que el costo real es mayor."
+        ],
+        "exTitle": "Un ejemplo con números",
+        "ex": "Dos personas en {region} pasan 10 horas a la semana cada una copiando pedidos del correo a otro sistema. Son 2 × 10 × 52 = {hours} horas al año. Con la mediana publicada de {wage} por hora, suma {cost} al año en salarios.",
+        "useTitle": "Cómo usar el resultado",
+        "use": "Tómelo como un techo de lo que vale el problema, no como un ahorro. La mayoría de las soluciones quitan parte del trabajo, no todo. Divida el número entre dos, compárelo con el costo de la solución y pregúntese si esas horas irían de verdad a algo mejor."
+      }
     },
     "finder": {
       "meta": {
@@ -787,7 +802,20 @@
           "q": "¿Por qué solo códigos de TI, diseño y publicidad?",
           "a": "Este buscador está hecho para los servicios en los que trabaja Awesoon, lo que lo mantiene pequeño y rápido. Otras familias podrían llegar después."
         }
-      ]
+      ],
+      "method": {
+        "title": "Cómo funciona el buscador",
+        "steps": [
+          "Busca en los títulos oficiales de cuatro listas: UNSPSC, GSIN, PSC y CPV.",
+          "Los títulos de esas listas están en inglés, así que una búsqueda en inglés da los mejores resultados.",
+          "Las palabras raras cuentan más que las comunes, y también prueba palabras cercanas: \"website\" encuentra títulos que dicen \"internet\".",
+          "Para los códigos canadienses muestra el código UNSPSC o GSIN correspondiente cuando la tabla oficial relaciona los dos."
+        ],
+        "exTitle": "Un ejemplo práctico",
+        "ex": "Un estudio pequeño busca trabajo público de diseño en Canadá y el Reino Unido. Busca \"graphic design\", anota el código UNSPSC para las licitaciones federales canadienses y el código CPV para los avisos británicos, y crea una alerta por portal con cada código. Antes de licitar abre la convocatoria, porque el comprador pudo clasificar el mismo trabajo con un código de impresión o de publicidad.",
+        "useTitle": "Qué vigilar",
+        "use": "Los compradores eligen los códigos a mano y no siempre eligen el mejor. Busque también por palabra clave en el portal y mantenga dos o tres códigos vecinos en sus alertas."
+      }
     },
     "closing": {
       "title": "¿Quiere ayuda para actuar con este resultado?",
@@ -2162,32 +2190,7 @@
         "platformsSubtitle": "Somos neutrales frente a plataformas. Toque un logo para ver dónde encaja mejor.",
         "platformsTapHint": "Toque una plataforma arriba para saber cuándo conviene.",
         "closingTitle": "Háblelo con nosotros",
-        "closingText": "Una llamada de descubrimiento de 30 minutos. Sale con un primer paso claro, trabajemos juntos o no.",
-        "sharedHow": [
-          "Una llamada de descubrimiento de 30 minutos con nosotros sobre cómo funciona el trabajo hoy",
-          "Un plan escrito corto de qué cambiamos primero y por qué",
-          "El trabajo, en pasos que usted revisa, y una entrega que su equipo puede manejar"
-        ],
-        "sharedKeep": [
-          "Documentación escrita para su equipo",
-          "Cuentas, ajustes y código a su nombre",
-          "Un registro claro de cada cambio que hicimos"
-        ],
-        "sharedFaq": [
-          {
-            "q": "¿Quién hace el trabajo?",
-            "a": "Awesoon dirige cada proyecto directamente. Cuando se necesita un especialista, le decimos quién y por qué antes de empezar."
-          },
-          {
-            "q": "¿Cobran comisiones a los proveedores de software?",
-            "a": "No. Awesoon es neutral frente a proveedores y no cobra comisiones ni honorarios por referencia, así que el consejo es sobre lo que le conviene."
-          },
-          {
-            "q": "¿Cuánto cuesta?",
-            "a": "Depende del alcance. Después de la llamada de descubrimiento recibe un alcance escrito y una cotización antes de empezar."
-          }
-        ],
-        "includesQ": "¿Qué incluye {title}?"
+        "closingText": "Una llamada de descubrimiento de 30 minutos. Sale con un primer paso claro, trabajemos juntos o no."
       },
       "index": {
         "title": "Servicios",
@@ -2454,7 +2457,7 @@
     "about": [
       {
         "q": "¿Quién escribe estas definiciones?",
-        "a": "Nuestro equipo escribe y revisa cada entrada a mano. Cada una se contrasta con el uso del término en proyectos reales."
+        "a": "Awesoon las escribe y las mantiene para quienes dirigen operaciones. Cada una dice qué significa el término y dónde suele fallar."
       },
       {
         "q": "¿Por qué cada término dice dónde falla?",
@@ -2490,14 +2493,16 @@
       "glossaryKind": "Glosario",
       "backToGlossary": "Todos los términos del glosario",
       "sideTitle": "¿{term} le frena?",
-      "sideBody": "Podemos revisar cómo lo maneja su equipo hoy y qué arreglar primero.",
+      "sideBody": "Cuéntenos cómo lo maneja hoy.",
       "closeTitle": "Haga que {term} funcione sin perseguir a nadie.",
-      "closeBody": "Una llamada de descubrimiento de 30 minutos con nosotros y luego una lista clara de qué arreglar primero. Sin compromiso.",
+      "closeBody": "Una llamada de 30 minutos. Sin compromiso.",
       "tocWhat": "Definición",
       "tocHow": "Cómo funciona",
       "tocBreaks": "Por qué falla",
       "tocRelated": "Términos relacionados",
-      "tocFaq": "Preguntas"
+      "tocFaq": "Preguntas",
+      "exampleTitle": "Un ejemplo con números",
+      "checkTitle": "Revise el suyo"
     },
     "hubs": {
       "/automation": "Automatización e integración",
@@ -2586,7 +2591,7 @@
       "compare1": "Tenemos un almacén y 15 usuarios",
       "compare2": "Tenemos tres entidades y dos monedas"
     },
-    "disclaimer": "Por ahora es una guía con guion. No guarda lo que usted escribe.",
+    "disclaimer": "Guía con guion. No se guarda nada de lo que escribe.",
     "greetCompareAny": "Cuénteme su situación: usuarios, almacenes, entidades y las herramientas que usa hoy. Le diré qué pesar."
   },
   "costPlatform": {
@@ -2771,7 +2776,7 @@
       "breadcrumb": "Calendario de cambios de API",
       "eyebrow": "Soporte",
       "title": "Calendario de cambios de API",
-      "intro": "Las plataformas cambian sus API y tienen caídas según su propio calendario. Cuando llega un cambio, las integraciones hechas sobre el comportamiento anterior pueden dejar de funcionar. Este calendario enumera cambios recientes y próximos tomados de los registros de cambios y los canales de estado de los proveedores, cada uno con su fecha, un resumen y un enlace al aviso del propio proveedor.",
+      "intro": "Las plataformas cambian sus API y tienen caídas según su propio calendario. Cuando llega un cambio, las integraciones hechas sobre el comportamiento anterior pueden dejar de funcionar. Este calendario enumera cambios recientes y próximos tomados de los registros de cambios y los canales de estado de los proveedores, cada uno con su fecha, un resumen y un enlace al aviso del propio proveedor. Los títulos se muestran en inglés, tal como los publican los proveedores.",
       "framing1": "Las entradas del registro de cambios le dicen qué lanzó, dejó de recomendar o planea retirar un proveedor. Las entradas de estado le dicen cuándo un servicio tuvo un incidente, lo que ayuda a explicar una sincronización que falló en un día concreto. Citamos el título de cada proveedor y enlazamos al original, para que pueda leer el aviso completo antes de actuar. Nada aquí se reescribe ni se califica.",
       "framing2": "La lista se reconstruye a partir de canales públicos, y la fecha de arriba muestra su última actualización. Algunas plataformas no publican ningún canal que podamos leer, y se dejan fuera en lugar de llenarlas a mano. Si un cambio de esta lista toca un sistema del que usted depende y no está seguro de qué significa para usted, podemos revisarlo con usted en una llamada corta.",
       "filter": "Filtrar por plataforma",
@@ -2786,7 +2791,7 @@
       "read": "Leer el aviso",
       "count": "{count, plural, one {# cambio} other {# cambios}}",
       "subTitle": "Reciba alertas de cambios",
-      "subText": "Un correo corto cuando una plataforma que usted elija publique un cambio. Hasta que nuestro registro de suscripciones esté activo, esto abre un correo a nuestro equipo con su solicitud.",
+      "subText": "Un correo corto cuando una plataforma que usted elija publique un cambio. El botón abre un correo a nuestro equipo con su solicitud.",
       "subConsent": "Sí, envíenme alertas de cambios de API por correo. Puedo darme de baja cuando quiera. Vea el",
       "privacy": "aviso de privacidad",
       "subButton": "Pedir alertas por correo",

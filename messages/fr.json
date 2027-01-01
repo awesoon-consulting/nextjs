@@ -504,7 +504,9 @@
     "keepReading": "Continuer la lecture",
     "sources": "Sources",
     "allInsights": "Tous les articles",
-    "published": "Publié le"
+    "published": "Publié le",
+    "aboutAuthor": "À propos de l’auteur",
+    "authorBio": "Ray Rasouli a fondé Awesoon Technologies Inc., une firme de systèmes de Vancouver, en Colombie-Britannique. Cet article décrit un système qu’Awesoon a construit et exploite pour ses propres besoins."
   },
   "common": {
     "loading": "Chargement...",
@@ -705,7 +707,20 @@
           "q": "Est-ce ce que l'automatisation économiserait?",
           "a": "Non. C'est ce que le travail manuel coûte aujourd'hui. La part qui peut être éliminée dépend de vos systèmes, et c'est ce que précise un appel de découverte."
         }
-      ]
+      ],
+      "method": {
+        "title": "Comment le chiffre est calculé",
+        "steps": [
+          "Nous prenons le salaire publié pour votre région et votre poste. Quand la source donne un montant annuel ou hebdomadaire, nous le convertissons en taux horaire.",
+          "Nous multiplions les heures par semaine par le nombre de personnes et par 52 semaines.",
+          "Si vous choisissez plusieurs postes, les heures sont réparties également entre eux.",
+          "Les avantages sociaux, les charges, les frais généraux et le coût des erreurs ne sont pas comptés : le coût réel est donc plus élevé."
+        ],
+        "exTitle": "Un exemple chiffré",
+        "ex": "Deux personnes en {region} passent chacune 10 heures par semaine à recopier des commandes reçues par courriel dans un autre système. Cela fait 2 × 10 × 52 = {hours} heures par an. À la médiane publiée de {wage} l’heure, le total est de {cost} par an en salaires.",
+        "useTitle": "Comment utiliser le résultat",
+        "use": "Voyez-y un plafond de ce que vaut le problème, pas une économie. La plupart des solutions retirent une partie du travail, pas tout. Divisez le chiffre par deux, comparez-le au coût de la solution, et demandez-vous si ces heures iraient vraiment à quelque chose de mieux."
+      }
     },
     "finder": {
       "meta": {
@@ -787,7 +802,20 @@
           "q": "Pourquoi seulement les codes de TI, de design et de publicité?",
           "a": "Cette recherche est conçue pour les services dans lesquels Awesoon travaille, ce qui la garde petite et rapide. D'autres familles pourraient venir plus tard."
         }
-      ]
+      ],
+      "method": {
+        "title": "Comment fonctionne la recherche",
+        "steps": [
+          "Elle cherche dans les titres officiels de quatre listes : UNSPSC, GSIN, PSC et CPV.",
+          "Les titres de ces listes sont en anglais, donc une recherche en anglais donne les meilleurs résultats.",
+          "Les mots rares comptent plus que les mots courants, et des mots voisins sont aussi essayés : « website » trouve les titres qui disent « internet ».",
+          "Pour les codes canadiens, elle montre le code UNSPSC ou GSIN correspondant quand la table officielle relie les deux."
+        ],
+        "exTitle": "Un exemple concret",
+        "ex": "Un petit studio veut des contrats publics de design au Canada et au Royaume-Uni. Il cherche « graphic design », note le code UNSPSC pour les appels d’offres fédéraux canadiens et le code CPV pour les avis britanniques, puis crée une alerte par portail avec chaque code. Avant de soumissionner, il ouvre l’appel d’offres, car l’acheteur a pu classer le même travail sous un code d’impression ou de publicité.",
+        "useTitle": "À surveiller",
+        "use": "Les acheteurs choisissent les codes à la main, et pas toujours le meilleur. Cherchez aussi par mot-clé sur le portail, et gardez deux ou trois codes voisins dans vos alertes."
+      }
     },
     "closing": {
       "title": "Besoin d'aide pour agir à partir de ce résultat?",
@@ -2162,32 +2190,7 @@
         "platformsSubtitle": "Nous sommes indépendants des plateformes. Touchez un logo pour voir où il convient le mieux.",
         "platformsTapHint": "Touchez une plateforme ci-dessus pour savoir quand elle convient.",
         "closingTitle": "Parlez-en avec nous",
-        "closingText": "Un appel découverte de 30 minutes. Vous repartez avec une première étape claire, que nous travaillions ensemble ou non.",
-        "sharedHow": [
-          "Un appel découverte de 30 minutes avec nous sur le déroulement actuel du travail",
-          "Un court plan écrit de ce que nous changeons en premier et pourquoi",
-          "Le travail, par étapes que vous révisez, puis un transfert que votre équipe peut assumer"
-        ],
-        "sharedKeep": [
-          "Une documentation rédigée pour votre équipe",
-          "Les comptes, réglages et le code à votre nom",
-          "Un registre clair de chaque changement effectué"
-        ],
-        "sharedFaq": [
-          {
-            "q": "Qui fait le travail?",
-            "a": "Awesoon dirige directement chaque mandat. Quand un spécialiste est nécessaire, nous vous disons qui et pourquoi avant qu'il commence."
-          },
-          {
-            "q": "Touchez-vous des commissions des fournisseurs de logiciels?",
-            "a": "Non. Awesoon est indépendant des fournisseurs et ne touche ni commission ni frais de recommandation, donc nos conseils portent sur ce qui vous convient."
-          },
-          {
-            "q": "Combien cela coûte-t-il?",
-            "a": "Cela dépend de la portée. Après l'appel découverte, vous recevez une portée écrite et une soumission avant le début du travail."
-          }
-        ],
-        "includesQ": "Que comprend {title}?"
+        "closingText": "Un appel découverte de 30 minutes. Vous repartez avec une première étape claire, que nous travaillions ensemble ou non."
       },
       "index": {
         "title": "Services",
@@ -2454,7 +2457,7 @@
     "about": [
       {
         "q": "Qui rédige ces définitions?",
-        "a": "Notre équipe rédige et révise chaque entrée à la main. Chacune est vérifiée selon l’usage du terme dans de vrais projets."
+        "a": "Awesoon les rédige et les tient à jour pour les gens qui gèrent des opérations. Chacune dit ce que le terme signifie et où cela casse le plus souvent."
       },
       {
         "q": "Pourquoi chaque terme dit-il où il se brise?",
@@ -2490,14 +2493,16 @@
       "glossaryKind": "Glossaire",
       "backToGlossary": "Tous les termes du glossaire",
       "sideTitle": "{term} vous ralentit?",
-      "sideBody": "Nous pouvons regarder comment votre équipe s'y prend aujourd'hui et ce qu'il faut corriger d'abord.",
+      "sideBody": "Dites-nous comment vous faites aujourd’hui.",
       "closeTitle": "Faites fonctionner {term} sans relances manuelles.",
-      "closeBody": "Un appel découverte de 30 minutes avec nous, puis une liste claire de ce qu'il faut corriger d'abord. Sans engagement.",
+      "closeBody": "Un appel de 30 minutes. Sans engagement.",
       "tocWhat": "Définition",
       "tocHow": "Fonctionnement",
       "tocBreaks": "Pourquoi ça se brise",
       "tocRelated": "Termes liés",
-      "tocFaq": "Questions"
+      "tocFaq": "Questions",
+      "exampleTitle": "Un exemple chiffré",
+      "checkTitle": "Vérifiez chez vous"
     },
     "hubs": {
       "/automation": "Automatisation et intégration",
@@ -2586,7 +2591,7 @@
       "compare1": "Nous avons un entrepôt et 15 utilisateurs",
       "compare2": "Nous avons trois entités et deux devises"
     },
-    "disclaimer": "Un guide scénarisé pour l'instant. Il ne conserve pas ce que vous tapez.",
+    "disclaimer": "Guide scénarisé. Rien de ce que vous tapez n’est conservé.",
     "greetCompareAny": "Décrivez votre situation : utilisateurs, entrepôts, entités et outils actuels. Je vous dirai quoi peser."
   },
   "costPlatform": {
@@ -2771,7 +2776,7 @@
       "breadcrumb": "Calendrier des changements d’API",
       "eyebrow": "Soutien",
       "title": "Calendrier des changements d’API",
-      "intro": "Les plateformes changent leurs API et ont des pannes selon leur propre calendrier. Quand un changement arrive, les intégrations bâties sur l’ancien comportement peuvent cesser de fonctionner. Ce calendrier énumère les changements récents et à venir tirés des journaux de modifications et des fils d’état des fournisseurs, chacun avec sa date, un résumé et un lien vers l’avis du fournisseur.",
+      "intro": "Les plateformes changent leurs API et ont des pannes selon leur propre calendrier. Quand un changement arrive, les intégrations bâties sur l’ancien comportement peuvent cesser de fonctionner. Ce calendrier énumère les changements récents et à venir tirés des journaux de modifications et des fils d’état des fournisseurs, chacun avec sa date, un résumé et un lien vers l’avis du fournisseur. Les titres restent en anglais, tels que les fournisseurs les publient.",
       "framing1": "Les entrées de journal de modifications vous disent ce qu’un fournisseur a livré, déprécié ou prévoit de retirer. Les entrées d’état vous disent quand un service a eu un incident, ce qui aide à expliquer une synchronisation qui a échoué un jour donné. Nous citons le titre de chaque fournisseur et renvoyons à l’original, pour que vous puissiez lire l’avis complet avant d’agir. Rien ici n’est réécrit ni noté.",
       "framing2": "La liste est reconstruite à partir de fils publics, et la date en haut indique sa dernière mise à jour. Certaines plateformes ne publient aucun fil que nous pouvons lire, et elles sont laissées de côté plutôt que remplies à la main. Si un changement de cette liste touche un système sur lequel vous comptez et que vous ne savez pas ce qu’il signifie pour vous, nous pouvons l’examiner avec vous lors d’un court appel.",
       "filter": "Filtrer par plateforme",
@@ -2786,7 +2791,7 @@
       "read": "Lire l’avis",
       "count": "{count, plural, one {# changement} other {# changements}}",
       "subTitle": "Recevoir des alertes de changement",
-      "subText": "Un court courriel quand une plateforme que vous choisissez publie un changement. D’ici à ce que notre registre d’inscription soit en ligne, ceci ouvre un courriel vers notre équipe avec votre demande.",
+      "subText": "Un court courriel quand une plateforme que vous choisissez publie un changement. Le bouton ouvre un courriel vers notre équipe avec votre demande.",
       "subConsent": "Oui, envoyez-moi des alertes de changement d’API par courriel. Je peux me désabonner en tout temps. Voir l’",
       "privacy": "avis de confidentialité",
       "subButton": "Demander des alertes par courriel",

@@ -67,7 +67,7 @@ export async function ToolFaq({ locale, ns, items }: { locale: string; ns: strin
   )
 }
 
-export async function ToolShell({ locale, title, text, crumb, children, faqNs, faq, eyebrow }: { eyebrow?: string; locale: string; title: string; text: string; crumb?: string; children: React.ReactNode; faqNs: string; faq: { q: string; a: string }[] }) {
+export async function ToolShell({ locale, title, text, crumb, children, after, faqNs, faq, eyebrow }: { eyebrow?: string; after?: React.ReactNode; locale: string; title: string; text: string; crumb?: string; children: React.ReactNode; faqNs: string; faq: { q: string; a: string }[] }) {
   const t = await getTranslations({ locale, namespace: 'tools' })
   return (
     <>
@@ -88,6 +88,7 @@ export async function ToolShell({ locale, title, text, crumb, children, faqNs, f
         </p>
       </section>
       <section className="mx-auto max-w-7xl px-4 pt-4 pb-20 sm:px-8">{children}</section>
+      {after}
       <ToolFaq locale={locale} ns={faqNs} items={faq} />
       <ClosingBand title={t('closing.title')} text={t('closing.text')} />
     </>

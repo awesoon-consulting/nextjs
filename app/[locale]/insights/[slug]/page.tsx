@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
-import { getInsightBySlug, getAllInsightSlugs } from '@/src/data/insights'
+import { NAMED_AUTHOR, getInsightBySlug, getAllInsightSlugs } from '@/src/data/insights'
 import AdSenseScript from '@/src/components/ads/AdSenseScript'
 import { siteConfig } from '@/src/config/site'
 import Badge from '@/src/components/ui/Badge'
@@ -30,6 +30,18 @@ export async function generateMetadata({ params }: InsightPageProps): Promise<Me
   return pageMetadata(locale, `/insights/${slug}`, post.title, post.excerpt, { type: 'article', publishedTime: post.publishedAt, modifiedTime: post.updatedAt })
 }
 
+function withBold(line: string) {
+  return line.split(/\*\*(.*?)\*\*/g).map((part, i) =>
+    i % 2 ? (
+      <strong key={i} className="font-semibold text-text-primary">
+        {part}
+      </strong>
+    ) : (
+      part
+    ),
+  )
+}
+
 export default async function InsightPage({ params }: InsightPageProps) {
   const { locale, slug } = await params
   setRequestLocale(locale)
@@ -49,7 +61,7 @@ export default async function InsightPage({ params }: InsightPageProps) {
     datePublished: post.publishedAt,
     dateModified: post.updatedAt,
     url: `${baseUrl()}/${locale}/insights/${post.slug}`,
-    author: { '@type': 'Organization', name: 'Awesoon Technologies Inc.' },
+    author: post.author === NAMED_AUTHOR ? { '@type': 'Person', name: post.author, worksFor: provider() } : { '@type': 'Organization', name: 'Awesoon Technologies Inc.' },
     publisher: provider(),
     keywords: post.tags.join(', '),
     ...(post.sourceLinks?.length ? { citation: post.sourceLinks.map((s) => s.url) } : {}),
@@ -127,30 +139,15 @@ export default async function InsightPage({ params }: InsightPageProps) {
                 if (line.startsWith('- ') || line.startsWith('* ')) {
                   return (
                     <li key={idx} className="text-text-secondary leading-relaxed ml-4 list-disc">
-                      {line.slice(2)}
+                      {withBold(line.slice(2))}
                     </li>
                   )
                 }
                 if (line.trim() === '') return <br key={idx} />
 
-                const boldRegex = /\*\*(.*?)\*\*/g
-                const parts: React.ReactNode[] = []
-                let lastIndex = 0
-                let match
-                while ((match = boldRegex.exec(line)) !== null) {
-                  if (match.index > lastIndex) {
-                    parts.push(line.slice(lastIndex, match.index))
-                  }
-                  parts.push(<strong key={match.index} className="font-semibold text-text-primary">{match[1]}</strong>)
-                  lastIndex = match.index + match[0].length
-                }
-                if (lastIndex < line.length) {
-                  parts.push(line.slice(lastIndex))
-                }
-
                 return (
                   <p key={idx} className="text-text-secondary leading-relaxed my-4">
-                    {parts.length > 0 ? parts : line}
+                    {withBold(line)}
                   </p>
                 )
               })}
@@ -169,6 +166,18 @@ export default async function InsightPage({ params }: InsightPageProps) {
                   </li>
                 ))}
               </ul>
+            </div>
+          )}
+
+          {post.author === NAMED_AUTHOR && (
+            <div className="mt-12 border-t border-neutral-200 pt-8 dark:border-white/10">
+              <h2 className="font-heading text-lg font-semibold text-text-primary">{t('insightPage.aboutAuthor')}</h2>
+              <p className="mt-3 text-base leading-relaxed text-text-secondary">
+                {t('insightPage.authorBio')}{' '}
+                <Link href={`/${locale}/about`} className="underline underline-offset-4 hover:text-text-primary">
+                  {t('about.title')}
+                </Link>
+              </p>
             </div>
           )}
 

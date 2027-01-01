@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { getMessages, getTranslations } from 'next-intl/server'
+import { getTranslations } from 'next-intl/server'
 import ClosingBand from '@/src/components/sections/ClosingBand'
 import PlatformStack from '@/src/components/sections/PlatformStack'
 import { getInsightBySlug } from '@/src/data/insights'
@@ -10,14 +10,6 @@ import HubAssistant from './HubAssistant'
 import Breadcrumbs from './Breadcrumbs'
 import { Faq } from './HubPage'
 
-type Shared = { hubs: { chrome: { spoke: { sharedHow: string[]; sharedKeep: string[]; sharedFaq: { q: string; a: string }[] } } } }
-
-export async function spokeFaq(v: SpokeView, locale: string) {
-  const ts = await getTranslations({ locale, namespace: 'hubs.chrome.spoke' })
-  const shared = ((await getMessages({ locale })) as unknown as Shared).hubs.chrome.spoke
-  return v.faq ?? [{ q: ts('includesQ', { title: v.title.toLowerCase() }), a: v.whatWeDo.join('. ') + '.' }, ...shared.sharedFaq]
-}
-
 function Dot({ tone }: { tone: 'warn' | 'ok' }) {
   return <span className={`mt-2 h-2 w-2 flex-shrink-0 rounded-full ${tone === 'warn' ? 'bg-[#F59E0B]' : 'bg-[#00AEEF]'}`} aria-hidden="true" />
 }
@@ -26,14 +18,10 @@ export default async function SpokePage({ view: v, locale }: { view: SpokeView; 
   const t = await getTranslations({ locale })
   const tc = await getTranslations({ locale, namespace: 'hubs.chrome' })
   const ts = await getTranslations({ locale, namespace: 'hubs.chrome.spoke' })
-  const shared = ((await getMessages({ locale })) as unknown as Shared).hubs.chrome.spoke
   const tr = (k: string) => t(k as Parameters<typeof t>[0])
   const hubName = v.hub === 'games' ? t('hubs.chrome.index.extra.games.name') : t(`hubs.hub.${v.hub}.name` as Parameters<typeof t>[0])
   const hubPath = `/${v.hub}`
   const path = spokePath(v.slug)
-  const faq = await spokeFaq(v, locale)
-  const how = v.howItRuns ?? shared.sharedHow
-  const keep = v.keep ?? shared.sharedKeep
   const platforms = v.platformSlug ? getPlatformsForSolution(v.platformSlug, locale) : []
   const insights = v.insights.map((s) => getInsightBySlug(s, locale)).filter((x) => !!x)
   const related = v.related.map((s) => ({ slug: s, title: getSpokeView(s, locale, tr)?.title ?? s, href: `/${locale}${spokePath(s)}` }))
@@ -61,7 +49,7 @@ export default async function SpokePage({ view: v, locale }: { view: SpokeView; 
       provider: provider(),
       isRelatedTo: { '@type': 'Service', name: hubName, url: `${baseUrl()}/${locale}${hubPath}` },
     },
-    { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+    { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: v.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
     breadcrumbLd(locale, crumbs),
   ]
   const h2 = 'font-heading text-2xl font-bold tracking-tight text-white sm:text-3xl'
@@ -128,7 +116,7 @@ export default async function SpokePage({ view: v, locale }: { view: SpokeView; 
             <div>
               <h2 className={h2}>{ts('howTitle')}</h2>
               <ol className="mt-6 grid gap-4 md:grid-cols-3">
-                {how.map((p, i) => (
+                {v.howItRuns.map((p, i) => (
                   <li key={p} className="hub-card rounded-3xl border border-white/[0.08] bg-[#111827] p-5">
                     <span className="font-heading text-sm font-semibold text-[#00AEEF]">{String(i + 1).padStart(2, '0')}</span>
                     <p className="mt-2 text-sm leading-relaxed text-neutral-200">{p}</p>
@@ -157,7 +145,7 @@ export default async function SpokePage({ view: v, locale }: { view: SpokeView; 
             <div>
               <h2 className={h2}>{ts('keepTitle')}</h2>
               <ul className="mt-6 grid gap-3 sm:grid-cols-3">
-                {keep.map((p) => (
+                {v.keep.map((p) => (
                   <li key={p} className="rounded-2xl border border-white/[0.08] bg-[#111827] p-5 text-sm leading-relaxed text-neutral-200">
                     {p}
                   </li>
@@ -176,7 +164,7 @@ export default async function SpokePage({ view: v, locale }: { view: SpokeView; 
             )}
             <div>
               <h2 className={h2}>{tc('faqTitle')}</h2>
-              <Faq items={faq} />
+              <Faq items={v.faq} />
             </div>
           </div>
 

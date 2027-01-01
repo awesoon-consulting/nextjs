@@ -1,4 +1,6 @@
 import { insightTranslations } from './insights-i18n'
+import { builtA } from './insights-built-a'
+import { builtB } from './insights-built-b'
 
 export interface InsightPost {
   slug: string
@@ -17,6 +19,12 @@ export interface InsightPost {
 }
 
 export type InsightTranslation = Pick<InsightPost, 'title' | 'excerpt' | 'content' | 'tags'>
+
+/** Articles about systems Awesoon built and runs. Each claim comes from this repo's code and history. */
+export type BuiltInsight = Pick<InsightPost, 'slug' | 'category' | 'publishedAt' | 'updatedAt' | 'relatedSlugs' | 'relatedSolutionSlugs'> & Record<'en' | 'fr' | 'es', InsightTranslation>
+
+export const NAMED_AUTHOR = 'Ray Rasouli'
+const built = [...builtA, ...builtB]
 
 const posts: Omit<InsightPost, 'readingTime'>[] = [
   {
@@ -603,12 +611,14 @@ Strong vendor selection gets harder when software categories overlap and every p
 const WORDS_PER_MINUTE = 220
 
 function localize(post: Omit<InsightPost, 'readingTime'>, locale: string): InsightPost {
-  const t = locale === 'fr' || locale === 'es' ? insightTranslations[locale][post.slug] : undefined
+  const t = locale === 'fr' || locale === 'es' ? (insightTranslations[locale][post.slug] ?? built.find((b) => b.slug === post.slug)?.[locale]) : undefined
   const text = { ...post, ...t }
   return { ...text, readingTime: Math.ceil(text.content.trim().split(/\s+/).length / WORDS_PER_MINUTE) }
 }
 
-export const insights: InsightPost[] = posts.map((p) => localize(p, 'en')).sort((a, b) => b.updatedAt.localeCompare(a.updatedAt) || b.publishedAt.localeCompare(a.publishedAt))
+const all = [...posts, ...built.map(({ en, slug, category, publishedAt, updatedAt, relatedSlugs, relatedSolutionSlugs }) => ({ slug, category, publishedAt, updatedAt, relatedSlugs, relatedSolutionSlugs, author: NAMED_AUTHOR, ...en }))]
+
+export const insights: InsightPost[] = all.map((p) => localize(p, 'en')).sort((a, b) => b.updatedAt.localeCompare(a.updatedAt) || b.publishedAt.localeCompare(a.publishedAt))
 
 export function getInsights(locale: string): InsightPost[] {
   return insights.map((p) => localize(p, locale))

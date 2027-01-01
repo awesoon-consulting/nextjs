@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { siteConfig } from '@/src/config/site'
 import { asLocale, getAllTermSlugs, getTerm } from '@/src/data/glossary'
+import { IN_PRACTICE } from '@/src/data/glossary/in-practice'
 import { comparisonsForTerm } from '@/src/data/compare'
 import GlossaryAssistant from '@/src/components/sections/glossary/GlossaryAssistant'
 import AskButton from '@/src/components/sections/glossary/AskButton'
@@ -38,6 +39,7 @@ export default async function TermPage({ params }: Props) {
   const tcl = await getTranslations({ locale, namespace: 'closing' })
   const l = asLocale(locale)
   const c = g.copy[l]
+  const practice = IN_PRACTICE[g.slug]?.[l]
   const related = g.related.map(getTerm).filter((x) => x !== undefined)
   const compares = comparisonsForTerm(g.slug)
   const contact = `/${locale}/contact`
@@ -74,7 +76,9 @@ export default async function TermPage({ params }: Props) {
   const toc = [
     { id: 'definition', label: t('term.tocWhat') },
     ...(c.diagram ? [{ id: 'how', label: t('term.tocHow') }] : []),
+    ...(practice ? [{ id: 'example', label: t('term.exampleTitle') }] : []),
     { id: 'breaks', label: t('term.tocBreaks') },
+    ...(practice ? [{ id: 'check', label: t('term.checkTitle') }] : []),
     { id: 'related', label: t('term.tocRelated') },
     { id: 'faq', label: t('term.tocFaq') },
   ]
@@ -120,6 +124,13 @@ export default async function TermPage({ params }: Props) {
             </section>
           )}
 
+          {practice && (
+            <section id="example" aria-labelledby="example-h" className="scroll-mt-28">
+              <h2 id="example-h" className={h2}>{t('term.exampleTitle')}</h2>
+              <p className={`${card} mt-6 max-w-3xl p-5 text-lg leading-relaxed text-neutral-200 sm:p-8`}>{practice.example}</p>
+            </section>
+          )}
+
           <section id="breaks" aria-labelledby="breaks-h" className="scroll-mt-28">
             <p className={eyebrow}>{t('term.breaksEyebrow')}</p>
             <h2 id="breaks-h" className={`${h2} mt-2`}>{t('term.breaksTitle')}</h2>
@@ -136,6 +147,17 @@ export default async function TermPage({ params }: Props) {
               {t('term.askBreaks')}
             </AskButton>
           </section>
+
+          {practice && (
+            <section id="check" aria-labelledby="check-h" className="scroll-mt-28">
+              <h2 id="check-h" className={h2}>{t('term.checkTitle')}</h2>
+              <ol className="mt-6 max-w-3xl list-decimal space-y-3 pl-6 text-lg leading-relaxed text-neutral-200 marker:text-[#7FD6F7]">
+                {practice.check.map((x) => (
+                  <li key={x}>{x}</li>
+                ))}
+              </ol>
+            </section>
+          )}
 
           <section id="related" aria-labelledby="rel-h" className="scroll-mt-28">
             <h2 id="rel-h" className={h2}>{t('term.relatedTitle')}</h2>

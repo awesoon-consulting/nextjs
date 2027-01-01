@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next'
 import { siteConfig } from '@/src/config/site'
-import { getIndexablePages } from './data'
+import { DATA_PAGES_INDEXED, getIndexablePages } from './data'
 
 // Only pages that pass the quality gates reach the sitemap. Buyer pages stay out until the category mapping is checked by hand.
 export async function procurementSitemap(baseUrl: string): Promise<MetadataRoute.Sitemap> {
@@ -8,8 +8,7 @@ export async function procurementSitemap(baseUrl: string): Promise<MetadataRoute
   if (!pages) return []
   const paths = [
     ...(pages.hub ? ['/procurement'] : []),
-    ...pages.categories.map((p) => `/procurement/${p.country}/${p.category}`),
-    ...pages.digests.map((c) => `/procurement/digest/${c}`),
+    ...(DATA_PAGES_INDEXED ? [...pages.categories.map((p) => `/procurement/${p.country}/${p.category}`), ...pages.digests.map((c) => `/procurement/digest/${c}`)] : []),
   ]
   return siteConfig.locales.flatMap((locale) =>
     paths.map((path) => ({

@@ -18,6 +18,10 @@ export const ISO: Record<CountrySlug, string> = { ca: 'CA', us: 'US', uk: 'GB', 
 export const CURRENCY: Record<CountrySlug, string> = { ca: 'CAD', us: 'USD', uk: 'GBP', au: 'AUD' }
 export const CATEGORY_SLUGS = BID_CATEGORIES.map((c) => c.slug)
 
+// Country, category and weekly pages are public data in one template. They stay readable and linked, but out of search
+// and the sitemap until each carries analysis of its own. The hub and the report stay in.
+export const DATA_PAGES_INDEXED = false
+
 export const GATES = { categoryOpen: 1, categoryAwards12: 3, buyerAwards: 5 } as const
 
 const CONNECTORS = [canadabuys, usaspending, ukContractsFinder, ukFindATender, austender]
@@ -254,7 +258,7 @@ export const getCategoryData = cache((c: CountrySlug, category: string) =>
       months: months.map((m) => ({ month: m.month, count: m.count, value: Number(m.value) })),
       topBuyers: top.map((b) => ({ name: displayName(b.buyer), slug: buyerSlug(c, b.buyer), awards: b.n, total: Number(b.total) })),
       sources: await sourcesFor(COUNTRY_SOURCES[c]),
-      indexable: tenders.length >= GATES.categoryOpen || agg.n >= GATES.categoryAwards12,
+      indexable: DATA_PAGES_INDEXED && (tenders.length >= GATES.categoryOpen || agg.n >= GATES.categoryAwards12),
     } satisfies CategoryData
   }),
 )

@@ -22,7 +22,7 @@ function Item({ i, locale }: { i: ChangeItem; locale: string }) {
           <span className="font-semibold text-white">{i.vendor}</span>
           <span className={`rounded-full px-2 py-0.5 font-semibold ${i.kind === 'status' ? 'bg-[#3B1D1D] text-[#FCA5A5]' : 'bg-[#0F1D33] text-[#9DB6DC]'}`}>{t(`kind.${i.kind}`)}</span>
         </div>
-        <p className="mt-1.5 leading-snug break-words text-neutral-100">{i.title}</p>
+        <p lang="en" className="mt-1.5 leading-snug break-words text-neutral-100">{i.title}</p>
         {i.url && (
           <a
             href={i.url}
